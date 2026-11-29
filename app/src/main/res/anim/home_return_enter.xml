@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Back to the Home: it settles into place from slightly larger. -->
+<set xmlns:android="http://schemas.android.com/apk/res/android" android:shareInterpolator="false">
+    <scale android:fromXScale="1.08" android:toXScale="1.0" android:fromYScale="1.08" android:toYScale="1.0"
+        android:pivotX="50%" android:pivotY="50%" android:duration="340" android:interpolator="@android:interpolator/decelerate_cubic" />
+    <alpha android:fromAlpha="0.0" android:toAlpha="1.0" android:duration="220" android:interpolator="@android:interpolator/linear" />
+</set>

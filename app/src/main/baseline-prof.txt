@@ -1,0 +1,11 @@
+# What the system should compile ahead of time, so the Home does not start interpreted.
+# All of KHome (it is small and all of it runs at start), and the Compose code it rides on
+# (what is left of it after shrinking). H = hot, S = startup, P = post-startup.
+Lcom/kiptv/home/**;
+HSPLcom/kiptv/home/**;->**(**)**
+Lcom/kiptv/designsystem/**;
+HSPLcom/kiptv/designsystem/**;->**(**)**
+Landroidx/compose/**;
+HSPLandroidx/compose/**;->**(**)**
+Lkotlinx/coroutines/**;
+HSPLkotlinx/coroutines/**;->**(**)**

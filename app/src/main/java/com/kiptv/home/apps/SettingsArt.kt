@@ -1,0 +1,146 @@
+package com.kiptv.home.apps
+
+import android.graphics.Bitmap
+import android.graphics.BlurMaskFilter
+import android.graphics.Canvas
+import android.graphics.LinearGradient
+import android.graphics.Matrix
+import android.graphics.Paint
+import android.graphics.Path
+import android.graphics.Shader
+import androidx.compose.ui.graphics.asAndroidPath
+import com.kiptv.designsystem.icon.KipGlyph
+import com.kiptv.designsystem.icon.KipGlyphs
+import com.kiptv.home.design.MaterialGlyphs
+
+/**
+ * The pictures of the Settings tile, Apple TV's (photographed in lab/ref/appletv/edit4.png, h0.png): a grey
+ * tile, light at the top and darker below, with a silver gear on it; with the focus on it, in the Top Shelf, the
+ * gear alone, large. The gear is KIPTV's own (KipGlyphs.Settings), cast in metal: Apple's drawing is never copied.
+ * Paper: Google TV's own gear (Material Symbols, Apache 2.0), light on Google's blue.
+ */
+internal object SettingsArt {
+    /** The tile: [width] x [height], gear in the middle. [paper]: Google's flat light gear on its blue. */
+    fun tile(width: Int, height: Int, paper: Boolean = false): Bitmap {
+        val bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
+        val canvas = Canvas(bitmap)
+        if (paper) {
+            // Google TV's own gear (Material Symbols), as Google draws it.
+            canvas.drawColor(PAPER_GROUND)
+            val side = height * 0.6f
+            canvas.drawPath(SystemArt.material(MaterialGlyphs.Settings, side, width / 2f - side / 2f, height / 2f - side / 2f), Paint(Paint.ANTI_ALIAS_FLAG).apply { color = PAPER_GEAR })
+            return bitmap
+        }
+        val ground = Paint().apply {
+            shader = LinearGradient(0f, 0f, 0f, height.toFloat(), 0xFFA9A9AF.toInt(), 0xFF6F6F75.toInt(), Shader.TileMode.CLAMP)
+        }
+        canvas.drawRect(0f, 0f, width.toFloat(), height.toFloat(), ground)
+        val side = height * 0.66f
+        gear(canvas, width / 2f, height / 2f, side, shadow = side * 0.05f)
+        return bitmap
+    }
+
+    /** The gear alone, [side] wide, with room around it ([pad]) for its shadow. [paper]: flat, light, no shadow. */
+    fun hero(side: Int, pad: Int, paper: Boolean = false): Bitmap {
+        val full = side + pad * 2
+        val bitmap = Bitmap.createBitmap(full, full, Bitmap.Config.ARGB_8888)
+        if (paper) {
+            val g = side * 0.82f
+            Canvas(bitmap).drawPath(SystemArt.material(MaterialGlyphs.Settings, g, full / 2f - g / 2f, full / 2f - g / 2f), Paint(Paint.ANTI_ALIAS_FLAG).apply { color = PAPER_GEAR })
+            return bitmap
+        }
+        gear(Canvas(bitmap), full / 2f, full / 2f, side.toFloat(), shadow = pad * 0.45f)
+        return bitmap
+    }
+
+    /**
+     * A TV input on the Home: its icon and its name ("HDMI 2", "PlayStation 5") on a dark tile — inputs have no
+     * banner of their own. [font] is KHome's face.
+     */
+    fun input(width: Int, height: Int, label: String, device: String, font: android.graphics.Typeface?, paper: Boolean): Bitmap {
+        val bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
+        val canvas = Canvas(bitmap)
+        // The device's own dark tone when it is a known one (PlayStation blue, Xbox green…), else neutral.
+        val kind = com.kiptv.home.system.Devices.kind(device)
+        val tone = com.kiptv.home.system.Devices.tone(device)
+        if (paper) canvas.drawColor(tone ?: 0xFF1D272E.toInt())
+        else {
+            val base = tone ?: 0xFF2E3034.toInt()
+            canvas.drawPaint(Paint().apply { shader = LinearGradient(0f, 0f, 0f, height.toFloat(), lighter(base, 0.10f), darker(base, 0.25f), Shader.TileMode.CLAMP) })
+        }
+        // The kind of device, drawn in lines (its dots filled), above its name.
+        val side = height * 0.40f
+        val matrix = Matrix().apply { setScale(side / 24f, side / 24f); postTranslate(width / 2f - side / 2f, height * 0.11f) }
+        val ink = 0xFFF2F2F4.toInt()
+        val line = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            color = ink; style = Paint.Style.STROKE; strokeWidth = side / 24f * 1.7f
+            strokeCap = Paint.Cap.ROUND; strokeJoin = Paint.Join.ROUND
+        }
+        val fill = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = ink }
+        for (part in kind.glyph.parts) {
+            val path = Path(part.path.asAndroidPath()).apply { transform(matrix) }
+            when (part.role) {
+                KipGlyph.Role.Dot, KipGlyph.Role.InnerDot -> canvas.drawPath(path, fill)
+                KipGlyph.Role.Knock, KipGlyph.Role.KnockLine -> Unit
+                else -> canvas.drawPath(path, line)
+            }
+        }
+        val text = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            color = ink
+            typeface = font
+            textAlign = Paint.Align.CENTER
+            textSize = height * 0.17f
+        }
+        // Shrunk to fit, never cut: the name is what tells two HDMI tiles apart.
+        while (text.measureText(label) > width * 0.86f && text.textSize > height * 0.09f) text.textSize *= 0.92f
+        val shown = if (text.measureText(label) > width * 0.86f) android.text.TextUtils.ellipsize(label, android.text.TextPaint(text), width * 0.86f, android.text.TextUtils.TruncateAt.END).toString() else label
+        canvas.drawText(shown, width / 2f, height * 0.84f, text)
+        return bitmap
+    }
+
+    private fun lighter(c: Int, f: Float): Int = android.graphics.Color.rgb(
+        (android.graphics.Color.red(c) + (255 - android.graphics.Color.red(c)) * f).toInt(),
+        (android.graphics.Color.green(c) + (255 - android.graphics.Color.green(c)) * f).toInt(),
+        (android.graphics.Color.blue(c) + (255 - android.graphics.Color.blue(c)) * f).toInt(),
+    )
+
+    private fun darker(c: Int, f: Float): Int = android.graphics.Color.rgb(
+        (android.graphics.Color.red(c) * (1 - f)).toInt(),
+        (android.graphics.Color.green(c) * (1 - f)).toInt(),
+        (android.graphics.Color.blue(c) * (1 - f)).toInt(),
+    )
+
+    /** Paper: Google TV's accent blue, and the light of its focused rows. */
+    private const val PAPER_GROUND = 0xFF004A77.toInt()
+    private const val PAPER_GEAR = 0xFFE4F3FF.toInt()
+
+    private fun gear(canvas: Canvas, cx: Float, cy: Float, side: Float, shadow: Float) {
+        val shape = shape(KipGlyphs.Settings, side, cx - side / 2f, cy - side / 2f) ?: return
+        // A soft shadow under it, a little lower: the metal stands off the ground.
+        canvas.drawPath(Path(shape).apply { offset(0f, shadow * 0.5f) }, Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            color = 0x73000000
+            maskFilter = BlurMaskFilter(shadow.coerceAtLeast(1f), BlurMaskFilter.Blur.NORMAL)
+        })
+        val top = cy - side / 2f
+        // The metal: bright at the top, greyer at the bottom, and a darker edge that gives it thickness.
+        canvas.drawPath(shape, Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            shader = LinearGradient(0f, top, 0f, top + side, intArrayOf(0xFFFBFBFC.toInt(), 0xFFDCDCE0.toInt(), 0xFFA9A9B0.toInt()), floatArrayOf(0f, 0.5f, 1f), Shader.TileMode.CLAMP)
+        })
+        canvas.drawPath(shape, Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            style = Paint.Style.STROKE
+            strokeWidth = side * 0.018f
+            color = 0x4D2A2A30
+        })
+    }
+
+    /** The glyph's filled outline with its hole cut out, scaled from its 24-point grid to [side]. */
+    private fun shape(glyph: KipGlyph, side: Float, left: Float, top: Float): Path? {
+        val outer = glyph.parts.filter { it.role == KipGlyph.Role.Shape }.map { it.path.asAndroidPath() }
+        if (outer.isEmpty()) return null
+        val result = Path()
+        outer.forEach { result.op(it, Path.Op.UNION) }
+        glyph.parts.filter { it.role == KipGlyph.Role.Knock }.forEach { result.op(it.path.asAndroidPath(), Path.Op.DIFFERENCE) }
+        result.transform(Matrix().apply { setScale(side / 24f, side / 24f); postTranslate(left, top) })
+        return result
+    }
+}

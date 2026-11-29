@@ -1,0 +1,178 @@
+diff --git a/android/app-tv/src/main/AndroidManifest.xml b/android/app-tv/src/main/AndroidManifest.xml
+index bf5611f3a..2890bc2de 100644
+--- a/android/app-tv/src/main/AndroidManifest.xml
++++ b/android/app-tv/src/main/AndroidManifest.xml
+@@ -35,6 +35,9 @@
+         <package android:name="com.brouken.player" />
+         <!-- The system TV provider, for KIPTV's rows on the home screen (HomeScreenPublisher) -->
+         <provider android:authorities="android.media.tv" />
++        <!-- KHome, our launcher: KIPTV hands it its shelf directly (HomeScreenPublisher.pushToKHome) -->
++        <provider android:authorities="com.kiptv.home.shelf" />
++        <provider android:authorities="com.kiptv.home.dev.shelf" />
+     </queries>
+ 
+     <application
+diff --git a/android/app-tv/src/main/java/com/kiptv/tv/homescreen/HomeScreenPublisher.kt b/android/app-tv/src/main/java/com/kiptv/tv/homescreen/HomeScreenPublisher.kt
+index e39563ae1..ac1f35a68 100644
+--- a/android/app-tv/src/main/java/com/kiptv/tv/homescreen/HomeScreenPublisher.kt
++++ b/android/app-tv/src/main/java/com/kiptv/tv/homescreen/HomeScreenPublisher.kt
+@@ -2,6 +2,8 @@ package com.kiptv.tv.homescreen
+ 
+ import android.annotation.SuppressLint
+ import android.content.Context
++import android.content.Intent
++import android.content.pm.PackageManager
+ import android.database.Cursor
+ import android.graphics.Bitmap
+ import android.graphics.Canvas
+@@ -56,6 +58,9 @@ import kotlinx.coroutines.sync.Mutex
+ import kotlinx.coroutines.sync.Semaphore
+ import kotlinx.coroutines.sync.withLock
+ import kotlinx.coroutines.sync.withPermit
++import org.json.JSONArray
++import org.json.JSONObject
++import java.security.MessageDigest
+ import java.time.Instant
+ import java.time.OffsetDateTime
+ import java.util.concurrent.ConcurrentHashMap
+@@ -234,6 +239,7 @@ class HomeScreenPublisher @Inject constructor(
+                     }
+                 }
+                 HomeScreenArtwork.clear(context)
++                pushToKHome(KHOME_SIGNED_OUT)
+             }
+         }
+     }
+@@ -255,6 +261,8 @@ class HomeScreenPublisher @Inject constructor(
+                     ownChannelId()?.let { channelId -> ownPrograms(channelId).forEach { deletePreview(it.id) } }
+                 }
+                 HomeScreenArtwork.clear(context)
++                // KHome gets the same answer as the system rows: nothing, and the reason, so it drops its copy.
++                pushToKHome(KHOME_LOCKED)
+             }
+             Log.d(TAG, "withdrawn: the active playlist is PIN-locked")
+             return
+@@ -290,6 +298,8 @@ class HomeScreenPublisher @Inject constructor(
+                 val channelId = syncChannel(rowCards, rowName)
+                 pruneArtwork(channelId, keep = (continueCards.orEmpty() + rowCards).mapNotNull { it.image?.ownFileName() })
+             }
++            // Until Continue Watching is loaded (null) KHome keeps what it has, like the system row.
++            if (continueCards != null) pushToKHome(KHOME_OK, continueCards, rowCards, rowName)
+         }
+         Log.d(TAG, "published ${source.token}: ${continueCards?.size ?: "-"} continue, ${rowCards.size} in the row")
+     }
+@@ -548,6 +558,93 @@ class HomeScreenPublisher @Inject constructor(
+ 
+     // endregion
+ 
++    // region KHome
++
++    /**
++     * Hands the same shelf to KHome, our launcher, when it is installed: KHome then shows KIPTV's
++     * cards without reading the system rows (which Google is retiring on Google TV) and knows WHY
++     * there is nothing to show — signed out, or a playlist locked with the account PIN, in which
++     * case it deletes its own copy. KIPTV pushes when the shelf changes; KHome never wakes KIPTV.
++     *
++     * Only to an app signed with one of our keys (KHome on Play, KHome's APK, or the key of this
++     * very build): checked here, not with a "signature" permission, because the Play build and the
++     * APK build of our apps are signed with different keys. Contract: KHome `DirectShelf.kt`.
++     */
++    private fun pushToKHome(
++        state: String,
++        continueCards: List<Card> = emptyList(),
++        rowCards: List<Card> = emptyList(),
++        rowName: String? = null,
++    ) {
++        for (authority in KHOME_AUTHORITIES) {
++            try {
++                val provider = context.packageManager.resolveContentProvider(authority, 0) ?: continue
++                if (!isOurApp(provider.packageName)) continue
++                val root = JSONObject().put("v", 1).put("state", state)
++                if (state == KHOME_OK) {
++                    val sections = JSONArray()
++                    // "continue" has no title: KHome names the row itself, in the TV's language.
++                    if (continueCards.isNotEmpty()) sections.put(khomeSection("continue", null, continueCards))
++                    if (rowCards.isNotEmpty()) sections.put(khomeSection("row", rowName, rowCards))
++                    root.put("sections", sections)
++                }
++                context.contentResolver.call(Uri.parse("content://$authority"), "shelf", root.toString(), null)
++            } catch (e: Exception) {
++                Log.w(TAG, "KHome push failed: $e")
++            }
++        }
++    }
++
++    private fun khomeSection(key: String, title: String?, cards: List<Card>): JSONObject =
++        JSONObject().put("key", key).put("title", title ?: JSONObject.NULL).put(
++            "cards",
++            JSONArray().apply {
++                cards.forEach { card ->
++                    put(
++                        JSONObject()
++                            .put("id", card.internalId)
++                            .put("title", card.title)
++                            .put("detail", if (card.season != null && card.episode != null) "S${card.season} E${card.episode}" else JSONObject.NULL)
++                            .put("image", card.image?.toString() ?: JSONObject.NULL)
++                            .put(
++                                "ratio",
++                                when (card.aspectRatio) {
++                                    TvContractCompat.PreviewProgramColumns.ASPECT_RATIO_2_3 -> 2.0 / 3.0
++                                    TvContractCompat.PreviewProgramColumns.ASPECT_RATIO_1_1 -> 1.0
++                                    else -> 16.0 / 9.0
++                                },
++                            )
++                            .put("progress", if (card.durationMs > 0 && card.positionMs > 0) card.positionMs.toDouble() / card.durationMs else JSONObject.NULL)
++                            .put("live", card.live)
++                            .put("intent", HomeScreenLink.intent(context, card.link).toUri(Intent.URI_INTENT_SCHEME)),
++                    )
++                }
++            },
++        )
++
++    /** [packageName] is signed with one of our keys. */
++    private fun isOurApp(packageName: String): Boolean {
++        val ours = KHOME_CERTIFICATES + certificatesOf(context.packageName)
++        return certificatesOf(packageName).any(ours::contains)
++    }
++
++    private fun certificatesOf(packageName: String): Set<String> = try {
++        val signatures = if (Build.VERSION.SDK_INT >= 28) {
++            val info = context.packageManager.getPackageInfo(packageName, PackageManager.GET_SIGNING_CERTIFICATES).signingInfo
++            if (info == null || info.hasMultipleSigners()) emptyArray() else info.signingCertificateHistory
++        } else {
++            @Suppress("DEPRECATION")
++            context.packageManager.getPackageInfo(packageName, PackageManager.GET_SIGNATURES).signatures
++        }
++        signatures.orEmpty().mapTo(HashSet()) { signature ->
++            MessageDigest.getInstance("SHA-256").digest(signature.toByteArray()).joinToString("") { "%02x".format(it) }
++        }
++    } catch (_: Exception) {
++        emptySet()
++    }
++
++    // endregion
++
+     // region TvProvider
+ 
+     /**
+@@ -757,5 +854,20 @@ class HomeScreenPublisher @Inject constructor(
+         const val LOGO_MAX_PX = 800
+         const val POSTER_MAX_PX = 600
+         const val CHANNEL_LOGO_PX = 256
++
++        /** KHome's door, release and development build. */
++        val KHOME_AUTHORITIES = listOf("com.kiptv.home.shelf", "com.kiptv.home.dev.shelf")
++        const val KHOME_OK = "ok"
++        const val KHOME_SIGNED_OUT = "signed_out"
++        const val KHOME_LOCKED = "locked"
++
++        /**
++         * SHA-256 of the certificates our apps are signed with: the Play key (KHome is to be enrolled on
++         * Play with KIPTV's own key) and the key of the APKs outside Play.
++         */
++        val KHOME_CERTIFICATES = setOf(
++            "54fd53e897811c2ae449e81a89e24c338ed53b6db72c4e80486be03cecfb0f41",
++            "9261f05143427d09076a6e417f04c5c6e04ea91286e5d3b11cd3e5614859ed00",
++        )
+     }
+ }

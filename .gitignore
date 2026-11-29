@@ -1,0 +1,12 @@
+build/
+.gradle/
+local.properties
+*.jks
+lab/logs/
+.DS_Store
+.kotlin/
+.idea/
+build.log
+# Schermate e video di riferimento (Apple TV, Projectivy, Google TV): pesanti, restano solo sul disco
+lab/ref/
+*.mp4

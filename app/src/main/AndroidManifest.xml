@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-feature android:name="android.software.leanback" android:required="false" />
+    <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
+
+    <!-- A Home lists and launches every app: its core purpose (Play declaration). -->
+    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" />
+    <!--
+      What the other apps publish for a TV home screen ("continue watching", their own rows): the
+      Top Shelf. Granted by the user in a system dialog. KHome never writes there.
+    -->
+    <uses-permission android:name="android.permission.READ_TV_LISTINGS" />
+    <!-- The pictures of those cards, when an app publishes them as web addresses. KHome sends nothing. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Wi-Fi, cable or no network: the icon in the top bar. -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <queries>
+        <provider android:authorities="android.media.tv" />
+    </queries>
+    <!-- The system uninstall dialog, opened from an app's menu. -->
+    <uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES" />
+    <!-- "Recent apps" of the whole TV, only if the user gives usage access in the system's own screen
+         (KHome's settings explain it first). Read when the quick panel opens, never kept. -->
+    <uses-permission android:name="android.permission.PACKAGE_USAGE_STATS" tools:ignore="ProtectedPermissions" />
+
+    <application
+        android:name=".KHomeApp"
+        android:allowBackup="false"
+        android:banner="@mipmap/banner"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.KHome">
+
+        <!--
+          The one screen. HOME + DEFAULT make it a candidate for the Home role; the launcher
+          categories let it be opened as an ordinary app before (or without) becoming the Home.
+        -->
+        <activity
+            android:name=".HomeActivity"
+            android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize|uiMode|density|fontScale|locale|layoutDirection"
+            android:excludeFromRecents="true"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:resumeWhilePausing="true"
+            android:screenOrientation="landscape"
+            android:stateNotNeeded="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.HOME" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!--
+          Sees the Home button and the stock Home coming to the front, and shows KHome instead.
+          Off until the user turns it on after KHome's own explanation (HomeSetup).
+        -->
+        <service
+            android:name=".system.HomeKeyService"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data android:name="android.accessibilityservice" android:resource="@xml/home_key_service" />
+        </service>
+
+        <!--
+          The direct channel with KIPTV (KHOME-PLAN.md § 5): KIPTV hands its shelf to KHome when it changes.
+          Exported because the caller is another app; it accepts a shelf ONLY from an app signed with one of
+          our own keys (checked in code: KIPTV on Play and KIPTV's APKs have different signatures, so a
+          "signature" permission would not do).
+        -->
+        <provider
+            android:name=".shelf.DirectShelfProvider"
+            android:authorities="${applicationId}.shelf"
+            android:exported="true" />
+
+        <!--
+          The TV's notifications, shown in KHome's panel. Off until the user allows it in the system's
+          "notification access" screen; KHome shows them and nothing else (no storage, no network).
+        -->
+        <!-- KHome's screensaver: listed by the TV among its screensavers, used only if the user picks it there. -->
+        <service
+            android:name=".system.KHomeDream"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:permission="android.permission.BIND_DREAM_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.dreams.DreamService" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </service>
+
+        <activity
+            android:name=".system.ScreensaverPreview"
+            android:exported="false"
+            android:theme="@style/Theme.KHome" />
+
+        <service
+            android:name=".system.KHomeNotifications"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService" />
+            </intent-filter>
+        </service>
+    </application>
+</manifest>

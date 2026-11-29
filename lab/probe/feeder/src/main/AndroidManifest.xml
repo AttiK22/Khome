@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-feature android:name="android.software.leanback" android:required="false" />
+    <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
+    <uses-permission android:name="com.android.providers.tv.permission.WRITE_EPG_DATA" />
+    <permission android:name="lab.khome.permission.SHELF" android:protectionLevel="signature" />
+    <queries>
+        <provider android:authorities="android.media.tv" />
+        <package android:name="lab.khome.probe" />
+        <provider android:authorities="com.kiptv.home.dev.shelf" />
+        <provider android:authorities="com.kiptv.home.shelf" />
+    </queries>
+    <application android:label="KH Feeder" android:banner="@drawable/banner" android:icon="@drawable/banner">
+        <activity android:name=".MainActivity" android:exported="true" android:launchMode="singleTask"
+            android:theme="@android:style/Theme.DeviceDefault.NoActionBar">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <!-- Direct channel, pull side, guarded by a signature permission. -->
+        <provider android:name=".ShelfProvider" android:authorities="lab.khome.feeder.shelf"
+            android:exported="true" android:readPermission="lab.khome.permission.SHELF" />
+        <!-- Same data, no manifest permission: the provider checks the caller's certificate itself. -->
+        <provider android:name=".CheckedShelfProvider" android:authorities="lab.khome.feeder.checked" android:exported="true" />
+        <!-- A TV input (a tuner), so the Home has an input to put on its grid. -->
+        <service android:name=".LabInput" android:label="Lab Tuner" android:exported="true"
+            android:permission="android.permission.BIND_TV_INPUT">
+            <intent-filter><action android:name="android.media.tv.TvInputService" /></intent-filter>
+            <meta-data android:name="android.media.tv.input" android:resource="@xml/lab_input" />
+        </service>
+        <!-- Card pictures, open to any launcher (as KIPTV's HomeScreenArtworkProvider). -->
+        <provider android:name=".ArtProvider" android:authorities="lab.khome.feeder.art" android:exported="true" />
+    </application>
+</manifest>
