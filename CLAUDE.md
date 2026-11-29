@@ -97,7 +97,9 @@ rifarle, non contraddirle senza una prova nuova.
   leggono dalle traduzioni di KIPTV. `python3 scripts/i18n_build.py` controlla (cancello duro: chiavi,
   segnaposto, a capo) e genera `res/values*/strings.xml`: **mai toccare gli strings.xml**. Un testo nuovo =
   aggiungerlo in tutte e 27 le lingue (le traduce l'agente, in linea) e rilanciare lo script. Khome segue la
-  lingua della TV: risorse Android normali, niente caricamento a mano (più leggero).
+  lingua della TV: risorse Android normali, niente caricamento a mano (più leggero). Il componente «Khome
+  Loghi» (`logos/`) ha un testo solo, il suo nome: sta in `i18n/logos.json` (27 lingue) e lo stesso script
+  scrive `logos/src/main/res/values*/strings.xml` (dal 29/11/2026; prima c'erano solo italiano e inglese).
 - Da destra a sinistra dal primo giorno: `start`/`end`, mai `left`/`right`; le frecce seguono quello che si vede.
 - Mai chiamare "cartelle" o "profili" le cose di KIPTV: sono playlist.
 
