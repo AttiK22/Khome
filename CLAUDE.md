@@ -220,6 +220,7 @@ Di KIPTV restano font, colori del tema, icone, K di caricamento. In pratica:
   scarica, controlla lo SHA-256 (anche di un file già scaricato), chiede il permesso «installa app» se manca e
   riparte da solo, installa con una sessione di sistema; la versione nuova si riapre da sola
   (`UpdateReplacedReceiver`). Riga «Aggiornamenti» nelle Impostazioni (solo build `site`).
+- **Codice Downloader di Khome: 9498040** (registrato dall'utente il 29/11, porta a `https://kiptv.app/khome/download`).
 - Pubblicare: `python3 scripts/site/publish.py` (prova a vuoto), poi `--publish` (R2 `dl.kiptv.app/Khome-<v>-<code>.apk`,
   `_redirects` `/khome/download`, `khome/latest.json`, push del sito). Il versionCode sale a ogni uscita
   (`khomeVersionCode`). Lo script rifiuta APK di prova, firme diverse, http in chiaro, modifiche non committate.

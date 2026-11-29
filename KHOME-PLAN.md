@@ -406,8 +406,9 @@ Prove fatte il 27/11 notte (emulatore Android TV 16):
   ripresa dopo il permesso (onResume), file già scaricato ricontrollato, riapertura dopo l'aggiornamento.
 - Pagine in bozza (rami a parte, non online): kiptv.app/khome (prodotto, Downloader, Play «presto», domande, privacy,
   nota sui marchi; IT+EN, le altre 21 lingue dopo il sì sui testi) e scheda «APP 002» su akode.dev (IT+EN).
-- **Da fare per uscire**: sì dell'utente sulle pagine; codice Downloader registrato dall'utente su aftvnews.com verso
-  `https://kiptv.app/khome/download` (va scritto nella pagina, ora ci sono i puntini); 21 lingue della pagina; unire i
+- Codice Downloader **9498040** (registrato dall'utente il 29/11, verificato: porta a `kiptv.app/khome/download`), già
+  nella bozza della pagina. Foto delle due pagine mandate all'utente il 29/11 sera.
+- **Da fare per uscire**: sì dell'utente sulle pagine; 21 lingue della pagina; unire i
   rami dei due siti; `scripts/site/publish.py --publish`; `sitemap.xml` del sito. Philips: per provare l'APK vero va
   disinstallata la Khome di sviluppo (chiedere).
 
