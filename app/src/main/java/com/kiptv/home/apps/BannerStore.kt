@@ -147,7 +147,6 @@ class BannerStore(private val context: Context) {
         val key = key(entry) + look
         heroes.get(key)?.let { return it }
         if (entry.promo || entry.isFolder) return null
-        if (entry.isInput) return null
         return withContext(Dispatchers.IO) {
             gate.withPermit {
                 heroes.get(key) ?: runCatching { renderHero(entry, look)?.asImageBitmap()?.also { heroes.put(key, it) } }.getOrNull()
@@ -158,6 +157,11 @@ class BannerStore(private val context: Context) {
     private fun renderHero(entry: AppEntry, look: String = "glass"): Bitmap? {
         if (entry.settings) return SettingsArt.hero(HERO, HERO_PAD, paper = look == "paper").let { it.copy(Bitmap.Config.HARDWARE, false).also { _ -> it.recycle() } }
         entry.role?.let { role -> return SystemArt.hero(role, HERO, HERO_PAD, paper = look == "paper").let { it.copy(Bitmap.Config.HARDWARE, false).also { _ -> it.recycle() } } }
+        entry.input?.let { source ->
+            // An input: its device's logo (or the drawing of its kind) on its own tone (SettingsArt.inputHero).
+            val logo = entry.logo?.let { com.kiptv.home.system.DeviceLogos.drawable(context, it) }
+            return SettingsArt.inputHero(HERO, HERO_PAD, source.label, logo, paper = look == "paper").let { it.copy(Bitmap.Config.HARDWARE, false).also { _ -> it.recycle() } }
+        }
         val pm = context.packageManager
         val info = try { pm.getActivityInfo(entry.component, 0) } catch (_: PackageManager.NameNotFoundException) { return null }
         val resource = info.iconResource

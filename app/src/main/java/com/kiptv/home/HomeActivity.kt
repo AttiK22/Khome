@@ -319,9 +319,19 @@ class HomeActivity : ComponentActivity() {
             if (!KiptvInstall.openStore(this)) page = Page.NO_STORE
             return
         }
+        // The app comes forward as the Home lets go (res/anim): KHome's own way in and out, the same on every TV.
+        val options = ActivityOptions.makeCustomAnimation(this, R.anim.app_open_enter, R.anim.app_open_exit).toBundle()
+        // The TV's own TV app, opened from its launcher entry, goes back to the last source (the Philips' does: an
+        // HDMI device, measured 29/11/2026); its tile is the aerial, so it opens on the TV channels, Android's own
+        // "watch live TV" request. Not every TV app answers it: then its usual entry.
+        if (entry.role == com.kiptv.home.apps.SystemApps.Role.TV) {
+            val channels = Intent(Intent.ACTION_VIEW)
+                .setDataAndType(android.media.tv.TvContract.Channels.CONTENT_URI, android.media.tv.TvContract.Channels.CONTENT_TYPE)
+                .setPackage(entry.packageName)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            if (runCatching { startActivity(channels, options) }.isSuccess) { app.home.opened(entry.packageName); return }
+        }
         try {
-            // The app comes forward as the Home lets go (res/anim): KHome's own way in and out, the same on every TV.
-            val options = ActivityOptions.makeCustomAnimation(this, R.anim.app_open_enter, R.anim.app_open_exit).toBundle()
             startActivity(app.apps.launchIntent(entry), options)
             app.home.opened(entry.packageName)
         } catch (_: Exception) {

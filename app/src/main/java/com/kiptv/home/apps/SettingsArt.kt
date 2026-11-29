@@ -86,16 +86,56 @@ internal object SettingsArt {
             logo.setBounds(((width - w) / 2f).toInt(), (cy - h / 2f).toInt(), ((width + w) / 2f).toInt(), (cy + h / 2f).toInt())
             logo.draw(canvas)
         } else {
-            glyph(canvas, kind.glyph, width, height, ink)
+            val side = height * 0.40f
+            glyph(canvas, kind.glyph, width / 2f - side / 2f, height * 0.11f, side, ink)
         }
         nameLine(canvas, label, width, height, font, ink)
         return bitmap
     }
 
-    /** The kind of device, drawn in lines (its dots filled), above its name. */
-    private fun glyph(canvas: Canvas, glyph: KipGlyph, width: Int, height: Int, ink: Int) {
-        val side = height * 0.40f
-        val matrix = Matrix().apply { setScale(side / 24f, side / 24f); postTranslate(width / 2f - side / 2f, height * 0.11f) }
+    /**
+     * An input on the Top Shelf, when its tile has the focus (Apple TV shows the app's mark there): the device's logo,
+     * white and large, on a rounded square of its own dark tone, standing off the page with a soft shadow; without a
+     * logo (a bare port, or no logos in this build) the drawing of its kind. [paper]: the mark alone, flat and light.
+     */
+    fun inputHero(side: Int, pad: Int, device: String, logo: android.graphics.drawable.Drawable?, paper: Boolean): Bitmap {
+        val full = side + pad * 2
+        val bitmap = Bitmap.createBitmap(full, full, Bitmap.Config.ARGB_8888)
+        val canvas = Canvas(bitmap)
+        val ink = if (paper) PAPER_GEAR else 0xFFF2F2F4.toInt()
+        if (!paper) {
+            val square = android.graphics.RectF(pad.toFloat(), pad.toFloat(), (pad + side).toFloat(), (pad + side).toFloat())
+            val corner = side * 0.225f
+            canvas.drawRoundRect(android.graphics.RectF(square.left, square.top + pad * 0.3f, square.right, square.bottom + pad * 0.3f), corner, corner, Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                color = 0x8C000000.toInt()
+                maskFilter = BlurMaskFilter(pad * 0.42f, BlurMaskFilter.Blur.NORMAL)
+            })
+            val base = com.kiptv.home.system.Devices.tone(device) ?: 0xFF2E3034.toInt()
+            canvas.drawRoundRect(square, corner, corner, Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                shader = LinearGradient(0f, square.top, 0f, square.bottom, lighter(base, 0.10f), darker(base, 0.25f), Shader.TileMode.CLAMP)
+            })
+        }
+        val c = full / 2f
+        if (logo != null) {
+            // The same weight to the eye for every logo, as on the tile: the same surface, within the square.
+            logo.mutate().setTint(ink)
+            val aspect = logo.intrinsicWidth / logo.intrinsicHeight.coerceAtLeast(1).toFloat()
+            val area = side * (if (paper) 0.62f else 0.52f)
+            var h = minOf(area / kotlin.math.sqrt(aspect), side * 0.62f)
+            var w = h * aspect
+            if (w > side * 0.74f) { w = side * 0.74f; h = w / aspect }
+            logo.setBounds((c - w / 2f).toInt(), (c - h / 2f).toInt(), (c + w / 2f).toInt(), (c + h / 2f).toInt())
+            logo.draw(canvas)
+        } else {
+            val g = side * (if (paper) 0.62f else 0.50f)
+            glyph(canvas, com.kiptv.home.system.Devices.kind(device).glyph, c - g / 2f, c - g / 2f, g, ink)
+        }
+        return bitmap
+    }
+
+    /** A glyph drawn in lines (its dots filled), [side] wide, at [left], [top]. */
+    private fun glyph(canvas: Canvas, glyph: KipGlyph, left: Float, top: Float, side: Float, ink: Int) {
+        val matrix = Matrix().apply { setScale(side / 24f, side / 24f); postTranslate(left, top) }
         val line = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             color = ink; style = Paint.Style.STROKE; strokeWidth = side / 24f * 1.7f
             strokeCap = Paint.Cap.ROUND; strokeJoin = Paint.Join.ROUND

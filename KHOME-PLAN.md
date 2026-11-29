@@ -395,6 +395,14 @@ Prove fatte il 27/11 notte (emulatore Android TV 16):
   giri puliti perché **si è piantato l'emulatore** (la macchina virtuale non rispondeva più nemmeno ad adb):
   rifatto col controllo della memoria dell'emulatore, non si è ripetuto.
 
+### 29/11 sera, 1.2: loghi nel Top Shelf, tessera TV sui canali, via gli aiutanti di sistema
+
+- Segnalato dall'utente sulla Philips: (1) nel Top Shelf degli ingressi non c'era nulla → ora il logo grande sul tono
+  del dispositivo (Vetro e Carta, disegno del tipo se non c'è logo; provato sull'emulatore); (2) «Live TV» (tessera TV)
+  apriva l'Apple TV → l'app TV torna all'ultima sorgente, ora si apre coi canali (confronto sulla Philips: prima HDMI 2,
+  dopo antenna); (3) «LiveTV» apriva Netflix → era `com.mediatek.tv.service`, il lanciatore del tasto Netflix: le app di
+  sistema solo «da telefono» senza un lavoro riconosciuto non si mostrano più.
+
 ### 29/11 sera, dopo: online, poi il blocco di Play Protect e la 1.1 senza servizio
 
 - Pubblicati la pagina kiptv.app/khome (23 lingue), l'APK 1.0 (2) e la scheda su akode.dev. Prova vera sulla Philips col

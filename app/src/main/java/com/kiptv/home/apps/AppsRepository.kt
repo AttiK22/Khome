@@ -149,6 +149,10 @@ class AppsRepository(private val context: Context) {
             val pkg = activity.packageName
             if (pkg == own || pkg == tvSettings || byPackage.containsKey(pkg)) return
             val role = roles[pkg]
+            // A system app with no TV entry point is a maker's helper the TV's own Home never shows: on the Philips
+            // "LiveTV" (MediaTek's Netflix-button launcher: it opens Netflix), its terms of use, a disclaimer. The TV's
+            // apps that matter have a TV entry, or a job we recognise (files, browser…). Phone apps installed by hand stay.
+            if (!leanback && role == null && isSystem(activity.applicationInfo)) return
             byPackage[pkg] = AppEntry(
                 packageName = pkg,
                 activityName = activity.name,
@@ -166,6 +170,9 @@ class AppsRepository(private val context: Context) {
             .forEach { add(it, leanback = false) }
         return byPackage.values.sortedBy { it.label.lowercase() }
     }
+
+    private fun isSystem(info: android.content.pm.ApplicationInfo?): Boolean =
+        info != null && info.flags and (android.content.pm.ApplicationInfo.FLAG_SYSTEM or android.content.pm.ApplicationInfo.FLAG_UPDATED_SYSTEM_APP) != 0
 
     private fun versionKey(pm: PackageManager, pkg: String): String = try {
         val info = pm.getPackageInfo(pkg, 0)

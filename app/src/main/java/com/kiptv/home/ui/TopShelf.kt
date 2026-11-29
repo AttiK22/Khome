@@ -202,10 +202,10 @@ fun TopShelfContent(
         key(shown.packageName, shown.promo) {
             if (shown.promo) {
                 KiptvPromo(Modifier.fillMaxSize())
-            } else if (shown.isFolder || shown.isInput) {
-                // A folder, an input: nothing of their own to show above the dock.
-            } else if (shown.settings) {
-                // Settings: the gear alone, large (Apple TV's); there is nothing to ask for here.
+            } else if (shown.isFolder) {
+                // A folder: nothing of its own to show above the dock.
+            } else if (shown.settings || shown.isInput) {
+                // Settings: the gear alone, large (Apple TV's); an input: its device's logo. Nothing to ask for here.
                 EmptyShelf(shown, canReadListings = true, heroFocus, dockTile, statusFocus, onHeroReady, onAskListings, onFocused)
             } else {
                 val untitled = stringResource(R.string.shelf_continue)

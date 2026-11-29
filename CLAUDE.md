@@ -183,6 +183,12 @@ Di KIPTV restano font, colori del tema, icone, K di caricamento. In pratica:
   che fanno, `SystemArt` le disegna; cambiato il disegno → alzare `SYSTEM_ART_VERSION`. Vetro = icone nostre
   (`KhGlyphs`), **mai disegni di Apple**; Carta = icone di Google (Material Symbols: si aggiungono in
   `scripts/material/symbols/` e con `python3 scripts/make_material_glyphs.py`, mai ritoccate).
+- La tessera della TV (ruolo TV) si apre coi **canali** (`VIEW TvContract.Channels`, `HomeActivity.open`): aperta dal
+  suo ingresso normale l'app TV della Philips torna all'ultima sorgente (es. l'Apple TV), misurato il 29/11.
+- Le app di sistema con solo l'ingresso «da telefono» e senza un lavoro riconosciuto non si mostrano
+  (`AppsRepository.query`): sono aiutanti del produttore che la Home della TV nasconde (sulla Philips «LiveTV» =
+  il lanciatore del tasto Netflix di MediaTek, che apre Netflix; condizioni d'uso; avviso legale).
+- Ingressi nel Top Shelf: il logo del dispositivo grande sul suo tono (`SettingsArt.inputHero`), come l'icona di un'app.
 - Prova sull'emulatore: le app vere della Philips non si installano lì (32 bit); si usano app finte con i banner
   veri (`~/KIPTV-lab/khome-notes/tessere-fase1/realart`, fuori dal repo) e `--es fakeSystem "pacchetto,…"` nella
   versione di sviluppo.
