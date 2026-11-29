@@ -8,5 +8,5 @@ https://github.com/google/material-design-icons (`symbols/web/<nome>/materialsym
   Si possono usare anche in un'app commerciale; i file non vanno ritoccati.
 - In `symbols/` gli SVG come scaricati. Per aggiungerne uno: scaricarlo con lo stesso percorso, aggiungerlo a
   `GLYPHS` in `scripts/make_material_glyphs.py` e rilanciare lo script (scrive `design/MaterialGlyphs.kt`).
-- Nel tema **Vetro** le stesse tessere usano le icone di KIPTV/KHome (`KipGlyphs`, `KhGlyphs`), mai quelle di
+- Nel tema **Vetro** le stesse tessere usano le icone di KIPTV/Khome (`KipGlyphs`, `KhGlyphs`), mai quelle di
   Apple: i disegni di Apple non si possono copiare.

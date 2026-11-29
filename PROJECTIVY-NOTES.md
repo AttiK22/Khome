@@ -1,4 +1,4 @@
-# Projectivy Launcher: cosa c'è e cosa vale per KHome
+# Projectivy Launcher: cosa c'è e cosa vale per Khome
 
 Projectivy (com.spocky.projengmenu, sviluppatore «Spocky») è il launcher alternativo più usato su Android TV.
 Gratis, con un Premium a pagamento una tantum.
@@ -29,7 +29,7 @@ testi dell'app stessa. Foto in `lab/ref/projectivy/`. (La sera prima, senza l'ap
 
 ## Cosa ne facciamo
 
-| Projectivy | KHome | Decisione |
+| Projectivy | Khome | Decisione |
 |---|---|---|
 | Riordina, Nascondi, categorie | Sposta, Nascondi, cartelle (come Apple TV) | Già coperto |
 | Avvia all'accensione (+ al risveglio, ritardo) | «All'accensione» (29/11): app o ingresso, all'avvio e al risveglio | Già coperto |
@@ -42,7 +42,7 @@ testi dell'app stessa. Foto in `lab/ref/projectivy/`. (La sera prima, senza l'ap
 | Controllo genitori per app (codice fatto di frecce/numeri, fasce orarie, 15 min senza richiedere) | — | **No** (scelta dell'utente del 29/11) |
 | Backup / ripristino delle impostazioni | — | No per ora: poche scelte |
 | Margini, spaziature, misure, font, bagliore, opacità… | — | **No**: regolazioni al millimetro (richiesta dell'utente) |
-| Sfondi da internet / da file / video | Dinamico, Semplice, Nero | No: lo sfondo di KHome è parte dell'aspetto |
+| Sfondi da internet / da file / video | Dinamico, Semplice, Nero | No: lo sfondo di Khome è parte dell'aspetto |
 | Profili di visualizzazione, menu di servizio, 4K forzato, congela app, blocca aggiornamenti di Play, pattern di calibrazione, installa app di terze parti | — | No: root, modelli specifici, o rischiosi per l'utente medio |
 | Telecomando dal telefono (QR), doppio Indietro = salvaschermo, doppio Menu = info | — | No: di nicchia |
 

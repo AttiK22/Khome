@@ -2,7 +2,7 @@
 
 Sorgente: simulatore Apple TV 4K tvOS 27 (`0B3BE056`), comandato con `~/KIPTV-lab/khome-notes/atv-drive.sh`
 (telecomando XCUITest). Schermate native 3840×2160 in `lab/ref/appletv/*.png`, fotogrammi dei video a 30 fps in
-`lab/ref/appletv/v1|v2|v3/` (fogli con `lab/tools/sheet.py`). **Misure in dp di KHome** = punti tvOS / 2
+`lab/ref/appletv/v1|v2|v3/` (fogli con `lab/tools/sheet.py`). **Misure in dp di Khome** = punti tvOS / 2
 (schermo 960×540 dp). Le tessere di tvOS sono 5:3, quelle Android 16:9: stessa larghezza, altezza 70 invece di 74,5.
 
 ## Home
@@ -51,7 +51,7 @@ righe alte 33 a passo 40, raggio ~12, fondo bianco 8%; riga a fuoco bianca piena
 grande, con ombra. Valore grigio a destra + freccia. Intestazioni di gruppo in maiuscoletto grigio 12 sp.
 Sfondo: stesso gradiente grigio-azzurro → marrone.
 
-## Differenze di KHome (versione del 27/11 sera) → cosa rifare
+## Differenze di Khome (versione del 27/11 sera) → cosa rifare
 1. Manca la dock di vetro (il segno più riconoscibile). 2. Tessere troppo grandi (5 per fila invece di 6).
 3. Top Shelf «una scheda alla volta a tutto schermo» invece delle sezioni con schede (quello che KIPTV mostra
 su Apple TV). 4. Sfondo troppo colorato. 5. Scorrimento: la dock deve salire in cima, lo shelf sfumare.

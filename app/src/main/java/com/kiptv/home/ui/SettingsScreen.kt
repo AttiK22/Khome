@@ -275,7 +275,7 @@ fun SettingsScreen(
     }
 }
 
-/** "KHome", the wordmark of its banner (scripts/make_brand_assets.py): what the settings pages are about. */
+/** "Khome", the wordmark of its banner (scripts/make_brand_assets.py): what the settings pages are about. */
 @Composable
 private fun Wordmark() {
     val context = LocalContext.current

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- The one text that is never translated. Every other text comes from i18n/ (scripts/i18n_build.py). -->
-    <string name="app_name" translatable="false">KHome</string>
+    <string name="app_name" translatable="false">Khome</string>
 </resources>

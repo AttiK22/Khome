@@ -13,7 +13,8 @@ Sources, never the generated strings.xml:
                              lines KIPTV presents itself with, for the "Install KIPTV" invitation.
 
 The check is a hard gate, like KIPTV's translate.py --validate-only: every language has every key, no
-empty text, the same placeholders (%1$s, %2$d…) and the same number of line breaks as the Italian.
+empty text, the same placeholders (%1$s, %2$d…) and the same number of line breaks as the Italian, and the
+app's name written "Khome" (lowercase h, the user's final choice of 29/11/2026), never "KHome".
 """
 import json
 import re
@@ -37,6 +38,7 @@ LANGUAGES = {
     "ko": "values-ko", "zh-Hans": "values-b+zh+Hans", "zh-Hant": "values-b+zh+Hant",
 }
 PLACEHOLDER = re.compile(r"%\d+\$[sd]")
+OLD_NAME = "KHome"  # the name people read is "Khome" (29/11/2026); KHome survives only in code names and paths
 
 
 def flatten(node, prefix=""):
@@ -86,6 +88,8 @@ def main() -> None:
                 problems.append(f"{lang}: '{key}' has different placeholders from the Italian")
             if value.count("\n") != ref.count("\n"):
                 problems.append(f"{lang}: '{key}' has a different number of line breaks from the Italian")
+            if OLD_NAME in value:
+                problems.append(f"{lang}: '{key}' writes {OLD_NAME}: the name is Khome, lowercase h")
             texts[key] = value
         for extra in sorted(set(own) - set(reference)):
             problems.append(f"{lang}: '{extra}' is not a key of it.json")

@@ -1,6 +1,6 @@
-# KHome — guida per Claude
+# Khome — guida per Claude
 
-KHome è una Home (launcher) per Android TV e Google TV ispirata ad Apple TV: dock di app in primo
+Khome è una Home (launcher) per Android TV e Google TV ispirata ad Apple TV: dock di app in primo
 piano, sopra un Top Shelf con i contenuti dell'app a fuoco, sotto tutte le altre app. Sostituisce la
 Home di sistema. App nuova, scritta da zero (nessun fork: Projectivy, FLauncher e simili sono solo
 spunto), separata da KIPTV ma con la sua identità. Fire TV fuori dalla v1.
@@ -26,7 +26,7 @@ rifarle, non contraddirle senza una prova nuova.
 
 ### Prestazioni
 - **Zero lavoro in background**: niente servizi in più, WorkManager, sveglie, rete di iniziativa
-  propria. KHome lavora solo quando è a schermo.
+  propria. Khome lavora solo quando è a schermo.
 - **La scheda grafica è il limite, non la memoria** (lezione di KIPTV sulle TV vere): niente sfocature
   dal vivo, niente grandi strati trasparenti, sfondo = un'immagine sola già pronta, **zero fotogrammi a
   riposo** (nessuna animazione che gira da ferma, nemmeno un "respiro" del fuoco), ogni punto disegnato
@@ -50,19 +50,19 @@ rifarle, non contraddirle senza una prova nuova.
 - Il servizio fa solo quello. `canRetrieveWindowContent=false`, eventi solo dai pacchetti della Home di
   sistema, mai `isAccessibilityTool`. Prima di accenderlo: spiegazione chiara dentro l'app e consenso
   (regole Play). Ogni cambiamento a cosa fa il servizio = nuova dichiarazione su Play Console.
-- **Mai** chiedere a un cliente normale di spegnere la Home di sistema (strada ADB): se poi KHome viene
+- **Mai** chiedere a un cliente normale di spegnere la Home di sistema (strada ADB): se poi Khome viene
   disinstallata resta lo schermo nero e si esce solo con ADB. La strada ADB sta in una pagina per
   esperti, con l'avviso e il comando di ritorno.
-- "Torna alla Home originale" deve funzionare sempre, da Impostazioni di KHome, in un passo.
+- "Torna alla Home originale" deve funzionare sempre, da Impostazioni di Khome, in un passo.
 
 ### KIPTV
 - KIPTV è la prima app della dock di default. Il suo Top Shelf apre direttamente il contenuto con i
   link `kiptv://play/…` / `kiptv://detail/…` che KIPTV già pubblica
   (`~/APP/KIPTV/android/app-tv/src/main/java/com/kiptv/tv/homescreen/`).
-- **Playlist bloccata col PIN = fuori dall'app resta vuoto.** KHome non mostra e non tiene su disco
-  nulla di una playlist bloccata; il PIN lo chiede KIPTV, mai KHome. Regole in
+- **Playlist bloccata col PIN = fuori dall'app resta vuoto.** Khome non mostra e non tiene su disco
+  nulla di una playlist bloccata; il PIN lo chiede KIPTV, mai Khome. Regole in
   `~/APP/KIPTV/KIPTV-PLAYLIST-PIN-LOCK-PLAN.md`.
-- Canale diretto (piano § 5): KIPTV spinge, KHome non sveglia mai KIPTV; ognuna controlla l'impronta
+- Canale diretto (piano § 5): KIPTV spinge, Khome non sveglia mai KIPTV; ognuna controlla l'impronta
   della firma dell'altra contro l'elenco delle nostre due chiavi (Play e APK hanno firme diverse).
 - Quello che tocca il codice di KIPTV segue le regole di `~/APP/KIPTV/CLAUDE.md` (6 app, release,
   ecc.) e si fa nel suo repository.
@@ -74,11 +74,19 @@ rifarle, non contraddirle senza una prova nuova.
   animazioni che continuano da ferme**. Forme e disposizione invece sono di Apple TV: vedi "Aspetto" sotto.
 - I file di KIPTV si copiano con `python3 scripts/copy_kiptv_design.py` (pacchetto `com.kiptv.designsystem`,
   intestazione "COPY"): mai ritoccarli a mano. Delle icone si copiano solo quelle in `KEEP_GLYPHS`. Le icone
-  che servono solo a KHome (rete, ingressi, recenti) stanno in `design/KhGlyphs.kt`, stesso formato.
+  che servono solo a Khome (rete, ingressi, recenti) stanno in `design/KhGlyphs.kt`, stesso formato.
 - Icona e banner: `python3 scripts/make_brand_assets.py`. **Marchio deciso dall'utente (27/11/2026)**: icona =
-  quella di KIPTV (copiata), banner = "KHome" (solo K e H maiuscole) nello stile del logo KIPTV: la K rossa del
-  logo + "Home" in Outfit Black (`scripts/fonts/`, licenza OFL accanto), stesso colore piatto delle lettere
-  di KIPTV. Non ridisegnarlo a mano: si cambia lo script.
+  quella di KIPTV (copiata), banner = la scritta nello stile del logo KIPTV: la K rossa del logo + le lettere in
+  Outfit Black (`scripts/fonts/`, licenza OFL accanto), stesso colore piatto delle lettere di KIPTV.
+  **Dal 29/11/2026 la scritta è "Khome", con la h minuscola** (scelta definitiva dell'utente; prima K e H
+  maiuscole): l'asta della h è alta quanto la K e le lettere poggiano sulla sua stessa linea. Non ridisegnarlo a
+  mano: si cambia lo script. Il logo vecchio è in `~/KIPTV-lab/khome-notes/snap-1129-1517-logo-KHome-prima.tgz`.
+- **Il nome si scrive "Khome", h minuscola, ovunque lo legga una persona** (testi delle 27 lingue, nome
+  dell'app, componente «Khome Loghi», schede e dichiarazioni per Google Play, note): scelta definitiva
+  dell'utente del 29/11/2026. `scripts/i18n_build.py` blocca un testo con la grafia con l'H maiuscola. Restano
+  con la H maiuscola solo i nomi interni, che nessuno vede e che non si toccano: classi (`KHomeApp`,
+  `KHomeDream`, `KHomeNotifications`: il salvaschermo e i servizi già scelti sulle TV sono legati a quei nomi),
+  tema `Theme.KHome`, cartella `~/APP/KHome`, emulatore `KHome_ATV`, commenti nel codice.
 - Scheda "Installa KIPTV" (quando KIPTV non c'è): `python3 scripts/make_kiptv_promo.py` copia il banner di KIPTV
   e compone la grafica del Top Shelf dalle catture vere di KIPTV (`store-screenshots/public/captures/androidtv`);
   un'immagine sola già pronta, niente composizione dal vivo. Le frasi sono quelle della scheda di KIPTV sugli
@@ -88,7 +96,7 @@ rifarle, non contraddirle senza una prova nuova.
   (riferimento `it.json`), quelli che KIPTV ha già (colori, Annulla, Chiudi…) in `i18n/borrowed.json` e si
   leggono dalle traduzioni di KIPTV. `python3 scripts/i18n_build.py` controlla (cancello duro: chiavi,
   segnaposto, a capo) e genera `res/values*/strings.xml`: **mai toccare gli strings.xml**. Un testo nuovo =
-  aggiungerlo in tutte e 27 le lingue (le traduce l'agente, in linea) e rilanciare lo script. KHome segue la
+  aggiungerlo in tutte e 27 le lingue (le traduce l'agente, in linea) e rilanciare lo script. Khome segue la
   lingua della TV: risorse Android normali, niente caricamento a mano (più leggero).
 - Da destra a sinistra dal primo giorno: `start`/`end`, mai `left`/`right`; le frecce seguono quello che si vede.
 - Mai chiamare "cartelle" o "profili" le cose di KIPTV: sono playlist.
@@ -164,8 +172,8 @@ Di KIPTV restano font, colori del tema, icone, K di caricamento. In pratica:
   come tessere (OK tenuto nel pannello Ingressi). Niente regolazioni al millimetro (richiesta dell'utente).
 
 ### Tessere delle app (dal 29/11/2026)
-- **Mai loghi o immagini di altri marchi dentro KHome** (scelta dell'utente dopo la ricerca sulle regole di Play:
-  `~/KIPTV-lab/khome-notes/tessere-fase1/REGOLE-MARCHI.md`; KHome sta sull'account Play di KIPTV). Ogni tessera di
+- **Mai loghi o immagini di altri marchi dentro Khome** (scelta dell'utente dopo la ricerca sulle regole di Play:
+  `~/KIPTV-lab/khome-notes/tessere-fase1/REGOLE-MARCHI.md`; Khome sta sull'account Play di KIPTV). Ogni tessera di
   un'app di terzi nasce dall'immagine che l'app stessa dà alla TV.
 - `BannerStore` la sistema da solo: margini per la scritta che tocca i bordi (`frame`), icona grande sul suo colore
   per le app da telefono (`iconTile`). Cambiato il disegno → alzare `ART_REV` (le immagini salvate si rifanno).
@@ -177,19 +185,19 @@ Di KIPTV restano font, colori del tema, icone, K di caricamento. In pratica:
   veri (`~/KIPTV-lab/khome-notes/tessere-fase1/realart`, fuori dal repo) e `--es fakeSystem "pacchetto,…"` nella
   versione di sviluppo.
 
-### Loghi dei dispositivi: componente aggiuntivo «KHome Loghi», FUORI dal Play (dal 29/11/2026)
+### Loghi dei dispositivi: componente aggiuntivo «Khome Loghi», FUORI dal Play (dal 29/11/2026)
 - **Scelta dell'utente (29/11 pomeriggio)**: i dispositivi collegati (PS5, Xbox, Fire TV, Mi Box, onn, Google TV
   Streamer, Apple TV…) mostrano il **logo ufficiale**, ma **solo con un'app a parte, `com.kiptv.home.logos`, che
-  non va MAI su Google Play** (si scarica da kiptv.app, come i pacchetti di icone di Projectivy). KHome resta senza
+  non va MAI su Google Play** (si scarica da kiptv.app, come i pacchetti di icone di Projectivy). Khome resta senza
   loghi: è sull'account Play di KIPTV (regole in `~/KIPTV-lab/khome-notes/tessere-fase1/REGOLE-MARCHI.md`).
   Mai mettere un logo di marca in `app/`, nella scheda dello store, negli screenshot o nei video per Play.
 - Modulo `logos/` (solo immagini, `hasCode=false`): sorgenti in `logos/art/<id>.svg` (da dove vengono:
   `logos/art/SOURCES.md`), fatte da `scripts/logos/import_logos.py` (Simple Icons e Wikimedia Commons, un solo
   contorno bianco), disegni Android da `python3 scripts/logos/make_logo_pack.py` (`--check` = controllo: le marche di
   `Devices.BRANDS` e i file devono coincidere). Logo nuovo o cambiato → alzare `versionCode` in
-  `logos/build.gradle.kts` (KHome ridisegna le tessere quando cambia).
-- KHome (`system/DeviceLogos.kt`) usa il componente solo se firmato come lei o da una chiave in `TRUSTED_SIGNERS`
-  (vuota finché non c'è la firma vera: allora ci va l'impronta della chiave di caricamento di KIPTV, perché KHome
+  `logos/build.gradle.kts` (Khome ridisegna le tessere quando cambia).
+- Khome (`system/DeviceLogos.kt`) usa il componente solo se firmato come lei o da una chiave in `TRUSTED_SIGNERS`
+  (vuota finché non c'è la firma vera: allora ci va l'impronta della chiave di caricamento di KIPTV, perché Khome
   dal Play è firmata da Google). Legge solo le immagini, mai codice. Il logo è bianco nel posto del disegno, il nome
   sotto, dimensioni «a pari peso» (stessa superficie per simboli e scritte) in `SettingsArt.input`; nel pannello
   Ingressi il logo piccolo al posto dell'icona. Impostazioni › Aspetto › «Loghi dei dispositivi» (solo se la TV ha
@@ -198,13 +206,13 @@ Di KIPTV restano font, colori del tema, icone, K di caricamento. In pratica:
 
 ### Ingressi e «Sposta» (dal 29/11/2026)
 - I nomi dei dispositivi li dà la TV (HDMI-CEC, massimo 14 caratteri): `system/Devices.kt` li rimette interi e ne
-  ricava il disegno e il tono della tessera. **Mai loghi dei marchi dentro KHome** (vedi sotto, «Loghi dei
+  ricava il disegno e il tono della tessera. **Mai loghi dei marchi dentro Khome** (vedi sotto, «Loghi dei
   dispositivi»). I dispositivi riconosciuti stanno nella Home da soli (`HomeModel.shownInputs`), quelli tolti
   dall'utente in `inputsOff`.
 - «Sposta» attraversa griglia e dock (`MoveState.shifted`); alla conferma lo stato `settling` tiene a schermo
   l'ordine nuovo finché il salvataggio non torna: non toglierlo, senza la tessera salta e il fuoco si perde.
 - Per provare i dispositivi sull'emulatore (non ha HDMI): versione di sviluppo con
-  `--es fakeInputs "PlayStation 5,Amazon Fire T,Apple TV,HDMI 3"`; il servizio della KHome vera va spento durante
+  `--es fakeInputs "PlayStation 5,Amazon Fire T,Apple TV,HDMI 3"`; il servizio della Khome vera va spento durante
   la prova (tratta quella di sviluppo come «un'altra Home» e la rimanda indietro) e riacceso alla fine.
 
 ### Schermata Home: decisioni prese pagando (non rifarle al contrario)
@@ -249,13 +257,13 @@ Di KIPTV restano font, colori del tema, icone, K di caricamento. In pratica:
   (fotogrammi disegnati da ferma: devono essere 0), `lab/feed-art.sh` (dà al `feeder` locandine vere: il Top
   Shelf si giudica con le fotografie, non con i rettangoli colorati; poi `am start -n
   lab.khome.feeder/.MainActivity --es cmd direct --es to com.kiptv.home.dev.shelf`), `lab/tools/sheet.py`
-  (foglio di fotogrammi numerati) e `lab/tools/compare.py` (Apple TV | KHome affiancati).
+  (foglio di fotogrammi numerati) e `lab/tools/compare.py` (Apple TV | Khome affiancati).
   Riferimento Apple TV: `~/KIPTV-lab/khome-notes/atv-drive.sh "passi"` comanda la Home vera sul simulatore.
 - Nelle prove: **mai sequenze di tasti alla cieca**. Si parte da uno stato noto (`am force-stop` + avvio, o
   `page.sh`), si legge `focus.sh` o una foto prima di ogni OK. `am start` da solo non riporta in cima.
 
 Trappole già pagate:
-- **La versione di sviluppo non è la Home**: lì "home" apre la Home di Google e "back" esce da KHome, e i tasti
+- **La versione di sviluppo non è la Home**: lì "home" apre la Home di Google e "back" esce da Khome, e i tasti
   dopo finiscono altrove (28/11: tre prove andate così). Per provarla da Home: avviarla, accendere il SUO
   servizio (`settings put secure enabled_accessibility_services com.kiptv.home.dev/com.kiptv.home.system.HomeKeyService`),
   e da lì **niente `start`/`force-stop`** (spegne il servizio). YouTube sull'emulatore non si chiude con Indietro.
@@ -278,7 +286,7 @@ Trappole già pagate:
 
 ## Emulatori e TV
 
-- **`KHome_ATV`** (Android TV classico, Android 16, 2 GB, con TalkBack e Play Store senza account): creato per KHome, è mio. Porta 5580, senza
+- **`KHome_ATV`** (Android TV classico, Android 16, 2 GB, con TalkBack e Play Store senza account): creato per Khome, è mio. Porta 5580, senza
   finestra: `emulator -avd KHome_ATV -port 5580 -no-window -no-audio -no-snapshot -no-boot-anim -gpu swiftshader_indirect`.
 - **`KIPTV_LowRAM_A9`** (Android 9, 1,5 GB, porta 5560): mio, per le misure "TV debole". Dentro c'è
   KIPTV collegata: non toccarla.
@@ -288,6 +296,6 @@ Trappole già pagate:
   prima di accenderne uno).
 - TV vere del salotto (Philips Android TV `192.168.1.140:5555`, 1,7 GB, 32 bit): il debug di rete lo
   riaccende l'utente. Sulla Philips la Home di Google è già spenta da lui (usa un altro launcher). Dal
-  27/11/2026 KHome (`com.kiptv.home`) è installata lì e la prova lui col telecomando: prima di installarci
+  27/11/2026 Khome (`com.kiptv.home`) è installata lì e la prova lui col telecomando: prima di installarci
   sopra guardare cosa c'è in primo piano; non cambiare chi è la Home né i servizi accesi. Mai OK alla cieca.
   L'utente non ha TV di altre marche.

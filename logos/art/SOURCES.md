@@ -1,7 +1,7 @@
-# Loghi del componente aggiuntivo «KHome Loghi»
+# Loghi del componente aggiuntivo «Khome Loghi»
 
 Ogni logo è il **marchio del suo proprietario**. Per questo stanno solo nel componente aggiuntivo
-(`com.kiptv.home.logos`), che **non va mai su Google Play**: si scarica da kiptv.app. KHome (l'app del Play) non ne
+(`com.kiptv.home.logos`), che **non va mai su Google Play**: si scarica da kiptv.app. Khome (l'app del Play) non ne
 contiene nessuno e senza componente disegna il tipo di dispositivo (`Devices.Kind`).
 
 Da dove vengono (scaricati il 29/11/2026, poi uniti in un solo contorno bianco da `scripts/logos/import_logos.py`;

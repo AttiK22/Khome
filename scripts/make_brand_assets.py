@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""KHome's logo, TV banner and icon — made like KIPTV's, with "KHome" where KIPTV's says "KIPTV".
+"""KHome's logo, TV banner and icon — made like KIPTV's, with "Khome" where KIPTV's says "KIPTV".
 
     python3 scripts/make_brand_assets.py
 
- - the wordmark: KIPTV's K (from KIPTV's logo sources) followed by "Home" in the lettering of KIPTV's
+ - the wordmark: KIPTV's K (from KIPTV's logo sources) followed by "home" in the lettering of KIPTV's
    extended logo — Outfit Black, corners slightly rounded, flat in the logo's letter colour, set tight.
-   Only K and H are capitals (the user's choice, 27/11/2026).
+   The h is lowercase, the user's final choice (29/11/2026; until then "KHome", 27/11): its stem is as
+   tall as the K and the letters stand on the K's baseline, so "Khome" reads as one word.
  - the banner: the wordmark on KIPTV's black, as KIPTV's own TV banner. In mipmap-{xhdpi,xxhdpi,xxxhdpi},
    320x180 px at xhdpi and no lower densities (Play's TV banner rule; see KIPTV's tracker, 17/09/2026).
  - the icon: KIPTV's own launcher icon, copied (the K on black).
@@ -29,7 +30,8 @@ import brand  # noqa: E402  (KIPTV's shared helper: where the logos are and how 
 
 RES = ROOT / "app/src/main/res"
 FONT = ROOT / "scripts/fonts/Outfit[wght].ttf"
-WORD = "Home"
+WORD = "home"
+TALLEST = "h"         # the letter whose top lines up with the top of the K
 
 # Measured on KIPTV's extended logo, as fractions of the K's height.
 TRACKING = -0.008      # letters set a little closer than the font's own spacing (lowercase must not touch)
@@ -46,18 +48,18 @@ def letter_colour() -> tuple:
 
 
 def wordmark(height: int) -> Image.Image:
-    """The K and "Home", K [height] px tall, on transparent."""
+    """The K and "home", K [height] px tall, on transparent."""
     k = brand.load_ink(brand.mark_path("Red"))
     k = k.resize((round(k.width * height / k.height), height), Image.LANCZOS)
 
-    # The font size at which a capital is as tall as the K.
+    # The font size at which the h (ascender to baseline) is as tall as the K.
     probe = ImageFont.truetype(str(FONT), 1000)
     probe.set_variation_by_axes([900])
-    left, top, right, bottom = probe.getbbox("H")
+    left, top, right, bottom = probe.getbbox(TALLEST)
     size = round(1000 * height / (bottom - top))
     font = ImageFont.truetype(str(FONT), size)
     font.set_variation_by_axes([900])
-    cap_top = font.getbbox("H")[1]
+    cap_top = font.getbbox(TALLEST)[1]
 
     tracking = TRACKING * height
     width = round(sum(font.getlength(c) + tracking for c in WORD)) + size

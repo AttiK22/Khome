@@ -1,9 +1,9 @@
-# KHome — piano
+# Khome — piano
 
 > Stato vivo del progetto. Aggiornarlo appena una voce cambia stato, con la data.
 > Ultimo aggiornamento: 2026-11-27 notte (tappe 1-7 fatte e provate; tasto Home del telecomando vero confermato dall'utente sulla Philips; marchio deciso; app recenti di tutta la TV, scheda "Installa KIPTV", lettore di schermo e prova di durata fatti; **Play è l'ultima cosa**; vedi "Cosa resta" in fondo).
 
-KHome è una Home per Android TV e Google TV ispirata ad Apple TV: una fila di app in primo piano
+Khome è una Home per Android TV e Google TV ispirata ad Apple TV: una fila di app in primo piano
 (la "dock"), sopra uno spazio tipo Top Shelf che mostra i contenuti dell'app a fuoco, sotto tutte le
 altre app. Prende il posto della Home di sistema. App nuova, scritta da zero, separata da KIPTV.
 
@@ -20,7 +20,7 @@ Provato il 27/11/2026 con due mini-app usa e getta (`lab/probe`: una "sonda" che
 legge i contenuti delle altre app; un "pubblicatore" che scrive contenuti finti come fa KIPTV) e due
 versioni della stessa schermata per le misure (`lab/perf`).
 
-Dove: emulatore **Android TV classico, Android 16** (`KHome_ATV`, creato per KHome), emulatore
+Dove: emulatore **Android TV classico, Android 16** (`KHome_ATV`, creato per Khome), emulatore
 **Google TV, Android 14** (quello dell'utente, avviato in sola lettura: nulla è rimasto), emulatore
 **"TV debole" Android 9, 1,5 GB** (`KIPTV_LowRAM_A9`) per le misure.
 
@@ -44,7 +44,7 @@ launcher Chill Hub con la Home di Google spenta). Fatto da solo, col telecomando
 fine tutto disinstallato e stato della Home identico a prima (confronto automatico).
 - **Lettura**: Netflix pubblica 15 schede, Prime Video 20, la TV stessa 10 canali in onda, KIPTV 20
   "continua a guardare" con le sue immagini. ⚠️ La tabella dei programmi TV lì ha **22.555 righe** e
-  quella dei canali 373 (antenna + canali in streaming del produttore): KHome non deve mai leggerle
+  quella dei canali 373 (antenna + canali in streaming del produttore): Khome non deve mai leggerle
   intere, solo le file anteprima e "continua a guardare".
 - **Ingressi**: 10, con i nomi veri ("Apple TV", "PlayStation 5", "Amazon Fire T", HDMI 1-4, i due
   sintonizzatori) e lo stato collegato/scollegato. La voce di sistema per aprirli esiste.
@@ -86,14 +86,14 @@ Altri fatti utili:
 ### 1b. Cosa si riesce a leggere dei contenuti delle altre app
 
 - Con il permesso normale "leggere i programmi TV" (`READ_TV_LISTINGS`, il sistema lo chiede con una
-  finestra sua: "Consentire a KHome di leggere tutti i programmi TV?") la sonda legge, di **tutte** le
+  finestra sua: "Consentire a Khome di leggere tutti i programmi TV?") la sonda legge, di **tutte** le
   app: la fila "Continua a guardare" di sistema (titolo, immagine, a che punto si è, link per
   riprendere), le file anteprima delle app, i loro loghi. ✅ Su Android TV 16 e su Google TV 14.
 - Su Google TV ha letto le schede **della KIPTV vera** (3.9) installata lì: titoli, avanzamento e link
   `kiptv://play/movie/…` pronti da aprire. Quindi **il Top Shelf di KIPTV funziona già con la KIPTV di
   oggi**, senza toccarla.
 - Senza permesso: zero righe. I permessi "da sistema" (vedere tutto, cronologia) non si ottengono.
-- Su Google TV le file delle app risultano "non approvate" (lì la Home di Google non le usa): KHome
+- Su Google TV le file delle app risultano "non approvate" (lì la Home di Google non le usa): Khome
   deve tenere una **sua** lista di cosa mostrare, non fidarsi di quel segno.
 - Da verificare sulla TV vera: quali app grandi scrivono davvero lì (Netflix, YouTube, Prime,
   Disney+). Resoconti del 2025 dicono di sì; Google ha annunciato che la vecchia fila "Continua a
@@ -136,7 +136,7 @@ La fluidità sull'emulatore non è misurabile in modo affidabile (numeri balleri
 Philips alla tappa 1.
 
 **Scelta: Compose "nudo"** (solo le fondamenta, senza le librerie di componenti Material/TV). Costa
-5-10 MB e pochi centesimi di secondo all'avvio, e in cambio KHome riusa così com'è l'identità di KIPTV
+5-10 MB e pochi centesimi di secondo all'avvio, e in cambio Khome riusa così com'è l'identità di KIPTV
 (K di caricamento, icone, badge, font, temi, gestione del fuoco). L'esperienza di KIPTV dice che sulle
 TV vere il limite è la scheda grafica, non la memoria: contano le regole della sezione 3, non il
 motore. Soglia di ripensamento alla tappa 1: se sulla Philips non regge il budget, si passa
@@ -158,14 +158,14 @@ altre TV: `lab/tv-readonly.sh <seriale>` (sola lettura) e `lab/tv-home-test.sh <
   WorkManager, Material). Vedi 1d.
 - **Android 8 o più** (`minSdk 26`): le file delle app esistono da lì.
 - **Zero lavoro in background**: nessun servizio in più, nessun compito programmato, nessuna rete di
-  suo. KHome lavora solo quando è a schermo. Unica eccezione: il servizio di accessibilità, che non fa
+  suo. Khome lavora solo quando è a schermo. Unica eccezione: il servizio di accessibilità, che non fa
   nulla finché non arriva il tasto Home.
 - **Regole per la scheda grafica** (la lezione di KIPTV sulle TV deboli):
   niente sfocature dal vivo; niente strati trasparenti grandi; sfondo = **un'immagine sola già
   pronta** (scurita/sfocata una volta, quando cambia, e salvata); **zero fotogrammi a riposo** (nessuna
   animazione che gira da ferma); ogni punto dello schermo disegnato al massimo ~2 volte; si disegna a
   1080p anche sui pannelli 4K; animazioni del fuoco solo su scala e posizione.
-- **Budget** (Philips, 1,7 GB): memoria a riposo ≤ 60 MB; Home premuto → KHome visibile ≤ 0,3 s; avvio a
+- **Budget** (Philips, 1,7 GB): memoria a riposo ≤ 60 MB; Home premuto → Khome visibile ≤ 0,3 s; avvio a
   freddo ≤ 1,5 s; scorrere la dock senza scatti; nessun risveglio a schermo spento.
   **Misurato il 27/11/2026 sulla Philips sotto sforzo** (la VPN dell'utente in ciclo, carico ~65), versione
   completa: appena installata 66 MB e avvio 1,1-1,5 s; **precompilata, come arriva dal Play: 47 MB e
@@ -173,7 +173,7 @@ altre TV: `lab/tv-readonly.sh <seriale>` (sola lettura) e `lab/tv-home-test.sh <
   (le Impostazioni di sistema nello stesso momento: 48 ms). Con il "profilo di base" messo nell'app la
   sera stessa (`app/src/main/baseline-prof.txt` + profileinstaller): **avvio 0,6-0,8 s, 46 MB**.
 - **Elenco app**: dal sistema (app TV e app "da telefono" installate a mano), tenuto in memoria,
-  aggiornato dagli avvisi di installazione/rimozione ricevuti solo mentre KHome vive. Icone e banner
+  aggiornato dagli avvisi di installazione/rimozione ricevuti solo mentre Khome vive. Icone e banner
   salvati su disco già rimpiccioliti.
 - **Ordine e preferenze**: un file piccolo, niente database.
 - **Diventare la Home**: vedi sezione 4.
@@ -187,30 +187,30 @@ altre TV: `lab/tv-readonly.sh <seriale>` (sola lettura) e `lab/tv-home-test.sh <
 
 ---
 
-## 4. Come KHome diventa la Home, per chi la usa
+## 4. Come Khome diventa la Home, per chi la usa
 
 Primo avvio guidato, in quest'ordine:
 
 1. **Chiede la scelta di sistema** (finestra "Imposta come Home predefinita") **solo dove può
    funzionare**, cioè dove nessun'altra Home ha la precedenza. Dove c'è la Home di Google il passo si
    salta: provato, dopo il sì la TV salta alla Home di Google e interrompe la guida senza ottenere nulla.
-   Poi controlla se il tasto Home arriva davvero a KHome. Se sì: finito.
-2. Se no: **spiega con parole chiare** cosa fa il servizio ("KHome guarda solo il tasto Home del
+   Poi controlla se il tasto Home arriva davvero a Khome. Se sì: finito.
+2. Se no: **spiega con parole chiare** cosa fa il servizio ("Khome guarda solo il tasto Home del
    telecomando e la comparsa della Home originale, per mettersi davanti; non legge lo schermo né
    quello che scrivi"), chiede il consenso e porta alla schermata di sistema per accenderlo.
 3. Per gli esperti, in una pagina a parte: la strada ADB, con l'avviso della trappola e il comando per
    tornare indietro.
 
-Tornare indietro, sempre a portata di mano in Impostazioni di KHome › "Torna alla Home originale":
-spegne il servizio (lo fa KHome da sola), rilascia la scelta di sistema, apre la Home originale.
-Con la strada del servizio, anche disinstallando KHome la TV torna alla Home originale da sola.
+Tornare indietro, sempre a portata di mano in Impostazioni di Khome › "Torna alla Home originale":
+spegne il servizio (lo fa Khome da sola), rilascia la scelta di sistema, apre la Home originale.
+Con la strada del servizio, anche disinstallando Khome la TV torna alla Home originale da sola.
 
 Regole fisse:
-- KHome **non chiede mai** a un cliente normale di spegnere la Home di sistema.
-- Il servizio fa solo tre cose: Home corto → KHome; Home lungo → pannello rapido di KHome; Home di
-  sistema comparsa → KHome davanti. Niente lettura dello schermo (`canRetrieveWindowContent=false`),
+- Khome **non chiede mai** a un cliente normale di spegnere la Home di sistema.
+- Il servizio fa solo tre cose: Home corto → Khome; Home lungo → pannello rapido di Khome; Home di
+  sistema comparsa → Khome davanti. Niente lettura dello schermo (`canRetrieveWindowContent=false`),
   eventi solo dai pacchetti della Home di sistema.
-- Se il servizio viene spento (da un aggiornamento della TV, dalla Protezione avanzata), KHome se ne
+- Se il servizio viene spento (da un aggiornamento della TV, dalla Protezione avanzata), Khome se ne
   accorge alla prima apertura e lo dice, senza insistere.
 
 ---
@@ -223,28 +223,28 @@ secondo la scelta "Home di Android TV" della playlist), le immagini servite da u
 `kiptv://play/…` e `kiptv://detail/…` che aprono direttamente il contenuto. Playlist bloccata col PIN
 o uscita dall'account: ritira tutto.
 
-**Tappa 3 (subito, senza toccare KIPTV):** KHome legge quelle righe dalla bacheca di sistema, come per
+**Tappa 3 (subito, senza toccare KIPTV):** Khome legge quelle righe dalla bacheca di sistema, come per
 le altre app.
 
 **Tappa 4 (canale diretto, cambia anche KIPTV):** provato in fase zero con le due mini-app.
 
-- **Chi parla**: è KIPTV che **spinge** il suo scaffale a KHome quando cambia (già oggi lo ricalcola
-  con calma mentre è aperta). KHome non sveglia mai KIPTV: tiene l'ultima copia su disco. Così nessuna
+- **Chi parla**: è KIPTV che **spinge** il suo scaffale a Khome quando cambia (già oggi lo ricalcola
+  con calma mentre è aperta). Khome non sveglia mai KIPTV: tiene l'ultima copia su disco. Così nessuna
   delle due lavora in background.
 - **Cosa passa** (scelta dell'utente del 27/11: lo stesso che KIPTV pubblica oggi, cioè la scelta "Home
   di Android TV" della playlist): le stesse sezioni delle righe di sistema, ognuna con titolo, immagine,
   avanzamento, link; più lo **stato**: normale / nessun accesso / **bloccata col PIN**. Il formato è in
   testa a `app/.../shelf/DirectShelf.kt`.
 - **PIN**: una playlist bloccata manda scaffale **vuoto** con lo stato "bloccata" (anche mentre è
-  aperta, anche se il blocco viene acceso dopo): KHome cancella la copia su disco e mostra solo "Apri
+  aperta, anche se il blocco viene acceso dopo): Khome cancella la copia su disco e mostra solo "Apri
   KIPTV". È la stessa regola di oggi verso la bacheca di sistema; il biglietto del cancello non cambia.
 - **Sicurezza**: ognuna delle due app controlla che l'altra sia firmata con una delle nostre due
   chiavi (elenco delle impronte dentro l'app), in entrambe le direzioni. Provato: stessa firma
   accettata, firma diversa rifiutata sia in lettura sia in scrittura. Non basta il permesso "stessa
   firma" di Android, perché KIPTV del Play e KIPTV APK hanno firme diverse.
-- **Aprire**: KHome lancia il link che riceve, verso `TvActivity` di KIPTV; ci pensa KIPTV a
+- **Aprire**: Khome lancia il link che riceve, verso `TvActivity` di KIPTV; ci pensa KIPTV a
   controllare PIN, parental control e scadenza della richiesta, come oggi.
-- **Primo avvio** (KHome installata dopo, KIPTV mai aperta da allora): KHome mostra le righe della
+- **Primo avvio** (Khome installata dopo, KIPTV mai aperta da allora): Khome mostra le righe della
   bacheca di sistema, se ci sono, altrimenti la scheda "Apri KIPTV".
 - Lato KIPTV sono pochi file accanto a `HomeScreenPublisher` (stessa lista di schede, un destinatario
   in più) ed esce con una release normale. Fino ad allora vale la tappa 3.
@@ -263,7 +263,7 @@ le altre app.
 | Disinstalla, Info app, Apri nel Play Store | ✅ | Passa dalla finestra di sistema |
 | App nuove e rimosse compaiono/spariscono da sole | ✅ | |
 | Impostazioni della TV (rotellina) | ✅ | Apre quelle di sistema |
-| Impostazioni di KHome (tema, sfondo, lingua, dock, Home originale) | ✅ | |
+| Impostazioni di Khome (tema, sfondo, lingua, dock, Home originale) | ✅ | |
 | Ora, stato Wi-Fi/rete | ✅ | Senza permessi speciali |
 | Ingressi HDMI / sorgenti | ✅ dove la TV li espone | Sull'emulatore non ce ne sono: da provare sulla Philips. Si apre anche il selettore di sistema |
 | Pannello rapido su Home lungo (impostazioni, ingressi, spegni schermo) | ✅ | Solo con la strada del servizio |
@@ -271,12 +271,12 @@ le altre app.
 | Temi KIPTV + sfondo (nero, a tema, colore dell'app a fuoco) | ✅ | Sfondi sempre "già pronti", mai effetti dal vivo |
 | 27 lingue, da destra a sinistra | ✅ | |
 | Ricerca vocale / assistente | ✅ solo il pulsante | Apre quella di sistema |
-| Notifiche | ✅ | Si leggono (provato). Serve un permesso speciale che l'utente dà a mano; KHome lo chiede solo quando si apre il pannello notifiche e, dove la schermata manca, la voce resta nascosta |
-| App recenti | ✅ 27/11 | Senza permessi: le ultime app aperte **da KHome**. Con l'"accesso ai dati di utilizzo" (Impostazioni di KHome › App recenti: spiegazione, poi la schermata di sistema): le ultime usate su tutta la TV, comunque aperte. Si legge solo all'apertura del pannello rapido, nulla viene conservato |
+| Notifiche | ✅ | Si leggono (provato). Serve un permesso speciale che l'utente dà a mano; Khome lo chiede solo quando si apre il pannello notifiche e, dove la schermata manca, la voce resta nascosta |
+| App recenti | ✅ 27/11 | Senza permessi: le ultime app aperte **da Khome**. Con l'"accesso ai dati di utilizzo" (Impostazioni di Khome › App recenti: spiegazione, poi la schermata di sistema): le ultime usate su tutta la TV, comunque aperte. Si legge solo all'apertura del pannello rapido, nulla viene conservato |
 | Cartelle di app, più pagine | ⏭ dopo | |
 | Sfondi con foto dell'utente, salvaschermo | ⏭ dopo | |
 | Profili / blocco app col PIN | ⏭ da decidere | Scelta di prodotto |
-| Consigli/pubblicità di Google, file "sponsorizzate" | ❌ mai | È uno dei motivi per cui esiste KHome |
+| Consigli/pubblicità di Google, file "sponsorizzate" | ❌ mai | È uno dei motivi per cui esiste Khome |
 | Cast, account Google, aggiornamenti di sistema | — | Restano del sistema: con la strada del servizio continuano a funzionare perché la Home originale resta sotto |
 
 ---
@@ -287,13 +287,13 @@ le altre app.
 |---|---|---|---|
 | 0 | Fase zero su emulatori | Questo documento | ✅ 27/11/2026 |
 | 0-bis | TV vere: lettura + tasto Home | Sezione 1 | ✅ 27/11/2026 sulla Philips, **anche col telecomando fisico** (provato dall'utente: "il tasto home funziona") |
-| 1 | **Scheletro**: KHome parte come app normale, dock e griglia con le app vere, le apre; fuoco e scorrimento. Misure sulla Philips contro il budget | La apri dalla Home di oggi, giri fra le app, ne apri una. Tabella delle misure | ✅ 27/11/2026: su emulatore (36 app) e sulla Philips. Philips sotto sforzo: avvio 0,5-1,0 s, 40 MB a riposo, 0 fotogrammi da ferma; navigazione 40 ms a fotogramma come le Impostazioni di sistema nello stesso momento (processore occupato dalla VPN, scheda grafica libera) |
-| 2 | **Diventare la Home e tornare indietro**: primo avvio guidato, servizio, controllo "sono davvero la Home?", ripristino | Home da dentro qualunque app → KHome; riavvio → KHome; "Torna alla Home originale" → tutto come prima; disinstallazione senza restare bloccati | ✅ 27/11/2026 su emulatore Android TV 16: guida al primo avvio passando dalle schermate vere di sistema, Home da dentro le app, ritorno con Indietro, riavvio, Home lungo, "Torna alla Home originale" in un passo, disinstallazione senza restare bloccati. Da fare con l'utente: telecomando fisico sulla Philips |
+| 1 | **Scheletro**: Khome parte come app normale, dock e griglia con le app vere, le apre; fuoco e scorrimento. Misure sulla Philips contro il budget | La apri dalla Home di oggi, giri fra le app, ne apri una. Tabella delle misure | ✅ 27/11/2026: su emulatore (36 app) e sulla Philips. Philips sotto sforzo: avvio 0,5-1,0 s, 40 MB a riposo, 0 fotogrammi da ferma; navigazione 40 ms a fotogramma come le Impostazioni di sistema nello stesso momento (processore occupato dalla VPN, scheda grafica libera) |
+| 2 | **Diventare la Home e tornare indietro**: primo avvio guidato, servizio, controllo "sono davvero la Home?", ripristino | Home da dentro qualunque app → Khome; riavvio → Khome; "Torna alla Home originale" → tutto come prima; disinstallazione senza restare bloccati | ✅ 27/11/2026 su emulatore Android TV 16: guida al primo avvio passando dalle schermate vere di sistema, Home da dentro le app, ritorno con Indietro, riavvio, Home lungo, "Torna alla Home originale" in un passo, disinstallazione senza restare bloccati. Da fare con l'utente: telecomando fisico sulla Philips |
 | 3 | **Top Shelf dalla bacheca di sistema**: KIPTV (versione di oggi) e le altre app; apre il contenuto | A fuoco su KIPTV vedi "continua a guardare", OK riprende il film; a fuoco su un'altra app vedi le sue schede | ✅ 27/11/2026: emulatore e Philips con i contenuti veri di KIPTV, Netflix e Prime Video; il link di KIPTV parte (sulla Philips KIPTV era scollegata: riproduzione da riprovare) |
-| 4 | **Canale diretto con KIPTV** (cambia anche KIPTV): scaffale completo, blocco PIN, uscita dall'account | Playlist bloccata → scaffale vuoto subito; cambio playlist → scaffale cambia; firma diversa → rifiutata | ✅ lato KHome 27/11/2026 (ricezione, firma, stati, anche mentre KHome si sta avviando). Lato KIPTV scritto e provato con la KIPTV vera su emulatore, **non applicato**: sta in `kiptv-side/khome-channel.patch` |
+| 4 | **Canale diretto con KIPTV** (cambia anche KIPTV): scaffale completo, blocco PIN, uscita dall'account | Playlist bloccata → scaffale vuoto subito; cambio playlist → scaffale cambia; firma diversa → rifiutata | ✅ lato Khome 27/11/2026 (ricezione, firma, stati, anche mentre Khome si sta avviando). Lato KIPTV scritto e provato con la KIPTV vera su emulatore, **non applicato**: sta in `kiptv-side/khome-channel.patch` |
 | 5 | **Gestione app**: sposta, dock, nascondi, disinstalla, info; installate a mano | Installi un'app a mano: compare; la sposti, la nascondi, la disinstalli | ✅ 27/11/2026 su emulatore: menu con OK lungo, Sposta (frecce, OK conferma, Indietro annulla), dock, nascondi/mostra, info, disinstalla, ritorno del fuoco |
-| 6 | **Sistema**: ora, rete, impostazioni TV e di KHome, ingressi HDMI, pannello rapido | Cambi ingresso da KHome; Home lungo apre il pannello | ✅ 27/11/2026: rete, notifiche (con spiegazione e permesso), pannello rapido su Home lungo con le app recenti, ingressi provati sulla Philips coi nomi veri. Recenti: app aperte da KHome, oppure di tutta la TV con l'accesso ai dati di utilizzo (provato su emulatore Android TV 16: la schermata di sistema esiste) |
-| 7 | **Identità**: 12 temi, font, K di caricamento, icone, badge, sfondi, animazioni del fuoco; 27 lingue + arabo | Confronto a schermo con KIPTV; giro in arabo; controlli `audit_*` | ✅ 27/11/2026: 12 temi, sfondo nero/tema/dinamico (sempre un colore piatto), K all'avvio, icone e font di KIPTV, 27 lingue complete e controllate, arabo provato (tutto specchiato). **Marchio deciso dall'utente**: icona = quella di KIPTV, banner = la scritta "KHome" nello stile del logo KIPTV (K rossa del logo + "Home" nello stesso carattere, Outfit Black) |
+| 6 | **Sistema**: ora, rete, impostazioni TV e di Khome, ingressi HDMI, pannello rapido | Cambi ingresso da Khome; Home lungo apre il pannello | ✅ 27/11/2026: rete, notifiche (con spiegazione e permesso), pannello rapido su Home lungo con le app recenti, ingressi provati sulla Philips coi nomi veri. Recenti: app aperte da Khome, oppure di tutta la TV con l'accesso ai dati di utilizzo (provato su emulatore Android TV 16: la schermata di sistema esiste) |
+| 7 | **Identità**: 12 temi, font, K di caricamento, icone, badge, sfondi, animazioni del fuoco; 27 lingue + arabo | Confronto a schermo con KIPTV; giro in arabo; controlli `audit_*` | ✅ 27/11/2026: 12 temi, sfondo nero/tema/dinamico (sempre un colore piatto), K all'avvio, icone e font di KIPTV, 27 lingue complete e controllate, arabo provato (tutto specchiato). **Marchio deciso dall'utente**: icona = quella di KIPTV, banner = la scritta con K e H maiuscole nello stile del logo KIPTV (K rossa del logo + "Home" nello stesso carattere, Outfit Black). **29/11/2026: logo e nome diventano "Khome", h minuscola** (scelta definitiva dell'utente) |
 | 8 | **Play**: testi, dichiarazione del servizio con video, scheda, prova chiusa | Invio alla revisione | ⏸ **ultima cosa da fare** (scelta dell'utente, 27/11). Risposte e testi pronti in `play/PLAY-NOTES.md` (dichiarazione del servizio, permessi, scheda IT/EN). Da fare con l'utente: creare l'app su Play **con la stessa chiave di KIPTV**, video per il modulo, screenshot, prova chiusa |
 | 9 | **Rifinitura sulle TV deboli**, prove lunghe, pubblicazione | Notte accesa senza crescita di memoria; budget rispettato | 🟡 27/11/2026: profilo di base dentro l'app; Philips sotto sforzo, versione finale: **avvio 0,6-0,8 s, 46 MB, 0 fotogrammi da ferma**. Da fare: prova lunga di una notte come Home, TalkBack, telecomando fisico, TV di altre marche |
 
@@ -302,9 +302,9 @@ le altre app.
 ## 8. Rischi aperti
 
 - **Revisione di Play sul servizio di accessibilità**: ammesso dalle regole e con precedenti, ma decide
-  chi revisiona. Piano B: KHome esce comunque come "Home da aprire" + strada ADB.
+  chi revisiona. Piano B: Khome esce comunque come "Home da aprire" + strada ADB.
 - **Aggiornamenti delle TV** che spengono il servizio o rompono la cattura (successo a Projectivy su
-  alcune TV nel 2026): KHome deve accorgersene e dirlo, mai lasciare l'utente senza Home (con la strada
+  alcune TV nel 2026): Khome deve accorgersene e dirlo, mai lasciare l'utente senza Home (con la strada
   del servizio non può succedere: sotto c'è sempre la Home originale).
 - **Telecomandi diversi**: su alcune marche il tasto "casa" manda un altro codice (Xiaomi: "tutte le
   app"). Va provato marca per marca; il servizio deve riconoscere più tasti.
@@ -328,11 +328,12 @@ fila "Continua a guardare"; istruzioni di FLauncher (gitlab.com/flauncher/flaunc
 Decise dall'utente il 27/11/2026:
 
 1. **La strada normale per i clienti è il servizio di accessibilità** (sì).
-2. **KHome è gratis per tutti.** Niente acquisti, niente legame col Premium.
+2. **Khome è gratis per tutti.** Niente acquisti, niente legame col Premium.
 3. **Il Top Shelf di KIPTV mostra la scelta "Home di Android TV" della playlist, come oggi** (una cosa
    alla volta: continua a guardare + canali recenti, oppure le tendenze). Non tutto insieme.
-4. **Nome: KHome** (solo K e H maiuscole). ID dell'app `com.kiptv.home` (proposto, diventa definitivo al primo invio a Play).
-   **Icona e banner come KIPTV**, con "KHome" al posto di "KIPTV".
+4. **Nome: Khome**, con la h minuscola, nel logo e in ogni testo (scelta definitiva dell'utente del 29/11/2026;
+   dal 27/11 era con K e H maiuscole). ID dell'app `com.kiptv.home` (proposto, diventa definitivo al primo invio a Play).
+   **Icona e banner come KIPTV**, con la scritta di Khome al posto di "KIPTV".
 5. **Notifiche e app recenti entrano nella v1**: «fai tutto, voglio uscire con un prodotto finito».
    Vale come regola generale: la v1 è un prodotto finito, non una prima versione ridotta.
 6. Dispositivi veri: **solo la Philips** (Android TV) con la Fire TV Stick collegata. Google TV si
@@ -360,8 +361,8 @@ Con l'utente:
 - **Play, per ultimo**: creare l'app con la stessa chiave di KIPTV, video per la dichiarazione del servizio,
   screenshot (`play/PLAY-NOTES.md`). Alla dichiarazione dei permessi va aggiunto l'accesso ai dati di utilizzo.
   Dal 28/11 il servizio fa anche lo standby (Spegni, timer): testo e passi del video già aggiornati lì.
-- **Philips**: «Spegni» e timer lì chiedono di accendere il servizio di accessibilità (KHome è la Home senza);
-  accenderlo o no lo decide l'utente. Il salvaschermo di KHome lo sceglie l'utente nelle impostazioni della TV.
+- **Philips**: «Spegni» e timer lì chiedono di accendere il servizio di accessibilità (Khome è la Home senza);
+  accenderlo o no lo decide l'utente. Il salvaschermo di Khome lo sceglie l'utente nelle impostazioni della TV.
 - Icone per le app più famose: fatte il 29/11 (sotto, «tessere personalizzate»); da guardare sulla Philips.
 
 Da fare (tecnico):
@@ -369,7 +370,7 @@ Da fare (tecnico):
   centro di controllo: lì si fotografa e si sfoca lo schermo) quando l'utente non la sta usando.
 - Firma di rilascio, numerazione. Git c'è dal 29/11/2026 pomeriggio (solo locale, niente remoto, richiesta
   dell'utente per vedere le modifiche in VS Code; `lab/ref/` resta fuori: ~800 MB di schermate).
-- Componente «KHome Loghi»: pagina `kiptv.app/khome-logos` + codice Downloader, firma con la chiave di caricamento
+- Componente «Khome Loghi»: pagina `kiptv.app/khome-logos` + codice Downloader, firma con la chiave di caricamento
   di KIPTV e impronta in `DeviceLogos.TRUSTED_SIGNERS` (vedi «loghi ufficiali dei dispositivi» sotto).
 - Telecomandi che mandano un altro codice per "casa" (Xiaomi) e TV di altre marche: l'utente non ne ha, si
   vedrà dalle segnalazioni dopo l'uscita. Google TV vero: solo emulatori.
@@ -394,10 +395,10 @@ Prove fatte il 27/11 notte (emulatore Android TV 16):
   giri puliti perché **si è piantato l'emulatore** (la macchina virtuale non rispondeva più nemmeno ad adb):
   rifatto col controllo della memoria dell'emulatore, non si è ripetuto.
 
-### 29/11 pomeriggio: loghi ufficiali dei dispositivi, componente «KHome Loghi» fuori dal Play
+### 29/11 pomeriggio: loghi ufficiali dei dispositivi, componente «Khome Loghi» fuori dal Play
 
 - Richiesta dell'utente: i loghi ufficiali sugli ingressi (PS5, Xbox Series X, Fire Stick, Mi Box, onn, Google TV
-  Streamer, Apple TV…). Ricordata la scelta del mattino («mai loghi dentro KHome», account Play di KIPTV) e che
+  Streamer, Apple TV…). Ricordata la scelta del mattino («mai loghi dentro Khome», account Play di KIPTV) e che
   Microsoft, Nintendo e Amazon hanno fatto togliere i loro loghi da Simple Icons: **scelta dell'utente = loghi solo
   fuori dal Play**, in un'app a parte (`com.kiptv.home.logos`, modulo `logos/`), come i pacchetti di Projectivy.
   Regole in `CLAUDE.md`, «Loghi dei dispositivi».
@@ -407,7 +408,7 @@ Prove fatte il 27/11 notte (emulatore Android TV 16):
 - Provato sull'emulatore (versione di sviluppo con 11 dispositivi finti): senza componente = disegni di prima;
   installato il componente le tessere passano ai loghi da sole, senza riavviare; tolto, tornano i disegni;
   «Loghi dei dispositivi» Sì/No e «Aggiungi ›» con la pagina; pannello Ingressi coi loghi (riga a fuoco: logo
-  nero); Vetro e Carta. **Sulla Philips vera** (versione definitiva + componente, KHome resta la Home): PlayStation
+  nero); Vetro e Carta. **Sulla Philips vera** (versione definitiva + componente, Khome resta la Home): PlayStation
   5, Apple TV e Fire TV della dock coi loghi ufficiali.
 - Da fare al lancio: pagina `kiptv.app/khome-logos` (+ codice Downloader) col componente firmato con la chiave di
   caricamento di KIPTV, e la sua impronta in `DeviceLogos.TRUSTED_SIGNERS`. Mai nella scheda Play.
@@ -433,8 +434,8 @@ Prove fatte il 27/11 notte (emulatore Android TV 16):
 - **A, automatica per tutte le app** (`BannerStore`): un banner con la scritta fino ai bordi su un fondo piatto
   (TiviMate, YouTube Music) viene rimpicciolito sul suo stesso fondo (margini misurati: sotto il 10% ai lati);
   un'app da telefono mostra la sua icona grande sul suo colore (icona moderna: il suo fondo riempie la tessera);
-  un «banner» quadrato non viene più tagliato. KIPTV e KHome restano come sono. Nessuna immagine di marchi
-  dentro KHome: tutto viene dall'app stessa.
+  un «banner» quadrato non viene più tagliato. KIPTV e Khome restano come sono. Nessuna immagine di marchi
+  dentro Khome: tutto viene dall'app stessa.
 - **Tessere della TV** (`SystemApps` + `SystemArt`): TV/antenna, lettore multimediale, foto, aiuto, browser, file,
   riconosciute dal lavoro che fanno (intent di sistema) più un elenco corto di app note (Philips/MediaTek,
   Xiaomi). Vetro: un colore per lavoro + icona nostra in rilievo (nuove in `KhGlyphs`: AntennaTv, Help, Globe);
@@ -453,7 +454,7 @@ Prove fatte il 27/11 notte (emulatore Android TV 16):
 - Richiesta dell'utente: il vetro sembrava solo una sfocatura. Studiati AndroidLiquidGlass di Kyant (libreria
   `io.github.kyant0:backdrop`, Apache 2.0: lente solo da Android 13, sfocatura da 12, ridisegna lo sfondo vivo) e
   Prismal (OpenGL, formule pubblicate: profilo ad arco di cerchio, Snell, Fresnel). **Nessuna libreria aggiunta**:
-  KHome scrive il suo programma per la scheda grafica (`design/LiquidGlass.kt`, AGSL) sulla stessa foto dello
+  Khome scrive il suo programma per la scheda grafica (`design/LiquidGlass.kt`, AGSL) sulla stessa foto dello
   schermo di sempre, così niente lavoro a ogni fotogramma e le TV fino ad Android 12 restano col vetro di prima.
 - Cosa cambia: poca sfocatura (la foto per la lente è a 1/3 dello schermo, sfocata di 2 punti, invece di 1/6
   sfocata di 6), una fascia lungo il bordo che piega come una goccia ciò che c'è appena fuori, una leggera
@@ -472,7 +473,7 @@ Prove fatte il 27/11 notte (emulatore Android TV 16):
 - Come funziona (letto su ChillHub e su Downloader della Philips, 2.0.4): Downloader accetta l'indirizzo
   `downloader://<codice>` (lo dichiara nel suo manifest, ChillHub usa proprio quello); di riserva
   `https://aftv.news/<codice>`. Il codice di KIPTV porta a kiptv.app/fire (verificato: 301 verso go.aftvnews.com).
-  KHome non scarica e non installa nulla da sé (`system/DownloaderCodes.kt`).
+  Khome non scarica e non installa nulla da sé (`system/DownloaderCodes.kt`).
 - Senza Downloader: al posto del campo «Installa Downloader» (Google Play); senza Google Play, dice di cercarlo
   nello store della TV.
 - Provato su emulatore: Downloader vero non gira lì (solo 32 bit); provato con una finta Downloader
@@ -498,11 +499,11 @@ Prove fatte il 27/11 notte (emulatore Android TV 16):
 
 Scelte dell'utente (29/11): «Rinomina» sì; blocco delle app col PIN **no**. Domanda: chi riconosce PS5, Apple TV,
 Fire Stick? → **la TV, tramite HDMI-CEC**: il dispositivo manda il suo nome (max 14 caratteri: sulla Philips il
-27/11 «Amazon Fire T», «PlayStation 5», «Apple TV»), la TV lo mette come ingresso «figlio» della porta, KHome
+27/11 «Amazon Fire T», «PlayStation 5», «Apple TV»), la TV lo mette come ingresso «figlio» della porta, Khome
 lo legge. Un'app non può cambiare quel nome per tutta la TV (il nome personalizzato di Android sta nelle
-impostazioni protette: serve un permesso che un'app normale non ha); KHome legge comunque il nome personalizzato
+impostazioni protette: serve un permesso che un'app normale non ha); Khome legge comunque il nome personalizzato
 se la TV ne ha uno. Il nome di un'app, nessun launcher può cambiarlo fuori da sé.
-- **Rinomina** nel menu di app e dispositivi (cartelle già c'era): solo in KHome, con «Nome originale» per tornare
+- **Rinomina** nel menu di app e dispositivi (cartelle già c'era): solo in Khome, con «Nome originale» per tornare
   indietro; l'elenco segue il nuovo nome e il cursore resta sull'app. Salvato in `PrefsData.names`.
 - **Dispositivi** (`system/Devices.kt`): dal nome della TV il tipo (console, box, chiavetta, decoder, lettore di
   dischi, computer, soundbar, porta) e un tono scuro per i più famosi (PlayStation blu, Xbox verde, Nintendo rosso,
@@ -564,8 +565,8 @@ famose: idea per dopo, non urgente.
   «Cartella». Provato su emulatore, anche in arabo.
 - **Spegni e timer**: nel centro di controllo «Spegni» è la tessera grande (come Apple TV); «Timer di spegnimento»
   apre 2 ore / 1 ora / 30 / 15 minuti, la capsula mostra «Spegnimento tra N min», un avviso un minuto prima,
-  sopravvive a un riavvio di KHome, si annulla se la TV si spegne in altro modo. Lo fa il servizio di
-  accessibilità (standby di sistema). Dove KHome è la Home senza servizio (la Philips) «Spegni» spiega e chiede
+  sopravvive a un riavvio di Khome, si annulla se la TV si spegne in altro modo. Lo fa il servizio di
+  accessibilità (standby di sistema). Dove Khome è la Home senza servizio (la Philips) «Spegni» spiega e chiede
   di accenderlo. Testi del servizio e note per Play aggiornati (`play/PLAY-NOTES.md`): **dichiarazione da rifare**.
 - **Salvaschermo**: `KHomeDream`, compare fra i salvaschermo della TV e si usa solo se lo sceglie l'utente;
   immagini larghe del Top Shelf a tutto schermo, che si avvicinano piano e sfumano, titolo e app in basso, ora
@@ -587,7 +588,7 @@ menu». Rifatto lo stesso giorno (regole in `CLAUDE.md`, "Aspetto"):
 - Provato su emulatore: inglese e arabo, locandine e immagini larghe, "Sposta", menu, pagine, lettore di
   schermo (col lettore acceso lo scaffale mostra due pulsanti precedente/successivo, perché TalkBack non
   lascia arrivare sinistra/destra all'app). Versione definitiva: avvio 0,27 s, 0 fotogrammi a riposo, 45 MB.
-- **Installata sulla Philips il 27/11 alle 22:55** (era sul salvaschermo; KHome è rimasta la Home).
+- **Installata sulla Philips il 27/11 alle 22:55** (era sul salvaschermo; Khome è rimasta la Home).
   **Da vedere con l'utente**: è il suo giudizio sull'aspetto che conta; sulla Philips non ho misurato il nuovo
   aspetto (scheda grafica debole: immagine a tutto schermo + sfondo sono due strati in più di prima).
 
