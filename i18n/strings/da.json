@@ -113,5 +113,11 @@
   "downloader_invalid": "Koden er for kort.",
   "logos_title": "Enhedslogoer",
   "logos_add": "Tilføj",
-  "logos_text": "For at se de officielle logoer på de enheder, der er tilsluttet dit tv (PlayStation, Xbox, Fire TV…), skal du bruge »Khome Logos«, en gratis udvidelse: logoerne tilhører deres mærker og er derfor ikke en del af Khome.\nHent den på %1$s"
+  "logos_text": "For at se de officielle logoer på de enheder, der er tilsluttet dit tv (PlayStation, Xbox, Fire TV…), skal du bruge »Khome Logos«, en gratis udvidelse: logoerne tilhører deres mærker og er derfor ikke en del af Khome.\nHent den på %1$s",
+  "update_body": "Khome version %1$s er klar til installation.",
+  "update_downloading": "Henter Khome version %1$s…",
+  "update_installing": "Installerer version %1$s… Hvis systemskærmen vises, så bekræft.",
+  "update_install_failed": "Systemet installerede ikke opdateringen (%1$s). Prøv igen.",
+  "update_permission_body": "Dit tv skal give Khome lov til at installere apps: åbn indstillingerne, slå kontakten for Khome til, og kom tilbage hertil. Opdateringen fortsætter af sig selv.",
+  "update_status_available": "Tilgængelig: %1$s"
 }

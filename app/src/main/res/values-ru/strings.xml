@@ -28,6 +28,7 @@
     <string name="common_close">Закрыть</string>
     <string name="common_off">Выключено</string>
     <string name="common_on">Включено</string>
+    <string name="common_retry">Повторить</string>
     <string name="downloader_example">Напр. 6562468 (KIPTV)</string>
     <string name="downloader_install">Установить Downloader</string>
     <string name="downloader_invalid">Код слишком короткий.</string>
@@ -150,4 +151,23 @@
     <string name="theme_glass">Стекло</string>
     <string name="theme_paper">Бумага</string>
     <string name="theme_title">Тема</string>
+    <string name="update_body">Версия Khome %1$s готова к установке.</string>
+    <string name="update_check_now">Проверить сейчас</string>
+    <string name="update_checking">Проверка…</string>
+    <string name="update_downloading">Загрузка версии Khome %1$s…</string>
+    <string name="update_failed_body">Не удалось загрузить. Проверьте подключение и попробуйте снова.</string>
+    <string name="update_install">Установить</string>
+    <string name="update_install_failed">Система не установила обновление (%1$s). Попробуйте ещё раз.</string>
+    <string name="update_installing">Установка версии %1$s… Если появится экран системы, подтвердите.</string>
+    <string name="update_later">Позже</string>
+    <string name="update_now">Обновить сейчас</string>
+    <string name="update_open_settings">Открыть настройки</string>
+    <string name="update_permission_body">Телевизор должен разрешить Khome устанавливать приложения: откройте настройки, включите переключатель Khome и вернитесь сюда. Обновление продолжится само.</string>
+    <string name="update_permission_title">Разрешите установку</string>
+    <string name="update_ready_body">Загрузка завершена. Нажмите «Установить» и подтвердите на системном экране.</string>
+    <string name="update_row">Обновления</string>
+    <string name="update_status_available">Доступна: %1$s</string>
+    <string name="update_title">Доступно обновление</string>
+    <string name="update_up_to_date">Актуальная версия</string>
+    <string name="update_verifying">Проверка файла…</string>
 </resources>

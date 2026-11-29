@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Site APK only (build type "site", kiptv.app): what Khome needs to update itself, which the Play app must not
+  declare. The engine is in update/ and stays inert in every other build (BuildConfig.SITE).
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+
+    <!-- Plain http only in a test build (-Pkhome.updateTest, app/build.gradle.kts): never in a published APK. -->
+    <application android:usesCleartextTraffic="${updateCleartext}">
+        <!-- The system installer's answers (confirm, done, failed) for the update session. -->
+        <receiver
+            android:name=".update.UpdateInstallReceiver"
+            android:exported="false" />
+
+        <!-- The new version, just installed: Khome opens again when the update was started from it. -->
+        <receiver
+            android:name=".update.UpdateReplacedReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+
+        <!-- Only when the system refuses a session: the downloaded APK, opened by the system installer. -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.update"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/khome_update_paths" />
+        </provider>
+    </application>
+</manifest>

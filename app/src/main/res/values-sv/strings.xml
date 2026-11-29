@@ -28,6 +28,7 @@
     <string name="common_close">Stäng</string>
     <string name="common_off">Av</string>
     <string name="common_on">På</string>
+    <string name="common_retry">Försök igen</string>
     <string name="downloader_example">T.ex. 6562468 (KIPTV)</string>
     <string name="downloader_install">Installera Downloader</string>
     <string name="downloader_invalid">Koden är för kort.</string>
@@ -150,4 +151,23 @@
     <string name="theme_glass">Glas</string>
     <string name="theme_paper">Papper</string>
     <string name="theme_title">Tema</string>
+    <string name="update_body">Khome version %1$s är redo att installeras.</string>
+    <string name="update_check_now">Kontrollera nu</string>
+    <string name="update_checking">Kontrollerar…</string>
+    <string name="update_downloading">Hämtar Khome version %1$s…</string>
+    <string name="update_failed_body">Nedladdningen misslyckades. Kontrollera anslutningen och försök igen.</string>
+    <string name="update_install">Installera</string>
+    <string name="update_install_failed">Systemet installerade inte uppdateringen (%1$s). Försök igen.</string>
+    <string name="update_installing">Installerar version %1$s… Om systemskärmen visas, bekräfta.</string>
+    <string name="update_later">Senare</string>
+    <string name="update_now">Uppdatera nu</string>
+    <string name="update_open_settings">Öppna inställningar</string>
+    <string name="update_permission_body">Din tv måste tillåta Khome att installera appar: öppna inställningarna, slå på reglaget för Khome och kom tillbaka hit. Uppdateringen fortsätter av sig själv.</string>
+    <string name="update_permission_title">Tillåt installationen</string>
+    <string name="update_ready_body">Nedladdningen är klar. Tryck på Installera och bekräfta på systemskärmen.</string>
+    <string name="update_row">Uppdateringar</string>
+    <string name="update_status_available">Tillgänglig: %1$s</string>
+    <string name="update_title">Uppdatering tillgänglig</string>
+    <string name="update_up_to_date">Uppdaterad</string>
+    <string name="update_verifying">Kontrollerar filen…</string>
 </resources>

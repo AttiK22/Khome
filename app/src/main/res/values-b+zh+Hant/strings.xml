@@ -28,6 +28,7 @@
     <string name="common_close">關閉</string>
     <string name="common_off">關閉</string>
     <string name="common_on">開啟</string>
+    <string name="common_retry">重試</string>
     <string name="downloader_example">例如 6562468（KIPTV）</string>
     <string name="downloader_install">安裝 Downloader</string>
     <string name="downloader_invalid">代碼太短。</string>
@@ -150,4 +151,23 @@
     <string name="theme_glass">玻璃</string>
     <string name="theme_paper">紙張</string>
     <string name="theme_title">主題</string>
+    <string name="update_body">Khome %1$s 版已可安裝。</string>
+    <string name="update_check_now">立即檢查</string>
+    <string name="update_checking">檢查中…</string>
+    <string name="update_downloading">正在下載 Khome %1$s 版…</string>
+    <string name="update_failed_body">下載失敗。請檢查網路連線後再試一次。</string>
+    <string name="update_install">安裝</string>
+    <string name="update_install_failed">系統未安裝更新（%1$s）。請再試一次。</string>
+    <string name="update_installing">正在安裝 %1$s 版… 如果出現系統畫面，請確認。</string>
+    <string name="update_later">稍後</string>
+    <string name="update_now">立即更新</string>
+    <string name="update_open_settings">開啟設定</string>
+    <string name="update_permission_body">電視需要允許 Khome 安裝應用程式：開啟設定，開啟 Khome 的開關，然後回到這裡。更新會自動繼續。</string>
+    <string name="update_permission_title">允許安裝</string>
+    <string name="update_ready_body">下載完成。請按「安裝」，並在系統畫面中確認。</string>
+    <string name="update_row">更新</string>
+    <string name="update_status_available">可用：%1$s</string>
+    <string name="update_title">有可用的更新</string>
+    <string name="update_up_to_date">已是最新</string>
+    <string name="update_verifying">正在驗證檔案…</string>
 </resources>

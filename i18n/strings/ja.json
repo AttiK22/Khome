@@ -113,5 +113,11 @@
   "downloader_invalid": "コードが短すぎます。",
   "logos_title": "デバイスのロゴ",
   "logos_add": "追加",
-  "logos_text": "テレビにつないだデバイス（PlayStation、Xbox、Fire TV など）の公式ロゴを表示するには、無料の追加パック「Khome Logos」が必要です。ロゴは各ブランドのものなので、Khome には含まれていません。\n%1$s から入手できます"
+  "logos_text": "テレビにつないだデバイス（PlayStation、Xbox、Fire TV など）の公式ロゴを表示するには、無料の追加パック「Khome Logos」が必要です。ロゴは各ブランドのものなので、Khome には含まれていません。\n%1$s から入手できます",
+  "update_body": "Khome のバージョン %1$s をインストールできます。",
+  "update_downloading": "Khome のバージョン %1$s をダウンロードしています…",
+  "update_installing": "バージョン %1$s をインストールしています… システムの画面が表示されたら、確定してください。",
+  "update_install_failed": "システムがアップデートをインストールしませんでした（%1$s）。もう一度お試しください。",
+  "update_permission_body": "テレビで Khome にアプリのインストールを許可する必要があります。設定を開いて Khome のスイッチをオンにし、ここに戻ってください。アップデートは自動で続きます。",
+  "update_status_available": "入手可能: %1$s"
 }

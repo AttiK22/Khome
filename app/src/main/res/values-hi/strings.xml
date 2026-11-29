@@ -28,6 +28,7 @@
     <string name="common_close">बंद करें</string>
     <string name="common_off">बंद</string>
     <string name="common_on">चालू</string>
+    <string name="common_retry">पुनः प्रयास करें</string>
     <string name="downloader_example">जैसे 6562468 (KIPTV)</string>
     <string name="downloader_install">Downloader इंस्टॉल करें</string>
     <string name="downloader_invalid">कोड बहुत छोटा है।</string>
@@ -150,4 +151,23 @@
     <string name="theme_glass">कांच</string>
     <string name="theme_paper">काग़ज़</string>
     <string name="theme_title">थीम</string>
+    <string name="update_body">Khome का संस्करण %1$s इंस्टॉल करने के लिए तैयार है।</string>
+    <string name="update_check_now">अभी जाँचें</string>
+    <string name="update_checking">जाँच हो रही है…</string>
+    <string name="update_downloading">Khome का संस्करण %1$s डाउनलोड हो रहा है…</string>
+    <string name="update_failed_body">डाउनलोड नहीं हो सका। कनेक्शन जाँचें और फिर से कोशिश करें।</string>
+    <string name="update_install">इंस्टॉल करें</string>
+    <string name="update_install_failed">सिस्टम ने अपडेट इंस्टॉल नहीं किया (%1$s)। फिर से कोशिश करें।</string>
+    <string name="update_installing">संस्करण %1$s इंस्टॉल हो रहा है… अगर सिस्टम की स्क्रीन दिखे, तो पुष्टि करें।</string>
+    <string name="update_later">बाद में</string>
+    <string name="update_now">अभी अपडेट करें</string>
+    <string name="update_open_settings">सेटिंग खोलें</string>
+    <string name="update_permission_body">टीवी को Khome को ऐप इंस्टॉल करने की अनुमति देनी होगी: सेटिंग खोलें, Khome का स्विच चालू करें और यहाँ लौटें। अपडेट अपने आप जारी रहेगा।</string>
+    <string name="update_permission_title">इंस्टॉल की अनुमति दें</string>
+    <string name="update_ready_body">डाउनलोड पूरा हुआ। इंस्टॉल करें दबाएँ और सिस्टम स्क्रीन पर पुष्टि करें।</string>
+    <string name="update_row">अपडेट</string>
+    <string name="update_status_available">उपलब्ध: %1$s</string>
+    <string name="update_title">अपडेट उपलब्ध है</string>
+    <string name="update_up_to_date">अप टू डेट</string>
+    <string name="update_verifying">फ़ाइल की जाँच हो रही है…</string>
 </resources>

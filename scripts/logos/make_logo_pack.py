@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """The "KHome Loghi" add-on's pictures, from logos/art/ (no extra packages needed).
 
-    python3 scripts/logos/make_logo_pack.py           # writes logos/src/main/res/drawable/logo_<id>.xml
+    python3 scripts/logos/make_logo_pack.py           # writes logos/drawables/drawable/logo_<id>.xml
     python3 scripts/logos/make_logo_pack.py --check   # only checks (exit 1 if anything is stale or missing)
 
 logos/art/<id>.svg (one path, cropped to its ink: made by import_logos.py) becomes an Android vector drawable,
 white, its proportions kept. The ids must be the brands KHome asks for (Devices.BRANDS in
 app/src/main/java/com/kiptv/home/system/Devices.kt): the check fails when one side has a brand the other lacks.
-After a change, raise versionCode in logos/build.gradle.kts (KHome draws its tiles again when it changes).
+After a change, raise khome.logosVersion in gradle.properties (Khome draws its tiles again when it changes).
 """
 import re
 import sys
@@ -15,7 +15,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 ART = ROOT / "logos" / "art"
-OUT = ROOT / "logos" / "src" / "main" / "res" / "drawable"
+# Shared by the add-on (logos/build.gradle.kts) and by the site APK that carries the logos inside (app, build type "site").
+OUT = ROOT / "logos" / "drawables" / "drawable"
 DEVICES = ROOT / "app" / "src" / "main" / "java" / "com" / "kiptv" / "home" / "system" / "Devices.kt"
 # The longest side of the drawable's own size, in dp (KHome draws it at the size it needs).
 SIDE_DP = 48

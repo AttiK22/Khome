@@ -1,5 +1,6 @@
 package com.kiptv.home
 
+import androidx.lifecycle.repeatOnLifecycle
 import com.kiptv.home.design.Lab
 import android.content.Intent
 import android.os.Build
@@ -48,7 +49,7 @@ import com.kiptv.home.ui.SettingsScreen
 
 /** The Home: the one screen of the app. Its pages (settings, the setup guide) are windows above it. */
 class HomeActivity : ComponentActivity() {
-    private enum class Page { SETUP, SETTINGS, INPUTS, NOTIFICATIONS, QUICK, NO_STORE, POWER_SERVICE }
+    private enum class Page { SETUP, SETTINGS, INPUTS, NOTIFICATIONS, QUICK, NO_STORE, POWER_SERVICE, UPDATE }
 
     private var homePresses by mutableIntStateOf(0)
     private var homeMode by mutableStateOf(HomeMode.NONE)
@@ -91,6 +92,12 @@ class HomeActivity : ComponentActivity() {
             renameApp = { key, name -> app.home.rename(key, name) },
         )
         debugPage(intent)
+        // A new version of the site APK: its notice comes over the Home by itself, never over another page.
+        if (app.updates.enabled) lifecycleScope.launch {
+            lifecycle.repeatOnLifecycle(androidx.lifecycle.Lifecycle.State.STARTED) {
+                app.updates.state.collect { s -> if (app.updates.needsUser(s) && page == null) openPanel(Page.UPDATE) }
+            }
+        }
         setContent {
             val state by app.home.state.collectAsState()
             val prefs by app.prefs.data.collectAsState()
@@ -145,6 +152,8 @@ class HomeActivity : ComponentActivity() {
                     logosInstalled = logos > 0,
                     deviceLogos = prefs.deviceLogos,
                     onDeviceLogos = { on -> app.prefs.update { it.copy(deviceLogos = on) } },
+                    updates = app.updates.takeIf { it.enabled },
+                    onOpenUpdate = { app.updates.offer(); page = Page.UPDATE },
                     onUnhide = { app.home.unhide(it) },
                     onMakeHome = { page = Page.SETUP },
                     onRestoring = { app.prefs.update { it.copy(homeByService = false) } },
@@ -152,6 +161,13 @@ class HomeActivity : ComponentActivity() {
                 )
                 Page.INPUTS -> InputsPanel(backdrop, onHome = (state.dock + state.others).flatMap { it.folder ?: listOf(it) }.mapNotNull { it.input?.inputId }.toSet(), names = prefs.names, onToggleHome = { app.home.toggleInput(it) }, logos = logos > 0 && prefs.deviceLogos, onDismiss = { page = null })
                 Page.NOTIFICATIONS -> NotificationsPanel(backdrop, onDismiss = { page = null })
+                Page.UPDATE -> {
+                    val update by app.updates.state.collectAsState()
+                    // Closed by Back or its button: "Later" for a version only offered, a stop for the rest.
+                    val close = { if (update is com.kiptv.home.update.UpdateManager.State.Available) app.updates.later() else app.updates.close(); page = null }
+                    if (update is com.kiptv.home.update.UpdateManager.State.Hidden) androidx.compose.runtime.SideEffect { page = null }
+                    else com.kiptv.home.ui.UpdateSheet(update, app.updates, backdrop, onDismiss = close)
+                }
                 Page.NO_STORE -> NoStorePanel(onDismiss = { page = null })
                 Page.POWER_SERVICE -> PowerServicePage(backdrop, onDismiss = { page = null; reopenControl = HomeKeyService.returnToGuide })
                 Page.QUICK -> QuickPanel(
@@ -198,6 +214,10 @@ class HomeActivity : ComponentActivity() {
         super.onResume()
         homeMode = HomeStatus.mode(this)
         val app = application as KHomeApp
+        // The site APK looks for a new version of itself (every 6 hours at most), and goes on with an install once
+        // the TV allows it. On resume, not on start: Android TV's settings open as a side panel and the Home behind
+        // is never stopped, so coming back from them is only a resume. The Play app does nothing here.
+        app.updates.onForeground()
         // The TV was just switched on and the user wants an app rather than the Home: open it (once).
         BootApp.onWake = { runOnUiThread { if (lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED)) openBootApp() } }
         openBootApp()

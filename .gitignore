@@ -10,3 +10,4 @@ build.log
 # Schermate e video di riferimento (Apple TV, Projectivy, Google TV): pesanti, restano solo sul disco
 lab/ref/
 *.mp4
+release-artifacts/

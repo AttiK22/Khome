@@ -28,6 +28,7 @@
     <string name="common_close">閉じる</string>
     <string name="common_off">オフ</string>
     <string name="common_on">オン</string>
+    <string name="common_retry">再試行</string>
     <string name="downloader_example">例：6562468（KIPTV）</string>
     <string name="downloader_install">Downloader をインストール</string>
     <string name="downloader_invalid">コードが短すぎます。</string>
@@ -150,4 +151,23 @@
     <string name="theme_glass">ガラス</string>
     <string name="theme_paper">ペーパー</string>
     <string name="theme_title">テーマ</string>
+    <string name="update_body">Khome のバージョン %1$s をインストールできます。</string>
+    <string name="update_check_now">今すぐ確認</string>
+    <string name="update_checking">確認中…</string>
+    <string name="update_downloading">Khome のバージョン %1$s をダウンロードしています…</string>
+    <string name="update_failed_body">ダウンロードに失敗しました。接続を確認してもう一度お試しください。</string>
+    <string name="update_install">インストール</string>
+    <string name="update_install_failed">システムがアップデートをインストールしませんでした（%1$s）。もう一度お試しください。</string>
+    <string name="update_installing">バージョン %1$s をインストールしています… システムの画面が表示されたら、確定してください。</string>
+    <string name="update_later">後で</string>
+    <string name="update_now">今すぐ更新</string>
+    <string name="update_open_settings">設定を開く</string>
+    <string name="update_permission_body">テレビで Khome にアプリのインストールを許可する必要があります。設定を開いて Khome のスイッチをオンにし、ここに戻ってください。アップデートは自動で続きます。</string>
+    <string name="update_permission_title">インストールを許可</string>
+    <string name="update_ready_body">ダウンロードが完了しました。「インストール」を押して、システム画面で確認してください。</string>
+    <string name="update_row">アップデート</string>
+    <string name="update_status_available">入手可能: %1$s</string>
+    <string name="update_title">アップデートがあります</string>
+    <string name="update_up_to_date">最新です</string>
+    <string name="update_verifying">ファイルを確認中…</string>
 </resources>

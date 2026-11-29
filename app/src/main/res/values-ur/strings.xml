@@ -28,6 +28,7 @@
     <string name="common_close">بند کریں</string>
     <string name="common_off">بند</string>
     <string name="common_on">چالو</string>
+    <string name="common_retry">دوبارہ کوشش کریں</string>
     <string name="downloader_example">مثلاً 6562468 (KIPTV)</string>
     <string name="downloader_install">Downloader انسٹال کریں</string>
     <string name="downloader_invalid">کوڈ بہت چھوٹا ہے۔</string>
@@ -150,4 +151,23 @@
     <string name="theme_glass">شیشہ</string>
     <string name="theme_paper">کاغذ</string>
     <string name="theme_title">تھیم</string>
+    <string name="update_body">Khome کا ورژن %1$s انسٹال کرنے کے لیے تیار ہے۔</string>
+    <string name="update_check_now">ابھی چیک کریں</string>
+    <string name="update_checking">چیک ہو رہا ہے…</string>
+    <string name="update_downloading">Khome کا ورژن %1$s ڈاؤن لوڈ ہو رہا ہے…</string>
+    <string name="update_failed_body">ڈاؤن لوڈ ناکام ہو گیا۔ کنکشن چیک کریں اور دوبارہ کوشش کریں۔</string>
+    <string name="update_install">انسٹال کریں</string>
+    <string name="update_install_failed">سسٹم نے اپ ڈیٹ انسٹال نہیں کی (%1$s)۔ دوبارہ کوشش کریں۔</string>
+    <string name="update_installing">ورژن %1$s انسٹال ہو رہا ہے… اگر سسٹم کی اسکرین آئے تو تصدیق کریں۔</string>
+    <string name="update_later">بعد میں</string>
+    <string name="update_now">ابھی اپ ڈیٹ کریں</string>
+    <string name="update_open_settings">سیٹنگز کھولیں</string>
+    <string name="update_permission_body">ٹی وی کو Khome کو ایپس انسٹال کرنے کی اجازت دینی ہوگی: ترتیبات کھولیں، Khome کا سوئچ آن کریں اور یہاں واپس آئیں۔ اپ ڈیٹ خود ہی جاری رہے گی۔</string>
+    <string name="update_permission_title">انسٹال کی اجازت دیں</string>
+    <string name="update_ready_body">ڈاؤن لوڈ مکمل ہو گیا۔ انسٹال کریں دبائیں اور سسٹم اسکرین پر تصدیق کریں۔</string>
+    <string name="update_row">اپ ڈیٹس</string>
+    <string name="update_status_available">دستیاب: %1$s</string>
+    <string name="update_title">اپ ڈیٹ دستیاب ہے</string>
+    <string name="update_up_to_date">تازہ ترین</string>
+    <string name="update_verifying">فائل کی تصدیق ہو رہی ہے…</string>
 </resources>

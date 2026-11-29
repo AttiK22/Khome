@@ -370,8 +370,8 @@ Da fare (tecnico):
   centro di controllo: lì si fotografa e si sfoca lo schermo) quando l'utente non la sta usando.
 - Firma di rilascio, numerazione. Git c'è dal 29/11/2026 pomeriggio (solo locale, niente remoto, richiesta
   dell'utente per vedere le modifiche in VS Code; `lab/ref/` resta fuori: ~800 MB di schermate).
-- Componente «Khome Loghi»: pagina `kiptv.app/khome-logos` + codice Downloader, firma con la chiave di caricamento
-  di KIPTV e impronta in `DeviceLogos.TRUSTED_SIGNERS` (vedi «loghi ufficiali dei dispositivi» sotto).
+- Componente «Khome Loghi» (serve solo a Khome dal Play): pagina `kiptv.app/khome-logos` + codice Downloader al lancio
+  sul Play; impronta della chiave di caricamento già in `DeviceLogos.TRUSTED_SIGNERS` (29/11).
 - Telecomandi che mandano un altro codice per "casa" (Xiaomi) e TV di altre marche: l'utente non ne ha, si
   vedrà dalle segnalazioni dopo l'uscita. Google TV vero: solo emulatori.
 - La scheda "Installa KIPTV" su una TV senza Google Play mostra l'indirizzo: mai vista su un dispositivo vero.
@@ -394,6 +394,22 @@ Prove fatte il 27/11 notte (emulatore Android TV 16):
   (l'orologio, uno al minuto), 0,55 s di processore, stesso processo. Un primo giro si era fermato a 400
   giri puliti perché **si è piantato l'emulatore** (la macchina virtuale non rispondeva più nemmeno ad adb):
   rifatto col controllo della memoria dell'emulatore, non si è ripetuto.
+
+### 29/11 sera: APK sul sito coi loghi dentro, aggiornamento automatico, pagine
+
+- Scelte dell'utente: nome **Khome**; repo GitHub privato `AttiK22/Khome` (fatto, push); Play rimandato a dopo la
+  partita IVA e il passaggio dell'account a «organizzazione» (niente 12 tester, se Google lo conferma per un account
+  convertito: non è scritto da nessuna parte); intanto **APK sul sito con codice Downloader, coi loghi ufficiali dentro**.
+- Fatto e provato: build `site` (CLAUDE.md, «APK del sito»), aggiornamento automatico provato tutto sull'emulatore
+  (avviso da solo, download, controllo, permesso e ripresa, conferma di sistema, Khome che si riapre da sola, riga
+  «Aggiornamenti»), `scripts/site/publish.py` (prova a vuoto verde; rifiuta un APK di prova). Corretti strada facendo:
+  ripresa dopo il permesso (onResume), file già scaricato ricontrollato, riapertura dopo l'aggiornamento.
+- Pagine in bozza (rami a parte, non online): kiptv.app/khome (prodotto, Downloader, Play «presto», domande, privacy,
+  nota sui marchi; IT+EN, le altre 21 lingue dopo il sì sui testi) e scheda «APP 002» su akode.dev (IT+EN).
+- **Da fare per uscire**: sì dell'utente sulle pagine; codice Downloader registrato dall'utente su aftvnews.com verso
+  `https://kiptv.app/khome/download` (va scritto nella pagina, ora ci sono i puntini); 21 lingue della pagina; unire i
+  rami dei due siti; `scripts/site/publish.py --publish`; `sitemap.xml` del sito. Philips: per provare l'APK vero va
+  disinstallata la Khome di sviluppo (chiedere).
 
 ### 29/11 pomeriggio: loghi ufficiali dei dispositivi, componente «Khome Loghi» fuori dal Play
 

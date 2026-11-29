@@ -28,6 +28,7 @@
     <string name="common_close">Luk</string>
     <string name="common_off">Fra</string>
     <string name="common_on">Til</string>
+    <string name="common_retry">Prøv igen</string>
     <string name="downloader_example">F.eks. 6562468 (KIPTV)</string>
     <string name="downloader_install">Installer Downloader</string>
     <string name="downloader_invalid">Koden er for kort.</string>
@@ -150,4 +151,23 @@
     <string name="theme_glass">Glas</string>
     <string name="theme_paper">Papir</string>
     <string name="theme_title">Tema</string>
+    <string name="update_body">Khome version %1$s er klar til installation.</string>
+    <string name="update_check_now">Tjek nu</string>
+    <string name="update_checking">Kontrollerer…</string>
+    <string name="update_downloading">Henter Khome version %1$s…</string>
+    <string name="update_failed_body">Downloaden mislykkedes. Tjek forbindelsen, og prøv igen.</string>
+    <string name="update_install">Installer</string>
+    <string name="update_install_failed">Systemet installerede ikke opdateringen (%1$s). Prøv igen.</string>
+    <string name="update_installing">Installerer version %1$s… Hvis systemskærmen vises, så bekræft.</string>
+    <string name="update_later">Senere</string>
+    <string name="update_now">Opdater nu</string>
+    <string name="update_open_settings">Åbn indstillinger</string>
+    <string name="update_permission_body">Dit tv skal give Khome lov til at installere apps: åbn indstillingerne, slå kontakten for Khome til, og kom tilbage hertil. Opdateringen fortsætter af sig selv.</string>
+    <string name="update_permission_title">Tillad installationen</string>
+    <string name="update_ready_body">Download fuldført. Tryk på Installer, og bekræft på systemskærmen.</string>
+    <string name="update_row">Opdateringer</string>
+    <string name="update_status_available">Tilgængelig: %1$s</string>
+    <string name="update_title">Opdatering tilgængelig</string>
+    <string name="update_up_to_date">Opdateret</string>
+    <string name="update_verifying">Kontrollerer filen…</string>
 </resources>

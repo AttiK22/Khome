@@ -113,5 +113,11 @@
   "downloader_invalid": "Koden är för kort.",
   "logos_title": "Enhetslogotyper",
   "logos_add": "Lägg till",
-  "logos_text": "För att se de officiella logotyperna för enheterna som är anslutna till din tv (PlayStation, Xbox, Fire TV…) behöver du ”Khome Logos”, ett gratis tillägg: logotyperna tillhör sina varumärken och ingår därför inte i Khome.\nHämta det på %1$s"
+  "logos_text": "För att se de officiella logotyperna för enheterna som är anslutna till din tv (PlayStation, Xbox, Fire TV…) behöver du ”Khome Logos”, ett gratis tillägg: logotyperna tillhör sina varumärken och ingår därför inte i Khome.\nHämta det på %1$s",
+  "update_body": "Khome version %1$s är redo att installeras.",
+  "update_downloading": "Hämtar Khome version %1$s…",
+  "update_installing": "Installerar version %1$s… Om systemskärmen visas, bekräfta.",
+  "update_install_failed": "Systemet installerade inte uppdateringen (%1$s). Försök igen.",
+  "update_permission_body": "Din tv måste tillåta Khome att installera appar: öppna inställningarna, slå på reglaget för Khome och kom tillbaka hit. Uppdateringen fortsätter av sig själv.",
+  "update_status_available": "Tillgänglig: %1$s"
 }

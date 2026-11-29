@@ -28,6 +28,7 @@
     <string name="common_close">Kapat</string>
     <string name="common_off">Kapalı</string>
     <string name="common_on">Açık</string>
+    <string name="common_retry">Tekrar Dene</string>
     <string name="downloader_example">Örn. 6562468 (KIPTV)</string>
     <string name="downloader_install">Downloader\'ı yükle</string>
     <string name="downloader_invalid">Kod çok kısa.</string>
@@ -150,4 +151,23 @@
     <string name="theme_glass">Cam</string>
     <string name="theme_paper">Kâğıt</string>
     <string name="theme_title">Tema</string>
+    <string name="update_body">Khome %1$s sürümü yüklenmeye hazır.</string>
+    <string name="update_check_now">Şimdi kontrol et</string>
+    <string name="update_checking">Kontrol ediliyor…</string>
+    <string name="update_downloading">Khome %1$s sürümü indiriliyor…</string>
+    <string name="update_failed_body">İndirme başarısız oldu. Bağlantıyı kontrol edip yeniden deneyin.</string>
+    <string name="update_install">Yükle</string>
+    <string name="update_install_failed">Sistem güncellemeyi yüklemedi (%1$s). Tekrar deneyin.</string>
+    <string name="update_installing">%1$s sürümü yükleniyor… Sistem ekranı görünürse onaylayın.</string>
+    <string name="update_later">Daha sonra</string>
+    <string name="update_now">Şimdi güncelle</string>
+    <string name="update_open_settings">Ayarları aç</string>
+    <string name="update_permission_body">TV\'nin Khome\'un uygulama yüklemesine izin vermesi gerekir: ayarları açın, Khome anahtarını açın ve buraya dönün. Güncelleme kendiliğinden devam eder.</string>
+    <string name="update_permission_title">Yüklemeye izin verin</string>
+    <string name="update_ready_body">İndirme tamamlandı. Yükle\'ye basın ve sistem ekranında onaylayın.</string>
+    <string name="update_row">Güncellemeler</string>
+    <string name="update_status_available">Mevcut: %1$s</string>
+    <string name="update_title">Güncelleme mevcut</string>
+    <string name="update_up_to_date">Güncel</string>
+    <string name="update_verifying">Dosya doğrulanıyor…</string>
 </resources>

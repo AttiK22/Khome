@@ -20,6 +20,9 @@ import java.security.MessageDigest
  *
  * Only an add-on signed by us is used: by the same key as this KHome (development builds, the APK from the site),
  * or by one of [TRUSTED_SIGNERS] (KHome from Google Play is signed by Google's key, the add-on by ours).
+ *
+ * The site APK (build type "site", never on the Play) carries the same pictures inside ([BuildConfig.LOGOS_BUNDLED]):
+ * no add-on there, the logos are always available and the add-on is ignored.
  */
 object DeviceLogos {
     const val PACKAGE = "com.kiptv.home.logos"
@@ -29,10 +32,20 @@ object DeviceLogos {
      * the one that signs the APKs outside the Play. Empty until KHome's real signing is wired (KHOME-PLAN.md § 10):
      * until then the add-on is signed by the same key as KHome, which [version] accepts by itself.
      */
-    private val TRUSTED_SIGNERS: Set<String> = emptySet()
+    private val TRUSTED_SIGNERS: Set<String> = setOf(
+        // KIPTV's upload key (the same as OUR_CERT_SHA256 in KIPTV's scripts/fire/publish.py).
+        "9261F05143427D09076A6E417F04C5C6E04EA91286E5D3B11CD3E5614859ED00",
+    )
 
-    /** The add-on's version when it is installed and ours; 0 when it is not (or not ours). Asked of the system. */
+    /** The logos are inside this app (the site APK): no add-on to look for. */
+    private val bundled: Boolean get() = com.kiptv.home.BuildConfig.LOGOS_BUNDLED
+
+    /**
+     * The logos' version: the add-on's when it is installed and ours, the bundled ones' in the site APK; 0 when there
+     * are none (or the add-on is not ours). Asked of the system.
+     */
     fun version(context: Context): Long {
+        if (bundled) return com.kiptv.home.BuildConfig.LOGOS_VERSION.toLong()
         val pm = context.packageManager
         val info = try {
             if (Build.VERSION.SDK_INT >= 28) pm.getPackageInfo(PACKAGE, PackageManager.GET_SIGNING_CERTIFICATES)
@@ -50,9 +63,10 @@ object DeviceLogos {
 
     /** The logo of [brand] (Devices.brand) as the add-on draws it, white; null when it has none. */
     fun drawable(context: Context, brand: String): Drawable? = runCatching {
-        val res = context.packageManager.getResourcesForApplication(PACKAGE)
+        val pkg = if (bundled) context.packageName else PACKAGE
+        val res = if (bundled) context.resources else context.packageManager.getResourcesForApplication(PACKAGE)
         @Suppress("DiscouragedApi")
-        val id = res.getIdentifier("logo_$brand", "drawable", PACKAGE)
+        val id = res.getIdentifier("logo_$brand", "drawable", pkg)
         if (id == 0) null else res.getDrawable(id, null)
     }.getOrNull()
 

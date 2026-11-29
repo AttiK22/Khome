@@ -28,6 +28,7 @@
     <string name="common_close">Mbyll</string>
     <string name="common_off">Joaktiv</string>
     <string name="common_on">Aktiv</string>
+    <string name="common_retry">Riprovo</string>
     <string name="downloader_example">P.sh. 6562468 (KIPTV)</string>
     <string name="downloader_install">Instalo Downloader</string>
     <string name="downloader_invalid">Kodi është shumë i shkurtër.</string>
@@ -150,4 +151,23 @@
     <string name="theme_glass">Xham</string>
     <string name="theme_paper">Letër</string>
     <string name="theme_title">Tema</string>
+    <string name="update_body">Versioni %1$s i Khome është gati për t\'u instaluar.</string>
+    <string name="update_check_now">Kontrollo tani</string>
+    <string name="update_checking">Po kontrollohet…</string>
+    <string name="update_downloading">Po shkarkohet versioni %1$s i Khome…</string>
+    <string name="update_failed_body">Shkarkimi dështoi. Kontrollo lidhjen dhe provo përsëri.</string>
+    <string name="update_install">Instalo</string>
+    <string name="update_install_failed">Sistemi nuk e instaloi përditësimin (%1$s). Provo përsëri.</string>
+    <string name="update_installing">Po instalohet versioni %1$s… Nëse shfaqet ekrani i sistemit, konfirmo.</string>
+    <string name="update_later">Më vonë</string>
+    <string name="update_now">Përditëso tani</string>
+    <string name="update_open_settings">Hap cilësimet</string>
+    <string name="update_permission_body">Televizori duhet t\'i lejojë Khome të instalojë aplikacione: hap cilësimet, aktivizo çelësin e Khome dhe kthehu këtu. Përditësimi vazhdon vetë.</string>
+    <string name="update_permission_title">Lejo instalimin</string>
+    <string name="update_ready_body">Shkarkimi përfundoi. Shtyp Instalo dhe konfirmo në ekranin e sistemit.</string>
+    <string name="update_row">Përditësime</string>
+    <string name="update_status_available">I disponueshëm: %1$s</string>
+    <string name="update_title">Përditësim i disponueshëm</string>
+    <string name="update_up_to_date">I përditësuar</string>
+    <string name="update_verifying">Po verifikohet skedari…</string>
 </resources>

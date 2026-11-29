@@ -28,6 +28,7 @@
     <string name="common_close">Lukk</string>
     <string name="common_off">Av</string>
     <string name="common_on">På</string>
+    <string name="common_retry">Prøv igjen</string>
     <string name="downloader_example">F.eks. 6562468 (KIPTV)</string>
     <string name="downloader_install">Installer Downloader</string>
     <string name="downloader_invalid">Koden er for kort.</string>
@@ -150,4 +151,23 @@
     <string name="theme_glass">Glass</string>
     <string name="theme_paper">Papir</string>
     <string name="theme_title">Tema</string>
+    <string name="update_body">Khome versjon %1$s er klar til å installeres.</string>
+    <string name="update_check_now">Sjekk nå</string>
+    <string name="update_checking">Kontrollerer…</string>
+    <string name="update_downloading">Laster ned Khome versjon %1$s…</string>
+    <string name="update_failed_body">Nedlastingen mislyktes. Sjekk tilkoblingen og prøv igjen.</string>
+    <string name="update_install">Installer</string>
+    <string name="update_install_failed">Systemet installerte ikke oppdateringen (%1$s). Prøv igjen.</string>
+    <string name="update_installing">Installerer versjon %1$s… Hvis systemskjermen vises, bekreft.</string>
+    <string name="update_later">Senere</string>
+    <string name="update_now">Oppdater nå</string>
+    <string name="update_open_settings">Åpne innstillinger</string>
+    <string name="update_permission_body">TV-en må tillate Khome å installere apper: åpne innstillingene, slå på bryteren for Khome og kom tilbake hit. Oppdateringen fortsetter av seg selv.</string>
+    <string name="update_permission_title">Tillat installasjonen</string>
+    <string name="update_ready_body">Nedlastingen er fullført. Trykk på Installer og bekreft på systemskjermen.</string>
+    <string name="update_row">Oppdateringer</string>
+    <string name="update_status_available">Tilgjengelig: %1$s</string>
+    <string name="update_title">Oppdatering tilgjengelig</string>
+    <string name="update_up_to_date">Oppdatert</string>
+    <string name="update_verifying">Kontrollerer filen…</string>
 </resources>

@@ -30,6 +30,9 @@ class KHomeApp : Application() {
         private set
     lateinit var network: NetworkStatus
         private set
+    /** The site APK's own updates (inert in every other build). */
+    lateinit var updates: com.kiptv.home.update.UpdateManager
+        private set
 
     override fun onCreate() {
         super.onCreate()
@@ -41,6 +44,7 @@ class KHomeApp : Application() {
         shelf = ShelfRepository(this, directShelf)
         shelfImages = ShelfImages(this)
         network = NetworkStatus(this)
+        updates = com.kiptv.home.update.UpdateManager(this)
         com.kiptv.home.system.BootApp.listen(this)
     }
 }

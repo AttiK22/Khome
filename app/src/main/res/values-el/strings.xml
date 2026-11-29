@@ -28,6 +28,7 @@
     <string name="common_close">Κλείσιμο</string>
     <string name="common_off">Όχι</string>
     <string name="common_on">Ναι</string>
+    <string name="common_retry">Επανάληψη</string>
     <string name="downloader_example">Π.χ. 6562468 (KIPTV)</string>
     <string name="downloader_install">Εγκατάσταση Downloader</string>
     <string name="downloader_invalid">Ο κωδικός είναι πολύ σύντομος.</string>
@@ -150,4 +151,23 @@
     <string name="theme_glass">Γυαλί</string>
     <string name="theme_paper">Χαρτί</string>
     <string name="theme_title">Θέμα</string>
+    <string name="update_body">Η έκδοση %1$s του Khome είναι έτοιμη για εγκατάσταση.</string>
+    <string name="update_check_now">Έλεγχος τώρα</string>
+    <string name="update_checking">Έλεγχος…</string>
+    <string name="update_downloading">Λήψη της έκδοσης %1$s του Khome…</string>
+    <string name="update_failed_body">Η λήψη απέτυχε. Ελέγξτε τη σύνδεση και δοκιμάστε ξανά.</string>
+    <string name="update_install">Εγκατάσταση</string>
+    <string name="update_install_failed">Το σύστημα δεν εγκατέστησε την ενημέρωση (%1$s). Δοκιμάστε ξανά.</string>
+    <string name="update_installing">Εγκατάσταση της έκδοσης %1$s… Αν εμφανιστεί η οθόνη του συστήματος, επιβεβαιώστε.</string>
+    <string name="update_later">Αργότερα</string>
+    <string name="update_now">Ενημέρωση τώρα</string>
+    <string name="update_open_settings">Άνοιγμα ρυθμίσεων</string>
+    <string name="update_permission_body">Η τηλεόραση πρέπει να επιτρέπει στο Khome να εγκαθιστά εφαρμογές: ανοίξτε τις ρυθμίσεις, ενεργοποιήστε τον διακόπτη του Khome και επιστρέψτε εδώ. Η ενημέρωση συνεχίζει μόνη της.</string>
+    <string name="update_permission_title">Επιτρέψτε την εγκατάσταση</string>
+    <string name="update_ready_body">Η λήψη ολοκληρώθηκε. Πατήστε Εγκατάσταση και επιβεβαιώστε στην οθόνη του συστήματος.</string>
+    <string name="update_row">Ενημερώσεις</string>
+    <string name="update_status_available">Διαθέσιμη: %1$s</string>
+    <string name="update_title">Διαθέσιμη ενημέρωση</string>
+    <string name="update_up_to_date">Ενημερωμένο</string>
+    <string name="update_verifying">Έλεγχος αρχείου…</string>
 </resources>

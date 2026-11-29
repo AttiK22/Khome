@@ -32,5 +32,19 @@
   "shelf_play": "detail.play",
   "shelf_watch": "sports.watch",
   "common_on": "common.on",
-  "common_off": "common.off"
+  "common_off": "common.off",
+  "update_title": "sideload.update.title",
+  "update_now": "sideload.update.now",
+  "update_later": "sideload.update.later",
+  "update_verifying": "sideload.update.verifying",
+  "update_install": "sideload.update.install",
+  "update_ready_body": "sideload.update.readyBody",
+  "update_failed_body": "sideload.update.failedBody",
+  "update_permission_title": "sideload.update.permissionTitle",
+  "update_open_settings": "sideload.update.openSettings",
+  "update_row": "sideload.update.settingsRow",
+  "update_up_to_date": "sideload.update.statusUpToDate",
+  "update_checking": "sideload.update.statusChecking",
+  "update_check_now": "sideload.update.statusUnknown",
+  "common_retry": "common.retry"
 }

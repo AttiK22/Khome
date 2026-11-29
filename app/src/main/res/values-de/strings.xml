@@ -28,6 +28,7 @@
     <string name="common_close">Schließen</string>
     <string name="common_off">Aus</string>
     <string name="common_on">Ein</string>
+    <string name="common_retry">Erneut versuchen</string>
     <string name="downloader_example">z. B. 6562468 (KIPTV)</string>
     <string name="downloader_install">Downloader installieren</string>
     <string name="downloader_invalid">Der Code ist zu kurz.</string>
@@ -150,4 +151,23 @@
     <string name="theme_glass">Glas</string>
     <string name="theme_paper">Papier</string>
     <string name="theme_title">Design</string>
+    <string name="update_body">Khome Version %1$s ist bereit zur Installation.</string>
+    <string name="update_check_now">Jetzt prüfen</string>
+    <string name="update_checking">Wird geprüft…</string>
+    <string name="update_downloading">Khome Version %1$s wird heruntergeladen…</string>
+    <string name="update_failed_body">Der Download ist fehlgeschlagen. Prüfe die Verbindung und versuche es erneut.</string>
+    <string name="update_install">Installieren</string>
+    <string name="update_install_failed">Das System hat das Update nicht installiert (%1$s). Versuche es erneut.</string>
+    <string name="update_installing">Version %1$s wird installiert… Wenn der Systembildschirm erscheint, bestätige.</string>
+    <string name="update_later">Später</string>
+    <string name="update_now">Jetzt aktualisieren</string>
+    <string name="update_open_settings">Einstellungen öffnen</string>
+    <string name="update_permission_body">Dein Fernseher muss Khome erlauben, Apps zu installieren: Öffne die Einstellungen, aktiviere den Schalter für Khome und kehre hierher zurück. Das Update läuft dann von selbst weiter.</string>
+    <string name="update_permission_title">Installation erlauben</string>
+    <string name="update_ready_body">Download abgeschlossen. Drücke Installieren und bestätige im Systemdialog.</string>
+    <string name="update_row">Updates</string>
+    <string name="update_status_available">Verfügbar: %1$s</string>
+    <string name="update_title">Update verfügbar</string>
+    <string name="update_up_to_date">Aktuell</string>
+    <string name="update_verifying">Datei wird geprüft…</string>
 </resources>

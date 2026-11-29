@@ -28,6 +28,7 @@
     <string name="common_close">Sulje</string>
     <string name="common_off">Pois</string>
     <string name="common_on">Päällä</string>
+    <string name="common_retry">Yritä uudelleen</string>
     <string name="downloader_example">Esim. 6562468 (KIPTV)</string>
     <string name="downloader_install">Asenna Downloader</string>
     <string name="downloader_invalid">Koodi on liian lyhyt.</string>
@@ -150,4 +151,23 @@
     <string name="theme_glass">Lasi</string>
     <string name="theme_paper">Paperi</string>
     <string name="theme_title">Teema</string>
+    <string name="update_body">Khomen versio %1$s on valmis asennettavaksi.</string>
+    <string name="update_check_now">Tarkista nyt</string>
+    <string name="update_checking">Tarkistetaan…</string>
+    <string name="update_downloading">Ladataan Khomen versiota %1$s…</string>
+    <string name="update_failed_body">Lataus epäonnistui. Tarkista yhteys ja yritä uudelleen.</string>
+    <string name="update_install">Asenna</string>
+    <string name="update_install_failed">Järjestelmä ei asentanut päivitystä (%1$s). Yritä uudelleen.</string>
+    <string name="update_installing">Asennetaan versiota %1$s… Jos järjestelmän näkymä tulee esiin, vahvista.</string>
+    <string name="update_later">Myöhemmin</string>
+    <string name="update_now">Päivitä nyt</string>
+    <string name="update_open_settings">Avaa asetukset</string>
+    <string name="update_permission_body">Television täytyy sallia Khomen asentaa sovelluksia: avaa asetukset, kytke Khomen kytkin päälle ja palaa tänne. Päivitys jatkuu itsestään.</string>
+    <string name="update_permission_title">Salli asennus</string>
+    <string name="update_ready_body">Lataus valmis. Paina Asenna ja vahvista järjestelmän näytössä.</string>
+    <string name="update_row">Päivitykset</string>
+    <string name="update_status_available">Saatavilla: %1$s</string>
+    <string name="update_title">Päivitys saatavilla</string>
+    <string name="update_up_to_date">Ajan tasalla</string>
+    <string name="update_verifying">Tarkistetaan tiedostoa…</string>
 </resources>

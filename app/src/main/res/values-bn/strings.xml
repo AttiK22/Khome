@@ -28,6 +28,7 @@
     <string name="common_close">বন্ধ করুন</string>
     <string name="common_off">বন্ধ</string>
     <string name="common_on">চালু</string>
+    <string name="common_retry">পুনরায় চেষ্টা করুন</string>
     <string name="downloader_example">যেমন 6562468 (KIPTV)</string>
     <string name="downloader_install">Downloader ইনস্টল করুন</string>
     <string name="downloader_invalid">কোডটি খুব ছোট।</string>
@@ -150,4 +151,23 @@
     <string name="theme_glass">কাচ</string>
     <string name="theme_paper">কাগজ</string>
     <string name="theme_title">থিম</string>
+    <string name="update_body">Khome-এর %1$s সংস্করণ ইনস্টল করার জন্য প্রস্তুত।</string>
+    <string name="update_check_now">এখনই পরীক্ষা করুন</string>
+    <string name="update_checking">পরীক্ষা করা হচ্ছে…</string>
+    <string name="update_downloading">Khome-এর %1$s সংস্করণ ডাউনলোড হচ্ছে…</string>
+    <string name="update_failed_body">ডাউনলোড ব্যর্থ হয়েছে। সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।</string>
+    <string name="update_install">ইনস্টল করুন</string>
+    <string name="update_install_failed">সিস্টেম আপডেটটি ইনস্টল করেনি (%1$s)। আবার চেষ্টা করুন।</string>
+    <string name="update_installing">%1$s সংস্করণ ইনস্টল হচ্ছে… সিস্টেমের স্ক্রিন এলে নিশ্চিত করুন।</string>
+    <string name="update_later">পরে</string>
+    <string name="update_now">এখনই আপডেট করুন</string>
+    <string name="update_open_settings">সেটিংস খুলুন</string>
+    <string name="update_permission_body">টিভিকে Khome-কে অ্যাপ ইনস্টল করার অনুমতি দিতে হবে: সেটিংস খুলুন, Khome-এর সুইচ চালু করুন এবং এখানে ফিরে আসুন। আপডেট নিজে থেকেই চলবে।</string>
+    <string name="update_permission_title">ইনস্টলের অনুমতি দিন</string>
+    <string name="update_ready_body">ডাউনলোড সম্পন্ন। ইনস্টল করুন চাপুন এবং সিস্টেম স্ক্রিনে নিশ্চিত করুন।</string>
+    <string name="update_row">আপডেট</string>
+    <string name="update_status_available">উপলব্ধ: %1$s</string>
+    <string name="update_title">আপডেট পাওয়া যাচ্ছে</string>
+    <string name="update_up_to_date">হালনাগাদ</string>
+    <string name="update_verifying">ফাইল যাচাই করা হচ্ছে…</string>
 </resources>

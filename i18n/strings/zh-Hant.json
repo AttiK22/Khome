@@ -113,5 +113,11 @@
   "downloader_invalid": "代碼太短。",
   "logos_title": "裝置標誌",
   "logos_add": "新增",
-  "logos_text": "要顯示連接到電視的裝置（PlayStation、Xbox、Fire TV 等）的官方標誌，需要免費的附加元件「Khome Logos」：這些標誌屬於各自的品牌，因此不包含在 Khome 中。\n請從 %1$s 下載"
+  "logos_text": "要顯示連接到電視的裝置（PlayStation、Xbox、Fire TV 等）的官方標誌，需要免費的附加元件「Khome Logos」：這些標誌屬於各自的品牌，因此不包含在 Khome 中。\n請從 %1$s 下載",
+  "update_body": "Khome %1$s 版已可安裝。",
+  "update_downloading": "正在下載 Khome %1$s 版…",
+  "update_installing": "正在安裝 %1$s 版… 如果出現系統畫面，請確認。",
+  "update_install_failed": "系統未安裝更新（%1$s）。請再試一次。",
+  "update_permission_body": "電視需要允許 Khome 安裝應用程式：開啟設定，開啟 Khome 的開關，然後回到這裡。更新會自動繼續。",
+  "update_status_available": "可用：%1$s"
 }

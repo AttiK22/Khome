@@ -28,6 +28,7 @@
     <string name="common_close">Sluiten</string>
     <string name="common_off">Uit</string>
     <string name="common_on">Aan</string>
+    <string name="common_retry">Opnieuw proberen</string>
     <string name="downloader_example">Bijv. 6562468 (KIPTV)</string>
     <string name="downloader_install">Downloader installeren</string>
     <string name="downloader_invalid">De code is te kort.</string>
@@ -150,4 +151,23 @@
     <string name="theme_glass">Glas</string>
     <string name="theme_paper">Papier</string>
     <string name="theme_title">Thema</string>
+    <string name="update_body">Khome versie %1$s is klaar om te installeren.</string>
+    <string name="update_check_now">Nu controleren</string>
+    <string name="update_checking">Controleren…</string>
+    <string name="update_downloading">Khome versie %1$s wordt gedownload…</string>
+    <string name="update_failed_body">De download is mislukt. Controleer de verbinding en probeer het opnieuw.</string>
+    <string name="update_install">Installeren</string>
+    <string name="update_install_failed">Het systeem heeft de update niet geïnstalleerd (%1$s). Probeer het opnieuw.</string>
+    <string name="update_installing">Versie %1$s wordt geïnstalleerd… Verschijnt het systeemscherm, bevestig dan.</string>
+    <string name="update_later">Later</string>
+    <string name="update_now">Nu bijwerken</string>
+    <string name="update_open_settings">Instellingen openen</string>
+    <string name="update_permission_body">Je tv moet Khome toestaan apps te installeren: open de instellingen, zet de schakelaar van Khome aan en kom hier terug. De update gaat daarna vanzelf verder.</string>
+    <string name="update_permission_title">Installatie toestaan</string>
+    <string name="update_ready_body">Download voltooid. Druk op Installeren en bevestig in het systeemscherm.</string>
+    <string name="update_row">Updates</string>
+    <string name="update_status_available">Beschikbaar: %1$s</string>
+    <string name="update_title">Update beschikbaar</string>
+    <string name="update_up_to_date">Up-to-date</string>
+    <string name="update_verifying">Bestand wordt gecontroleerd…</string>
 </resources>

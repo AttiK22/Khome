@@ -113,5 +113,11 @@
   "downloader_invalid": "코드가 너무 짧습니다.",
   "logos_title": "기기 로고",
   "logos_add": "추가",
-  "logos_text": "TV에 연결된 기기(PlayStation, Xbox, Fire TV 등)의 공식 로고를 보려면 무료 추가 기능 “Khome Logos”가 필요합니다. 로고는 각 브랜드의 소유이므로 Khome에는 포함되어 있지 않습니다.\n%1$s에서 받을 수 있습니다"
+  "logos_text": "TV에 연결된 기기(PlayStation, Xbox, Fire TV 등)의 공식 로고를 보려면 무료 추가 기능 “Khome Logos”가 필요합니다. 로고는 각 브랜드의 소유이므로 Khome에는 포함되어 있지 않습니다.\n%1$s에서 받을 수 있습니다",
+  "update_body": "Khome 버전 %1$s을(를) 설치할 준비가 되었습니다.",
+  "update_downloading": "Khome 버전 %1$s 다운로드 중…",
+  "update_installing": "버전 %1$s 설치 중… 시스템 화면이 나타나면 확인하세요.",
+  "update_install_failed": "시스템이 업데이트를 설치하지 않았습니다(%1$s). 다시 시도하세요.",
+  "update_permission_body": "TV에서 Khome이 앱을 설치하도록 허용해야 합니다. 설정을 열고 Khome 스위치를 켠 다음 여기로 돌아오세요. 업데이트는 자동으로 계속됩니다.",
+  "update_status_available": "사용 가능: %1$s"
 }

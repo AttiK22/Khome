@@ -28,6 +28,7 @@
     <string name="common_close">إغلاق</string>
     <string name="common_off">إيقاف</string>
     <string name="common_on">تشغيل</string>
+    <string name="common_retry">أعد المحاولة</string>
     <string name="downloader_example">مثال: 6562468 (KIPTV)</string>
     <string name="downloader_install">تثبيت Downloader</string>
     <string name="downloader_invalid">الرمز قصير جدًا.</string>
@@ -150,4 +151,23 @@
     <string name="theme_glass">زجاج</string>
     <string name="theme_paper">ورق</string>
     <string name="theme_title">المظهر</string>
+    <string name="update_body">الإصدار %1$s من Khome جاهز للتثبيت.</string>
+    <string name="update_check_now">التحقق الآن</string>
+    <string name="update_checking">جارٍ التحقق…</string>
+    <string name="update_downloading">جارٍ تنزيل الإصدار %1$s من Khome…</string>
+    <string name="update_failed_body">فشل التنزيل. تحقق من الاتصال وحاول مرة أخرى.</string>
+    <string name="update_install">تثبيت</string>
+    <string name="update_install_failed">لم يثبّت النظام التحديث (%1$s). حاول مرة أخرى.</string>
+    <string name="update_installing">جارٍ تثبيت الإصدار %1$s… إذا ظهرت شاشة النظام، فأكّد.</string>
+    <string name="update_later">لاحقًا</string>
+    <string name="update_now">التحديث الآن</string>
+    <string name="update_open_settings">فتح الإعدادات</string>
+    <string name="update_permission_body">يجب أن يسمح التلفزيون لـ Khome بتثبيت التطبيقات: افتح الإعدادات، وشغّل مفتاح Khome، ثم عد إلى هنا. يستمر التحديث تلقائيًا.</string>
+    <string name="update_permission_title">السماح بالتثبيت</string>
+    <string name="update_ready_body">اكتمل التنزيل. اضغط على تثبيت وأكّد في شاشة النظام.</string>
+    <string name="update_row">التحديثات</string>
+    <string name="update_status_available">متوفر: %1$s</string>
+    <string name="update_title">يتوفر تحديث</string>
+    <string name="update_up_to_date">محدّث</string>
+    <string name="update_verifying">جارٍ التحقق من الملف…</string>
 </resources>

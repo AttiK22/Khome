@@ -19,6 +19,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -85,6 +86,10 @@ fun SettingsScreen(
     logosInstalled: Boolean = false,
     deviceLogos: Boolean = true,
     onDeviceLogos: (Boolean) -> Unit = {},
+    /** The site APK's own updates (null in the Play app and the development builds: no row). */
+    updates: com.kiptv.home.update.UpdateManager? = null,
+    /** A newer version was found: its notice, over the Home. */
+    onOpenUpdate: () -> Unit = {},
     onUnhide: (String) -> Unit,
     onMakeHome: () -> Unit,
     /** "Go back to the original Home" was chosen: the service going off is wanted, not a loss to report. */
@@ -132,6 +137,22 @@ fun SettingsScreen(
         ) { first ->
             KhRow(stringResource(R.string.settings_tv), chevron = true, modifier = Modifier.focusRequester(first), onClick = { openTvSettings(context) })
             KhRow(stringResource(R.string.settings_home_section), chevron = true, onClick = { page = SettingsPage.HOME })
+            if (updates != null) {
+                // The site APK: its version, and a new one when there is one (KIPTV's APKs have the same row).
+                val latest by updates.latest.collectAsState()
+                val checking by updates.checking.collectAsState()
+                val checked by updates.checked.collectAsState()
+                KhRow(
+                    stringResource(R.string.update_row),
+                    value = when {
+                        checking -> stringResource(R.string.update_checking)
+                        latest != null -> stringResource(R.string.update_status_available, latest!!.versionName)
+                        checked -> stringResource(R.string.update_up_to_date)
+                        else -> stringResource(R.string.update_check_now)
+                    },
+                    onClick = { if (latest != null) onOpenUpdate() else updates.checkNow() },
+                )
+            }
             KhRowsHeader(stringResource(R.string.appearance_title))
             // Two looks: OK goes to the other one, and the Home behind takes it at once.
             KhRow(stringResource(R.string.theme_title), value = stringResource(if (look == Look.PAPER) R.string.theme_paper else R.string.theme_glass), onClick = { onLook(if (look == Look.PAPER) Look.GLASS else Look.PAPER) })

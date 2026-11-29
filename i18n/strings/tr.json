@@ -113,5 +113,11 @@
   "downloader_invalid": "Kod çok kısa.",
   "logos_title": "Cihaz logoları",
   "logos_add": "Ekle",
-  "logos_text": "TV'ye bağlı cihazların (PlayStation, Xbox, Fire TV…) resmi logolarını görmek için ücretsiz bir eklenti olan “Khome Logos” gerekir: logolar kendi markalarına ait olduğu için Khome'un içinde yer almaz.\n%1$s adresinden indirebilirsiniz"
+  "logos_text": "TV'ye bağlı cihazların (PlayStation, Xbox, Fire TV…) resmi logolarını görmek için ücretsiz bir eklenti olan “Khome Logos” gerekir: logolar kendi markalarına ait olduğu için Khome'un içinde yer almaz.\n%1$s adresinden indirebilirsiniz",
+  "update_body": "Khome %1$s sürümü yüklenmeye hazır.",
+  "update_downloading": "Khome %1$s sürümü indiriliyor…",
+  "update_installing": "%1$s sürümü yükleniyor… Sistem ekranı görünürse onaylayın.",
+  "update_install_failed": "Sistem güncellemeyi yüklemedi (%1$s). Tekrar deneyin.",
+  "update_permission_body": "TV'nin Khome'un uygulama yüklemesine izin vermesi gerekir: ayarları açın, Khome anahtarını açın ve buraya dönün. Güncelleme kendiliğinden devam eder.",
+  "update_status_available": "Mevcut: %1$s"
 }

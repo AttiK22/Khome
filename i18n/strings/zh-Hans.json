@@ -113,5 +113,11 @@
   "downloader_invalid": "代码太短。",
   "logos_title": "设备标志",
   "logos_add": "添加",
-  "logos_text": "要显示连接到电视的设备（PlayStation、Xbox、Fire TV 等）的官方标志，需要免费的附加组件“Khome Logos”：这些标志归各自品牌所有，因此不包含在 Khome 中。\n请从 %1$s 下载"
+  "logos_text": "要显示连接到电视的设备（PlayStation、Xbox、Fire TV 等）的官方标志，需要免费的附加组件“Khome Logos”：这些标志归各自品牌所有，因此不包含在 Khome 中。\n请从 %1$s 下载",
+  "update_body": "Khome %1$s 版已可安装。",
+  "update_downloading": "正在下载 Khome %1$s 版…",
+  "update_installing": "正在安装 %1$s 版… 如果出现系统界面，请确认。",
+  "update_install_failed": "系统未安装更新（%1$s）。请重试。",
+  "update_permission_body": "电视需要允许 Khome 安装应用：打开设置，开启 Khome 的开关，然后回到这里。更新会自动继续。",
+  "update_status_available": "可用：%1$s"
 }

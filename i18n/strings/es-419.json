@@ -113,5 +113,11 @@
   "downloader_invalid": "El código es demasiado corto.",
   "logos_title": "Logos de los dispositivos",
   "logos_add": "Agregar",
-  "logos_text": "Para ver los logos oficiales de los dispositivos conectados a tu TV (PlayStation, Xbox, Fire TV…) necesitas “Khome Logos”, un complemento gratuito: los logos pertenecen a sus marcas y por eso no vienen incluidos en Khome.\nDescárgalo en %1$s"
+  "logos_text": "Para ver los logos oficiales de los dispositivos conectados a tu TV (PlayStation, Xbox, Fire TV…) necesitas “Khome Logos”, un complemento gratuito: los logos pertenecen a sus marcas y por eso no vienen incluidos en Khome.\nDescárgalo en %1$s",
+  "update_body": "La versión %1$s de Khome está lista para instalar.",
+  "update_downloading": "Descargando la versión %1$s de Khome…",
+  "update_installing": "Instalando la versión %1$s… Si aparece la pantalla del sistema, confirma.",
+  "update_install_failed": "El sistema no instaló la actualización (%1$s). Vuelve a intentarlo.",
+  "update_permission_body": "Tu TV debe permitir que Khome instale apps: abre la configuración, activa el interruptor de Khome y vuelve aquí. La actualización continúa sola.",
+  "update_status_available": "Disponible: %1$s"
 }

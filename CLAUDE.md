@@ -196,15 +196,39 @@ Di KIPTV restano font, colori del tema, icone, K di caricamento. In pratica:
 - Modulo `logos/` (solo immagini, `hasCode=false`): sorgenti in `logos/art/<id>.svg` (da dove vengono:
   `logos/art/SOURCES.md`), fatte da `scripts/logos/import_logos.py` (Simple Icons e Wikimedia Commons, un solo
   contorno bianco), disegni Android da `python3 scripts/logos/make_logo_pack.py` (`--check` = controllo: le marche di
-  `Devices.BRANDS` e i file devono coincidere). Logo nuovo o cambiato → alzare `versionCode` in
-  `logos/build.gradle.kts` (Khome ridisegna le tessere quando cambia).
-- Khome (`system/DeviceLogos.kt`) usa il componente solo se firmato come lei o da una chiave in `TRUSTED_SIGNERS`
-  (vuota finché non c'è la firma vera: allora ci va l'impronta della chiave di caricamento di KIPTV, perché Khome
-  dal Play è firmata da Google). Legge solo le immagini, mai codice. Il logo è bianco nel posto del disegno, il nome
+  `Devices.BRANDS` e i file devono coincidere). I disegni stanno in `logos/drawables/` (condivisi col componente e con
+  l'APK del sito). Logo nuovo o cambiato → alzare `khome.logosVersion` in `gradle.properties` (Khome ridisegna le
+  tessere quando cambia).
+- **L'APK del sito (build `site`, sotto) ha i loghi DENTRO**: lì niente componente, la riga è solo Sì/No.
+- Khome dal Play (`system/DeviceLogos.kt`) usa il componente solo se firmato come lei o con la chiave di caricamento
+  di KIPTV (`TRUSTED_SIGNERS`, impronta 9261F051…: Khome dal Play è firmata da Google). Legge solo le immagini, mai codice. Il logo è bianco nel posto del disegno, il nome
   sotto, dimensioni «a pari peso» (stessa superficie per simboli e scritte) in `SettingsArt.input`; nel pannello
   Ingressi il logo piccolo al posto dell'icona. Impostazioni › Aspetto › «Loghi dei dispositivi» (solo se la TV ha
   ingressi): Sì/No col componente, senza «Aggiungi ›» con la pagina che dice dove trovarlo (`LOGOS_ADDRESS`,
   `kiptv.app/khome-logos`: pagina del sito da fare al lancio).
+
+### APK del sito (kiptv.app/khome) e aggiornamento automatico (dal 29/11/2026 sera)
+- **Scelta dell'utente (29/11)**: Khome esce PRIMA come APK sul sito (codice Downloader), coi loghi ufficiali dentro;
+  il Play dopo (gennaio-febbraio 2027, dopo partita IVA e passaggio dell'account a «organizzazione», per evitare i 12
+  tester). Il nome è **Khome** (h minuscola).
+- Build `site` in `app/build.gradle.kts`: la release con i loghi (`logos/drawables`), `BuildConfig.SITE`, firmata con
+  la **chiave di caricamento di KIPTV** (`KHOME_SIGN_*` in `local.properties`, mai in git). Manifest suo in
+  `src/site/` (permesso di installare, receiver dell'aggiornamento, FileProvider): la build Play non li ha.
+  Verificato il 29/11: Play = 0 loghi e niente permesso; sito = 29 loghi, permesso, firma 9261f051….
+- Aggiornamento automatico (`update/`, motore di KIPTV semplificato): legge `kiptv.app/khome/latest.json` ogni 6 ore
+  (in `onResume`: le impostazioni di Android TV sono un pannello laterale e la Home dietro non va mai in stop),
+  scarica, controlla lo SHA-256 (anche di un file già scaricato), chiede il permesso «installa app» se manca e
+  riparte da solo, installa con una sessione di sistema; la versione nuova si riapre da sola
+  (`UpdateReplacedReceiver`). Riga «Aggiornamenti» nelle Impostazioni (solo build `site`).
+- Pubblicare: `python3 scripts/site/publish.py` (prova a vuoto), poi `--publish` (R2 `dl.kiptv.app/Khome-<v>-<code>.apk`,
+  `_redirects` `/khome/download`, `khome/latest.json`, push del sito). Il versionCode sale a ogni uscita
+  (`khomeVersionCode`). Lo script rifiuta APK di prova, firme diverse, http in chiaro, modifiche non committate.
+- Prove sull'emulatore: `-Pkhome.updateTest=http://10.0.2.2:8765/latest.json -Pkhome.siteSignDebug=true
+  [-Pkhome.versionCode=N]` (manifest servito dal Mac con `python3 -m http.server 8765`); mai per un APK pubblicato.
+- ⚠️ Una TV con Khome firmata con la chiave di sviluppo (la Philips oggi) non accetta l'APK del sito sopra: serve
+  disinstallare (si perdono dock e impostazioni). Chiedere all'utente prima.
+- Pagine dei siti: bozze su rami a parte (kiptv-website `khome-page` in `~/KIPTV-lab/web-khome`, akode-website `khome`
+  in `~/KIPTV-lab/akode-khome`), da unire a `main` solo dopo il sì dell'utente.
 
 ### Ingressi e «Sposta» (dal 29/11/2026)
 - I nomi dei dispositivi li dà la TV (HDMI-CEC, massimo 14 caratteri): `system/Devices.kt` li rimette interi e ne

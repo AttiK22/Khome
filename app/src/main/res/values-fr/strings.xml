@@ -28,6 +28,7 @@
     <string name="common_close">Fermer</string>
     <string name="common_off">Non</string>
     <string name="common_on">Oui</string>
+    <string name="common_retry">Réessayer</string>
     <string name="downloader_example">Ex. 6562468 (KIPTV)</string>
     <string name="downloader_install">Installer Downloader</string>
     <string name="downloader_invalid">Le code est trop court.</string>
@@ -150,4 +151,23 @@
     <string name="theme_glass">Verre</string>
     <string name="theme_paper">Papier</string>
     <string name="theme_title">Thème</string>
+    <string name="update_body">La version %1$s de Khome est prête à être installée.</string>
+    <string name="update_check_now">Vérifier maintenant</string>
+    <string name="update_checking">Vérification…</string>
+    <string name="update_downloading">Téléchargement de la version %1$s de Khome…</string>
+    <string name="update_failed_body">Le téléchargement a échoué. Vérifiez la connexion et réessayez.</string>
+    <string name="update_install">Installer</string>
+    <string name="update_install_failed">Le système n\'a pas installé la mise à jour (%1$s). Réessayez.</string>
+    <string name="update_installing">Installation de la version %1$s… Si l\'écran du système s\'affiche, confirmez.</string>
+    <string name="update_later">Plus tard</string>
+    <string name="update_now">Mettre à jour</string>
+    <string name="update_open_settings">Ouvrir les réglages</string>
+    <string name="update_permission_body">Votre TV doit autoriser Khome à installer des applications : ouvrez les paramètres, activez l\'interrupteur de Khome et revenez ici. La mise à jour reprend toute seule.</string>
+    <string name="update_permission_title">Autoriser l\'installation</string>
+    <string name="update_ready_body">Téléchargement terminé. Appuyez sur Installer et confirmez dans l\'écran du système.</string>
+    <string name="update_row">Mises à jour</string>
+    <string name="update_status_available">Disponible : %1$s</string>
+    <string name="update_title">Mise à jour disponible</string>
+    <string name="update_up_to_date">À jour</string>
+    <string name="update_verifying">Vérification du fichier…</string>
 </resources>

@@ -113,5 +113,11 @@
   "downloader_invalid": "Kodi është shumë i shkurtër.",
   "logos_title": "Logot e pajisjeve",
   "logos_add": "Shto",
-  "logos_text": "Për të parë logot zyrtare të pajisjeve të lidhura me televizorin (PlayStation, Xbox, Fire TV…) të nevojitet «Khome Logos», një shtesë falas: logot u përkasin markave të tyre, prandaj nuk janë brenda Khome.\nShkarkoje nga %1$s"
+  "logos_text": "Për të parë logot zyrtare të pajisjeve të lidhura me televizorin (PlayStation, Xbox, Fire TV…) të nevojitet «Khome Logos», një shtesë falas: logot u përkasin markave të tyre, prandaj nuk janë brenda Khome.\nShkarkoje nga %1$s",
+  "update_body": "Versioni %1$s i Khome është gati për t'u instaluar.",
+  "update_downloading": "Po shkarkohet versioni %1$s i Khome…",
+  "update_installing": "Po instalohet versioni %1$s… Nëse shfaqet ekrani i sistemit, konfirmo.",
+  "update_install_failed": "Sistemi nuk e instaloi përditësimin (%1$s). Provo përsëri.",
+  "update_permission_body": "Televizori duhet t'i lejojë Khome të instalojë aplikacione: hap cilësimet, aktivizo çelësin e Khome dhe kthehu këtu. Përditësimi vazhdon vetë.",
+  "update_status_available": "I disponueshëm: %1$s"
 }
