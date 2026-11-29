@@ -48,6 +48,8 @@ data class AppEntry(
     val folder: List<AppEntry>? = null,
     /** A TV input put on the Home (an HDMI port, the tuner): OK switches to it. Its [packageName] is "input:<id>". */
     val input: com.kiptv.home.system.TvSource? = null,
+    /** An input whose tile shows its device's official logo, from the "KHome Loghi" add-on (DeviceLogos): its brand. */
+    val logo: String? = null,
     /** The user gave it a name of their own on the Home ([label] is that name). */
     val renamed: Boolean = false,
     /** One of the TV's own apps with a job any TV has (the aerial, photos…): the Home draws its tile ([SystemArt]). */
@@ -70,6 +72,8 @@ class Installed(
      * the APK from kiptv.app) and even if it shows no tile.
      */
     val kiptv: Boolean,
+    /** The "KHome Loghi" add-on's version when it is installed (and ours), else 0: see DeviceLogos. */
+    val logos: Long = 0,
 )
 
 /**
@@ -106,7 +110,11 @@ class AppsRepository(private val context: Context) {
                 // Only "the system says it is not there" counts as missing: never an invitation to install what may be there.
                 val kiptv = runCatching { context.packageManager.getPackageInfo(KIPTV_PACKAGE, 0); true }
                     .getOrElse { it !is PackageManager.NameNotFoundException }
-                state.value = Installed(runCatching { query() }.getOrElse { state.value?.apps ?: emptyList() }, kiptv)
+                state.value = Installed(
+                    runCatching { query() }.getOrElse { state.value?.apps ?: emptyList() },
+                    kiptv,
+                    logos = com.kiptv.home.system.DeviceLogos.version(context),
+                )
             }
         }
         reloads.trySend(Unit)

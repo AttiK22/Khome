@@ -52,6 +52,8 @@ data class PrefsData(
     val inputsOff: Set<String> = emptySet(),
     /** Names the user gave to apps and inputs on the Home (by package, or "input:<id>"). Only in KHome. */
     val names: Map<String, String> = emptyMap(),
+    /** The devices' official logos, when the "KHome Loghi" add-on is installed (DeviceLogos). */
+    val deviceLogos: Boolean = true,
 )
 
 class Prefs(context: Context) {
@@ -93,6 +95,7 @@ class Prefs(context: Context) {
                 inputs = o.optJSONArray("inputs")?.strings().orEmpty(),
                 inputsOff = o.optJSONArray("inputsOff")?.strings().orEmpty().toSet(),
                 names = o.optJSONObject("names")?.let { n -> n.keys().asSequence().associateWith { n.optString(it) }.filterValues { it.isNotBlank() } }.orEmpty(),
+                deviceLogos = o.optBoolean("deviceLogos", true),
             )
         }
     } catch (_: Exception) {
@@ -119,6 +122,7 @@ class Prefs(context: Context) {
             o.put("inputs", JSONArray(data.inputs))
             o.put("inputsOff", JSONArray(data.inputsOff.toList()))
             o.put("names", JSONObject(data.names as Map<*, *>))
+            o.put("deviceLogos", data.deviceLogos)
             o.put("folders", JSONArray(data.folders.map { f -> JSONObject().put("id", f.id).put("name", f.name).put("apps", JSONArray(f.apps)) }))
             // Written beside and renamed: a power cut mid-write leaves the old file, not half of the new one.
             val tmp = File(file.parentFile, file.name + ".tmp")

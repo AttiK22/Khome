@@ -94,6 +94,8 @@ class HomeActivity : ComponentActivity() {
         setContent {
             val state by app.home.state.collectAsState()
             val prefs by app.prefs.data.collectAsState()
+            // The "KHome Loghi" add-on's version (0 = not there): the devices' official logos (DeviceLogos).
+            val logos = app.apps.installed.collectAsState().value?.logos ?: 0L
             // KIPTV's red, for everything that reads KipPrimary (the colour is no longer a choice: the look is).
             SideEffect { KipThemeState.current = KIPThemeColor.RED }
             androidx.compose.runtime.CompositionLocalProvider(LocalKhStyle provides KhStyle.of(Look.of(prefs.look))) {
@@ -139,12 +141,16 @@ class HomeActivity : ComponentActivity() {
                     apps = (state.dock + state.others).flatMap { it.folder ?: listOf(it) }.filter { !it.promo && !it.settings }.sortedBy { it.label.lowercase() },
                     onBootApp = { pkg -> app.prefs.update { it.copy(bootApp = pkg) } },
                     onBackground = { id -> app.prefs.update { it.copy(background = id) } },
+                    hasInputs = hasInputs,
+                    logosInstalled = logos > 0,
+                    deviceLogos = prefs.deviceLogos,
+                    onDeviceLogos = { on -> app.prefs.update { it.copy(deviceLogos = on) } },
                     onUnhide = { app.home.unhide(it) },
                     onMakeHome = { page = Page.SETUP },
                     onRestoring = { app.prefs.update { it.copy(homeByService = false) } },
                     onDismiss = { page = null; homeMode = HomeStatus.mode(this) },
                 )
-                Page.INPUTS -> InputsPanel(backdrop, onHome = (state.dock + state.others).flatMap { it.folder ?: listOf(it) }.mapNotNull { it.input?.inputId }.toSet(), names = prefs.names, onToggleHome = { app.home.toggleInput(it) }, onDismiss = { page = null })
+                Page.INPUTS -> InputsPanel(backdrop, onHome = (state.dock + state.others).flatMap { it.folder ?: listOf(it) }.mapNotNull { it.input?.inputId }.toSet(), names = prefs.names, onToggleHome = { app.home.toggleInput(it) }, logos = logos > 0 && prefs.deviceLogos, onDismiss = { page = null })
                 Page.NOTIFICATIONS -> NotificationsPanel(backdrop, onDismiss = { page = null })
                 Page.NO_STORE -> NoStorePanel(onDismiss = { page = null })
                 Page.POWER_SERVICE -> PowerServicePage(backdrop, onDismiss = { page = null; reopenControl = HomeKeyService.returnToGuide })

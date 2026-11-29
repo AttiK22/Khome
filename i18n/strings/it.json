@@ -110,5 +110,8 @@
   "downloader_missing": "Per usare i codici serve Downloader, un'app gratuita.",
   "downloader_install": "Installa Downloader",
   "downloader_no_store": "Su questa TV non c'è Google Play: cerca «Downloader» nello store della TV.",
-  "downloader_invalid": "Il codice è troppo corto."
+  "downloader_invalid": "Il codice è troppo corto.",
+  "logos_title": "Loghi dei dispositivi",
+  "logos_add": "Aggiungi",
+  "logos_text": "Per vedere i loghi ufficiali dei dispositivi collegati alla TV (PlayStation, Xbox, Fire TV…) serve «KHome Loghi», un'aggiunta gratuita: i loghi appartengono ai loro marchi e per questo non sono dentro KHome.\nLa trovi su %1$s"
 }

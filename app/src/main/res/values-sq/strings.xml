@@ -26,6 +26,8 @@
     <string name="color_white">E bardhë</string>
     <string name="common_cancel">Anulo</string>
     <string name="common_close">Mbyll</string>
+    <string name="common_off">Joaktiv</string>
+    <string name="common_on">Aktiv</string>
     <string name="downloader_example">P.sh. 6562468 (KIPTV)</string>
     <string name="downloader_install">Instalo Downloader</string>
     <string name="downloader_invalid">Kodi është shumë i shkurtër.</string>
@@ -60,6 +62,9 @@
     <string name="labels_always">Gjithmonë</string>
     <string name="labels_focused">Vetëm i zgjedhuri</string>
     <string name="labels_title">Emrat e aplikacioneve</string>
+    <string name="logos_add">Shto</string>
+    <string name="logos_text">Për të parë logot zyrtare të pajisjeve të lidhura me televizorin (PlayStation, Xbox, Fire TV…) të nevojitet «KHome Logos», një shtesë falas: logot u përkasin markave të tyre, prandaj nuk janë brenda KHome.\nShkarkoje nga %1$s</string>
+    <string name="logos_title">Logot e pajisjeve</string>
     <string name="menu_add_dock">Shto te doku</string>
     <string name="menu_hide">Fshih</string>
     <string name="menu_info">Informacion për aplikacionin</string>

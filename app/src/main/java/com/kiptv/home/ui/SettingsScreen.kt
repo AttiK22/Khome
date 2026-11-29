@@ -54,7 +54,10 @@ import com.kiptv.home.system.HomeMode
 import com.kiptv.home.system.HomeStatus
 import com.kiptv.home.system.RecentApps
 
-private enum class SettingsPage { MAIN, HOME, HIDDEN, RECENTS, EXPERT, SCREENSAVER, BOOT }
+private enum class SettingsPage { MAIN, HOME, HIDDEN, RECENTS, EXPERT, SCREENSAVER, BOOT, LOGOS }
+
+/** Where the "KHome Loghi" add-on is downloaded from (DeviceLogos): the site page is made at KHome's launch. */
+private const val LOGOS_ADDRESS = "kiptv.app/khome-logos"
 
 /**
  * KHome's own settings, laid out like Apple TV's: on one half what the page is about, on the other
@@ -76,6 +79,12 @@ fun SettingsScreen(
     apps: List<AppEntry>,
     onBootApp: (String?) -> Unit,
     onBackground: (String) -> Unit,
+    /** The TV has inputs: the devices' logos are worth a row. */
+    hasInputs: Boolean = false,
+    /** The "KHome Loghi" add-on is installed (and ours): the row turns the logos on and off. */
+    logosInstalled: Boolean = false,
+    deviceLogos: Boolean = true,
+    onDeviceLogos: (Boolean) -> Unit = {},
     onUnhide: (String) -> Unit,
     onMakeHome: () -> Unit,
     /** "Go back to the original Home" was chosen: the service going off is wanted, not a loss to report. */
@@ -132,6 +141,14 @@ fun SettingsScreen(
                 stringResource(R.string.labels_title),
                 value = stringResource(if (labels == "always") R.string.labels_always else R.string.labels_focused),
                 onClick = { onLabels(if (labels == "always") "focused" else "always") },
+            )
+            // The official logos of PlayStation, Xbox, Fire TV… on the inputs: on and off with the add-on, else
+            // where to get it (DeviceLogos: they are never inside KHome itself).
+            if (hasInputs) KhRow(
+                stringResource(R.string.logos_title),
+                value = stringResource(if (!logosInstalled) R.string.logos_add else if (deviceLogos) R.string.common_on else R.string.common_off),
+                chevron = !logosInstalled,
+                onClick = { if (logosInstalled) onDeviceLogos(!deviceLogos) else page = SettingsPage.LOGOS },
             )
             KhRowsHeader(stringResource(R.string.settings_apps_section))
             KhRow(
@@ -247,6 +264,14 @@ fun SettingsScreen(
         }
 
         SettingsPage.EXPERT -> ExpertPage(onDismiss = { page = SettingsPage.HOME })
+
+        SettingsPage.LOGOS -> TextPage(
+            title = stringResource(R.string.logos_title),
+            onDismiss = back,
+            body = { Paragraph(stringResource(R.string.logos_text, LOGOS_ADDRESS)) },
+        ) { first ->
+            KhButton(stringResource(R.string.common_close), modifier = Modifier.focusRequester(first), onClick = back)
+        }
     }
 }
 

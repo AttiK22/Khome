@@ -34,6 +34,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -496,10 +497,25 @@ fun InputsPanel(
     names: Map<String, String> = emptyMap(),
     /** Held OK on an input: it goes on the Home as a tile, or comes off it (Projectivy's input shortcuts). */
     onToggleHome: (String) -> Unit = {},
+    /** The devices' official logos are shown (the "KHome Loghi" add-on is there and the user wants them). */
+    logos: Boolean = false,
     onDismiss: () -> Unit,
 ) {
     val context = LocalContext.current
     val sources = remember { TvInputs.list(context) }
+    // Each device's logo, small, for its row: read from the add-on off the main thread, while the panel comes in.
+    val density = androidx.compose.ui.platform.LocalDensity.current
+    val markW = with(density) { MARK_WIDTH.roundToPx() }
+    val markH = with(density) { 18.dp.roundToPx() }
+    val marks by androidx.compose.runtime.produceState(emptyMap<String, androidx.compose.ui.graphics.ImageBitmap>(), logos) {
+        if (!logos) return@produceState
+        value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+            sources.mapNotNull { source ->
+                val brand = com.kiptv.home.system.Devices.brand(source.label) ?: return@mapNotNull null
+                com.kiptv.home.system.DeviceLogos.mark(context, brand, markW, markH)?.let { source.inputId to it.asImageBitmap() }
+            }.toMap()
+        }
+    }
     KhSheet(onDismiss, backdrop) { first ->
         SheetTitle(stringResource(R.string.inputs_title))
         Column(Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(2.dp)) {
@@ -508,8 +524,11 @@ fun InputsPanel(
                     val name = names["input:" + source.inputId] ?: source.label
                     KhRow(
                         if (source.connected) name else stringResource(R.string.inputs_not_connected, name),
-                        // The kind of device plugged in (console, box, stick…), from the TV's name for it.
+                        // The kind of device plugged in (console, box, stick…), from the TV's name for it; its
+                        // official logo instead, with the "KHome Loghi" add-on (the rows then line up on the logos).
                         leading = com.kiptv.home.system.Devices.kind(source.label).glyph,
+                        leadingMark = marks[source.inputId],
+                        leadingWidth = if (logos) MARK_WIDTH else null,
                         // The mark of an input that is on the Home.
                         glyph = if (source.inputId in onHome) KipGlyphs.Home else null,
                         bare = true,
@@ -526,6 +545,9 @@ fun InputsPanel(
         }
     }
 }
+
+/** The room for a device's logo before its name, in the inputs panel (a written name is wider than an icon). */
+private val MARK_WIDTH = 30.dp
 
 /** The TV's notifications — or, before the user allows it, why and how to allow it. */
 @Composable

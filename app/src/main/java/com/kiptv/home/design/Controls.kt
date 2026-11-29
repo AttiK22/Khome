@@ -134,6 +134,10 @@ fun KhRow(
     glyph: KipGlyph? = null,
     /** Drawn before the name (a menu's icons). */
     leading: KipGlyph? = null,
+    /** A picture drawn before the name instead of [leading], in its colour (a device's logo: DeviceLogos.mark). */
+    leadingMark: androidx.compose.ui.graphics.ImageBitmap? = null,
+    /** The room before the name, when the rows of a list must line up whatever they show there (the inputs). */
+    leadingWidth: androidx.compose.ui.unit.Dp? = null,
     /** A dot of this colour before the name (the colour list). */
     swatch: Color? = null,
     /** The chosen one of a list of choices. */
@@ -175,15 +179,20 @@ fun KhRow(
             .padding(horizontal = 15.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        if (leading != null) {
+        if (leading != null || leadingMark != null) {
             if (style.paper) {
                 // Google TV's icon in its disc: dark at rest, the accent blue with the focus.
                 Box(Modifier.size(26.dp).background(if (focused) style.accent else style.iconCircle, CircleShape), contentAlignment = Alignment.Center) {
-                    KipGlyphIcon(leading, contentDescription = null, modifier = Modifier.size(15.dp), tint = if (destructive && !focused) Destructive else if (focused) style.focusFill else Color.White, filled = focused)
+                    val tint = if (destructive && !focused) Destructive else if (focused) style.focusFill else Color.White
+                    if (leadingMark != null) Image(leadingMark, contentDescription = null, modifier = Modifier.size(18.dp, 13.dp), colorFilter = androidx.compose.ui.graphics.ColorFilter.tint(tint))
+                    else if (leading != null) KipGlyphIcon(leading, contentDescription = null, modifier = Modifier.size(15.dp), tint = tint, filled = focused)
                 }
                 Spacer(Modifier.width(10.dp))
             } else {
-                KipGlyphIcon(leading, contentDescription = null, modifier = Modifier.size(18.dp), tint = ink, filled = focused)
+                Box(Modifier.width(leadingWidth ?: 18.dp).height(18.dp), contentAlignment = Alignment.Center) {
+                    if (leadingMark != null) Image(leadingMark, contentDescription = null, modifier = Modifier.fillMaxSize(), colorFilter = androidx.compose.ui.graphics.ColorFilter.tint(ink))
+                    else if (leading != null) KipGlyphIcon(leading, contentDescription = null, modifier = Modifier.size(18.dp), tint = ink, filled = focused)
+                }
                 Spacer(Modifier.width(11.dp))
             }
         }

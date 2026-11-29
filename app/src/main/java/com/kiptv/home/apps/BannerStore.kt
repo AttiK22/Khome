@@ -32,7 +32,8 @@ import kotlin.math.roundToInt
  * and from then on read back as a ready-made bitmap that lives in graphics memory.
  * An app with no TV banner (a phone app installed by hand) gets its icon, large, on its own colour; a banner
  * written edge to edge gets margins; the TV's own apps (the aerial, the USB player…) get KHome's drawing
- * ([SystemArt]). Nothing of another brand is shipped in KHome: every picture comes from the app itself.
+ * ([SystemArt]). Nothing of another brand is shipped in KHome: every picture comes from the app itself (a device's
+ * logo on an input's tile, from the "KHome Loghi" add-on when it is installed: DeviceLogos).
  */
 class BannerStore(private val context: Context) {
     private val dir = File(context.cacheDir, "banners").apply { mkdirs() }
@@ -227,7 +228,10 @@ class BannerStore(private val context: Context) {
 
     private fun renderSquare(entry: AppEntry, width: Int, height: Int, look: String = "glass"): Bitmap? {
         if (entry.settings) return SettingsArt.tile(width, height, paper = look == "paper")
-        entry.input?.let { return SettingsArt.input(width, height, entry.label, it.label, font, paper = look == "paper") }
+        entry.input?.let {
+            val logo = entry.logo?.let { brand -> com.kiptv.home.system.DeviceLogos.drawable(context, brand) }
+            return SettingsArt.input(width, height, entry.label, it.label, font, paper = look == "paper", logo = logo)
+        }
         entry.folder?.let { return renderFolder(it, width, height, paper = look == "paper") }
         if (entry.promo) {
             // KIPTV is not installed: its banner comes from KHome's own resources (a copy, scripts/make_kiptv_promo.py).

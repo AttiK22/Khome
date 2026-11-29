@@ -177,10 +177,30 @@ Di KIPTV restano font, colori del tema, icone, K di caricamento. In pratica:
   veri (`~/KIPTV-lab/khome-notes/tessere-fase1/realart`, fuori dal repo) e `--es fakeSystem "pacchetto,…"` nella
   versione di sviluppo.
 
+### Loghi dei dispositivi: componente aggiuntivo «KHome Loghi», FUORI dal Play (dal 29/11/2026)
+- **Scelta dell'utente (29/11 pomeriggio)**: i dispositivi collegati (PS5, Xbox, Fire TV, Mi Box, onn, Google TV
+  Streamer, Apple TV…) mostrano il **logo ufficiale**, ma **solo con un'app a parte, `com.kiptv.home.logos`, che
+  non va MAI su Google Play** (si scarica da kiptv.app, come i pacchetti di icone di Projectivy). KHome resta senza
+  loghi: è sull'account Play di KIPTV (regole in `~/KIPTV-lab/khome-notes/tessere-fase1/REGOLE-MARCHI.md`).
+  Mai mettere un logo di marca in `app/`, nella scheda dello store, negli screenshot o nei video per Play.
+- Modulo `logos/` (solo immagini, `hasCode=false`): sorgenti in `logos/art/<id>.svg` (da dove vengono:
+  `logos/art/SOURCES.md`), fatte da `scripts/logos/import_logos.py` (Simple Icons e Wikimedia Commons, un solo
+  contorno bianco), disegni Android da `python3 scripts/logos/make_logo_pack.py` (`--check` = controllo: le marche di
+  `Devices.BRANDS` e i file devono coincidere). Logo nuovo o cambiato → alzare `versionCode` in
+  `logos/build.gradle.kts` (KHome ridisegna le tessere quando cambia).
+- KHome (`system/DeviceLogos.kt`) usa il componente solo se firmato come lei o da una chiave in `TRUSTED_SIGNERS`
+  (vuota finché non c'è la firma vera: allora ci va l'impronta della chiave di caricamento di KIPTV, perché KHome
+  dal Play è firmata da Google). Legge solo le immagini, mai codice. Il logo è bianco nel posto del disegno, il nome
+  sotto, dimensioni «a pari peso» (stessa superficie per simboli e scritte) in `SettingsArt.input`; nel pannello
+  Ingressi il logo piccolo al posto dell'icona. Impostazioni › Aspetto › «Loghi dei dispositivi» (solo se la TV ha
+  ingressi): Sì/No col componente, senza «Aggiungi ›» con la pagina che dice dove trovarlo (`LOGOS_ADDRESS`,
+  `kiptv.app/khome-logos`: pagina del sito da fare al lancio).
+
 ### Ingressi e «Sposta» (dal 29/11/2026)
 - I nomi dei dispositivi li dà la TV (HDMI-CEC, massimo 14 caratteri): `system/Devices.kt` li rimette interi e ne
-  ricava il disegno e il tono della tessera. **Mai loghi dei marchi.** I dispositivi riconosciuti stanno nella Home
-  da soli (`HomeModel.shownInputs`), quelli tolti dall'utente in `inputsOff`.
+  ricava il disegno e il tono della tessera. **Mai loghi dei marchi dentro KHome** (vedi sotto, «Loghi dei
+  dispositivi»). I dispositivi riconosciuti stanno nella Home da soli (`HomeModel.shownInputs`), quelli tolti
+  dall'utente in `inputsOff`.
 - «Sposta» attraversa griglia e dock (`MoveState.shifted`); alla conferma lo stato `settling` tiene a schermo
   l'ordine nuovo finché il salvataggio non torna: non toglierlo, senza la tessera salta e il fuoco si perde.
 - Per provare i dispositivi sull'emulatore (non ha HDMI): versione di sviluppo con

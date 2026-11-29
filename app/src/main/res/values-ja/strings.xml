@@ -26,6 +26,8 @@
     <string name="color_white">ホワイト</string>
     <string name="common_cancel">キャンセル</string>
     <string name="common_close">閉じる</string>
+    <string name="common_off">オフ</string>
+    <string name="common_on">オン</string>
     <string name="downloader_example">例：6562468（KIPTV）</string>
     <string name="downloader_install">Downloader をインストール</string>
     <string name="downloader_invalid">コードが短すぎます。</string>
@@ -60,6 +62,9 @@
     <string name="labels_always">常に表示</string>
     <string name="labels_focused">選択中のアプリのみ</string>
     <string name="labels_title">アプリ名</string>
+    <string name="logos_add">追加</string>
+    <string name="logos_text">テレビにつないだデバイス（PlayStation、Xbox、Fire TV など）の公式ロゴを表示するには、無料の追加パック「KHome Logos」が必要です。ロゴは各ブランドのものなので、KHome には含まれていません。\n%1$s から入手できます</string>
+    <string name="logos_title">デバイスのロゴ</string>
     <string name="menu_add_dock">ドックに追加</string>
     <string name="menu_hide">非表示</string>
     <string name="menu_info">アプリ情報</string>

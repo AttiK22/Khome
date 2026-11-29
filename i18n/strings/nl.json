@@ -110,5 +110,8 @@
   "downloader_missing": "Voor codes heb je Downloader nodig, een gratis app.",
   "downloader_install": "Downloader installeren",
   "downloader_no_store": "Deze tv heeft geen Google Play: zoek 'Downloader' in de appwinkel van de tv.",
-  "downloader_invalid": "De code is te kort."
+  "downloader_invalid": "De code is te kort.",
+  "logos_title": "Apparaatlogo's",
+  "logos_add": "Toevoegen",
+  "logos_text": "Om de officiële logo's te zien van de apparaten die op je tv zijn aangesloten (PlayStation, Xbox, Fire TV…), heb je ‘KHome Logos’ nodig, een gratis uitbreiding: de logo's zijn van hun merken en zitten daarom niet in KHome.\nDownload het via %1$s"
 }

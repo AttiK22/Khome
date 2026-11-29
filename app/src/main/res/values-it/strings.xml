@@ -26,6 +26,8 @@
     <string name="color_white">Bianco</string>
     <string name="common_cancel">Annulla</string>
     <string name="common_close">Chiudi</string>
+    <string name="common_off">No</string>
+    <string name="common_on">Sì</string>
     <string name="downloader_example">Es. 6562468 (KIPTV)</string>
     <string name="downloader_install">Installa Downloader</string>
     <string name="downloader_invalid">Il codice è troppo corto.</string>
@@ -60,6 +62,9 @@
     <string name="labels_always">Sempre</string>
     <string name="labels_focused">Solo quella selezionata</string>
     <string name="labels_title">Nomi delle app</string>
+    <string name="logos_add">Aggiungi</string>
+    <string name="logos_text">Per vedere i loghi ufficiali dei dispositivi collegati alla TV (PlayStation, Xbox, Fire TV…) serve «KHome Loghi», un\'aggiunta gratuita: i loghi appartengono ai loro marchi e per questo non sono dentro KHome.\nLa trovi su %1$s</string>
+    <string name="logos_title">Loghi dei dispositivi</string>
     <string name="menu_add_dock">Aggiungi alla dock</string>
     <string name="menu_hide">Nascondi</string>
     <string name="menu_info">Info app</string>

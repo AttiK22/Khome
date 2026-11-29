@@ -26,6 +26,8 @@
     <string name="color_white">Valkoinen</string>
     <string name="common_cancel">Peruuta</string>
     <string name="common_close">Sulje</string>
+    <string name="common_off">Pois</string>
+    <string name="common_on">Päällä</string>
     <string name="downloader_example">Esim. 6562468 (KIPTV)</string>
     <string name="downloader_install">Asenna Downloader</string>
     <string name="downloader_invalid">Koodi on liian lyhyt.</string>
@@ -60,6 +62,9 @@
     <string name="labels_always">Aina</string>
     <string name="labels_focused">Vain valittu</string>
     <string name="labels_title">Sovellusten nimet</string>
+    <string name="logos_add">Lisää</string>
+    <string name="logos_text">Jotta näet televisioon liitettyjen laitteiden viralliset logot (PlayStation, Xbox, Fire TV…), tarvitset ilmaisen ”KHome Logos” -lisäosan: logot kuuluvat merkkiensä omistajille, joten ne eivät ole KHomen mukana.\nLataa se osoitteesta %1$s</string>
+    <string name="logos_title">Laitteiden logot</string>
     <string name="menu_add_dock">Lisää telakkaan</string>
     <string name="menu_hide">Piilota</string>
     <string name="menu_info">Sovelluksen tiedot</string>

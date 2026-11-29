@@ -55,9 +55,10 @@ internal object SettingsArt {
 
     /**
      * A TV input on the Home: its icon and its name ("HDMI 2", "PlayStation 5") on a dark tile — inputs have no
-     * banner of their own. [font] is KHome's face.
+     * banner of their own. [font] is KHome's face. [logo]: the device's official logo (white, from the "KHome
+     * Loghi" add-on), drawn in the icon's place; null = KHome's drawing of the kind of device.
      */
-    fun input(width: Int, height: Int, label: String, device: String, font: android.graphics.Typeface?, paper: Boolean): Bitmap {
+    fun input(width: Int, height: Int, label: String, device: String, font: android.graphics.Typeface?, paper: Boolean, logo: android.graphics.drawable.Drawable? = null): Bitmap {
         val bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
         val canvas = Canvas(bitmap)
         // The device's own dark tone when it is a known one (PlayStation blue, Xbox green…), else neutral.
@@ -68,16 +69,39 @@ internal object SettingsArt {
             val base = tone ?: 0xFF2E3034.toInt()
             canvas.drawPaint(Paint().apply { shader = LinearGradient(0f, 0f, 0f, height.toFloat(), lighter(base, 0.10f), darker(base, 0.25f), Shader.TileMode.CLAMP) })
         }
-        // The kind of device, drawn in lines (its dots filled), above its name.
+        val ink = 0xFFF2F2F4.toInt()
+        if (logo != null) {
+            // The logo, as large as its box lets it (a symbol by its height, a written name by its width), in the
+            // icon's place above the name. Drawn in KHome's white: the logos come white, the way their owners
+            // print them on a dark ground.
+            logo.mutate().setTint(ink)
+            // Every logo the same weight to the eye: the same surface, whatever its shape (a written name comes
+            // wide and low, a symbol square), within the room above the name.
+            val aspect = logo.intrinsicWidth / logo.intrinsicHeight.coerceAtLeast(1).toFloat()
+            val square = height * 0.42f
+            var h = minOf(square / kotlin.math.sqrt(aspect), height * 0.44f)
+            var w = h * aspect
+            if (w > width * 0.70f) { w = width * 0.70f; h = w / aspect }
+            val cy = height * 0.385f
+            logo.setBounds(((width - w) / 2f).toInt(), (cy - h / 2f).toInt(), ((width + w) / 2f).toInt(), (cy + h / 2f).toInt())
+            logo.draw(canvas)
+        } else {
+            glyph(canvas, kind.glyph, width, height, ink)
+        }
+        nameLine(canvas, label, width, height, font, ink)
+        return bitmap
+    }
+
+    /** The kind of device, drawn in lines (its dots filled), above its name. */
+    private fun glyph(canvas: Canvas, glyph: KipGlyph, width: Int, height: Int, ink: Int) {
         val side = height * 0.40f
         val matrix = Matrix().apply { setScale(side / 24f, side / 24f); postTranslate(width / 2f - side / 2f, height * 0.11f) }
-        val ink = 0xFFF2F2F4.toInt()
         val line = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             color = ink; style = Paint.Style.STROKE; strokeWidth = side / 24f * 1.7f
             strokeCap = Paint.Cap.ROUND; strokeJoin = Paint.Join.ROUND
         }
         val fill = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = ink }
-        for (part in kind.glyph.parts) {
+        for (part in glyph.parts) {
             val path = Path(part.path.asAndroidPath()).apply { transform(matrix) }
             when (part.role) {
                 KipGlyph.Role.Dot, KipGlyph.Role.InnerDot -> canvas.drawPath(path, fill)
@@ -85,6 +109,10 @@ internal object SettingsArt {
                 else -> canvas.drawPath(path, line)
             }
         }
+    }
+
+    /** The input's name along the bottom of its tile: shrunk to fit, never cut (it tells two HDMI tiles apart). */
+    private fun nameLine(canvas: Canvas, label: String, width: Int, height: Int, font: android.graphics.Typeface?, ink: Int) {
         val text = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             color = ink
             typeface = font
@@ -95,7 +123,6 @@ internal object SettingsArt {
         while (text.measureText(label) > width * 0.86f && text.textSize > height * 0.09f) text.textSize *= 0.92f
         val shown = if (text.measureText(label) > width * 0.86f) android.text.TextUtils.ellipsize(label, android.text.TextPaint(text), width * 0.86f, android.text.TextUtils.TruncateAt.END).toString() else label
         canvas.drawText(shown, width / 2f, height * 0.84f, text)
-        return bitmap
     }
 
     private fun lighter(c: Int, f: Float): Int = android.graphics.Color.rgb(

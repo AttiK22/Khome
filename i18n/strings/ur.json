@@ -110,5 +110,8 @@
   "downloader_missing": "کوڈز کے لیے مفت ایپ Downloader درکار ہے۔",
   "downloader_install": "Downloader انسٹال کریں",
   "downloader_no_store": "اس ٹی وی پر Google Play نہیں ہے: ٹی وی کے ایپ اسٹور میں «Downloader» تلاش کریں۔",
-  "downloader_invalid": "کوڈ بہت چھوٹا ہے۔"
+  "downloader_invalid": "کوڈ بہت چھوٹا ہے۔",
+  "logos_title": "آلات کے لوگو",
+  "logos_add": "شامل کریں",
+  "logos_text": "ٹی وی سے جڑے آلات (PlayStation، Xbox، Fire TV…) کے سرکاری لوگو دیکھنے کے لیے «KHome Logos» درکار ہے، جو ایک مفت اضافہ ہے: لوگو اپنے برانڈز کی ملکیت ہیں، اس لیے یہ KHome میں شامل نہیں۔\nاسے %1$s سے ڈاؤن لوڈ کریں"
 }

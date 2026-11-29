@@ -110,5 +110,8 @@
   "downloader_missing": "Koodeihin tarvitaan Downloader, ilmainen sovellus.",
   "downloader_install": "Asenna Downloader",
   "downloader_no_store": "Tässä televisiossa ei ole Google Playta: etsi ”Downloader” television sovelluskaupasta.",
-  "downloader_invalid": "Koodi on liian lyhyt."
+  "downloader_invalid": "Koodi on liian lyhyt.",
+  "logos_title": "Laitteiden logot",
+  "logos_add": "Lisää",
+  "logos_text": "Jotta näet televisioon liitettyjen laitteiden viralliset logot (PlayStation, Xbox, Fire TV…), tarvitset ilmaisen ”KHome Logos” -lisäosan: logot kuuluvat merkkiensä omistajille, joten ne eivät ole KHomen mukana.\nLataa se osoitteesta %1$s"
 }

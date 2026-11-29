@@ -26,6 +26,8 @@
     <string name="color_white">Branco</string>
     <string name="common_cancel">Cancelar</string>
     <string name="common_close">Fechar</string>
+    <string name="common_off">Desligado</string>
+    <string name="common_on">Ligado</string>
     <string name="downloader_example">Ex.: 6562468 (KIPTV)</string>
     <string name="downloader_install">Instalar o Downloader</string>
     <string name="downloader_invalid">O código é curto demais.</string>
@@ -60,6 +62,9 @@
     <string name="labels_always">Sempre</string>
     <string name="labels_focused">Só o selecionado</string>
     <string name="labels_title">Nomes dos apps</string>
+    <string name="logos_add">Adicionar</string>
+    <string name="logos_text">Para ver os logos oficiais dos dispositivos conectados à TV (PlayStation, Xbox, Fire TV…), você precisa do “KHome Logos”, um complemento gratuito: os logos pertencem às suas marcas e por isso não estão incluídos no KHome.\nBaixe em %1$s</string>
+    <string name="logos_title">Logos dos dispositivos</string>
     <string name="menu_add_dock">Adicionar à dock</string>
     <string name="menu_hide">Ocultar</string>
     <string name="menu_info">Informações do app</string>

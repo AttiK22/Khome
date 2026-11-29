@@ -367,7 +367,10 @@ Con l'utente:
 Da fare (tecnico):
 - **Misurare il nuovo aspetto sulla Philips** (fotogrammi in navigazione, memoria, tempo di apertura di menu e
   centro di controllo: lì si fotografa e si sfoca lo schermo) quando l'utente non la sta usando.
-- Repository git (oggi non c'è: solo istantanee in `~/KIPTV-lab/khome-notes/`), firma di rilascio, numerazione.
+- Firma di rilascio, numerazione. Git c'è dal 29/11/2026 pomeriggio (solo locale, niente remoto, richiesta
+  dell'utente per vedere le modifiche in VS Code; `lab/ref/` resta fuori: ~800 MB di schermate).
+- Componente «KHome Loghi»: pagina `kiptv.app/khome-logos` + codice Downloader, firma con la chiave di caricamento
+  di KIPTV e impronta in `DeviceLogos.TRUSTED_SIGNERS` (vedi «loghi ufficiali dei dispositivi» sotto).
 - Telecomandi che mandano un altro codice per "casa" (Xiaomi) e TV di altre marche: l'utente non ne ha, si
   vedrà dalle segnalazioni dopo l'uscita. Google TV vero: solo emulatori.
 - La scheda "Installa KIPTV" su una TV senza Google Play mostra l'indirizzo: mai vista su un dispositivo vero.
@@ -390,6 +393,24 @@ Prove fatte il 27/11 notte (emulatore Android TV 16):
   (l'orologio, uno al minuto), 0,55 s di processore, stesso processo. Un primo giro si era fermato a 400
   giri puliti perché **si è piantato l'emulatore** (la macchina virtuale non rispondeva più nemmeno ad adb):
   rifatto col controllo della memoria dell'emulatore, non si è ripetuto.
+
+### 29/11 pomeriggio: loghi ufficiali dei dispositivi, componente «KHome Loghi» fuori dal Play
+
+- Richiesta dell'utente: i loghi ufficiali sugli ingressi (PS5, Xbox Series X, Fire Stick, Mi Box, onn, Google TV
+  Streamer, Apple TV…). Ricordata la scelta del mattino («mai loghi dentro KHome», account Play di KIPTV) e che
+  Microsoft, Nintendo e Amazon hanno fatto togliere i loro loghi da Simple Icons: **scelta dell'utente = loghi solo
+  fuori dal Play**, in un'app a parte (`com.kiptv.home.logos`, modulo `logos/`), come i pacchetti di Projectivy.
+  Regole in `CLAUDE.md`, «Loghi dei dispositivi».
+- 29 loghi (Simple Icons 16.39.0 e 12.0.0, Wikimedia Commons; `logos/art/SOURCES.md`), un solo contorno bianco
+  ciascuno, 86 KB in tutto. Marche riconosciute dal nome che la TV dà al dispositivo (`Devices.brand`): il prodotto
+  prima della marca («apple tv» prima di «apple»), la marca prima del tipo («Sony Blu-ray» = Sony).
+- Provato sull'emulatore (versione di sviluppo con 11 dispositivi finti): senza componente = disegni di prima;
+  installato il componente le tessere passano ai loghi da sole, senza riavviare; tolto, tornano i disegni;
+  «Loghi dei dispositivi» Sì/No e «Aggiungi ›» con la pagina; pannello Ingressi coi loghi (riga a fuoco: logo
+  nero); Vetro e Carta. **Sulla Philips vera** (versione definitiva + componente, KHome resta la Home): PlayStation
+  5, Apple TV e Fire TV della dock coi loghi ufficiali.
+- Da fare al lancio: pagina `kiptv.app/khome-logos` (+ codice Downloader) col componente firmato con la chiave di
+  caricamento di KIPTV, e la sua impronta in `DeviceLogos.TRUSTED_SIGNERS`. Mai nella scheda Play.
 
 ### 29/11 sera: tessere personalizzate per le app famose, fase 1 (scelta con l'utente, niente disegnato)
 

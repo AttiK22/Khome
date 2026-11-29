@@ -26,6 +26,8 @@
     <string name="color_white">Hvit</string>
     <string name="common_cancel">Avbryt</string>
     <string name="common_close">Lukk</string>
+    <string name="common_off">Av</string>
+    <string name="common_on">På</string>
     <string name="downloader_example">F.eks. 6562468 (KIPTV)</string>
     <string name="downloader_install">Installer Downloader</string>
     <string name="downloader_invalid">Koden er for kort.</string>
@@ -60,6 +62,9 @@
     <string name="labels_always">Alltid</string>
     <string name="labels_focused">Bare den valgte</string>
     <string name="labels_title">Appnavn</string>
+    <string name="logos_add">Legg til</string>
+    <string name="logos_text">For å se de offisielle logoene til enhetene som er koblet til TV-en (PlayStation, Xbox, Fire TV…), trenger du «KHome Logos», et gratis tillegg: logoene tilhører merkene sine og er derfor ikke en del av KHome.\nLast det ned fra %1$s</string>
+    <string name="logos_title">Enhetslogoer</string>
     <string name="menu_add_dock">Legg til i docken</string>
     <string name="menu_hide">Skjul</string>
     <string name="menu_info">Appinfo</string>

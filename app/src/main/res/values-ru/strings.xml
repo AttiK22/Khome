@@ -26,6 +26,8 @@
     <string name="color_white">Белый</string>
     <string name="common_cancel">Отмена</string>
     <string name="common_close">Закрыть</string>
+    <string name="common_off">Выключено</string>
+    <string name="common_on">Включено</string>
     <string name="downloader_example">Напр. 6562468 (KIPTV)</string>
     <string name="downloader_install">Установить Downloader</string>
     <string name="downloader_invalid">Код слишком короткий.</string>
@@ -60,6 +62,9 @@
     <string name="labels_always">Всегда</string>
     <string name="labels_focused">Только выбранное</string>
     <string name="labels_title">Названия приложений</string>
+    <string name="logos_add">Добавить</string>
+    <string name="logos_text">Чтобы видеть официальные логотипы устройств, подключённых к телевизору (PlayStation, Xbox, Fire TV…), нужно бесплатное дополнение «KHome Logos»: логотипы принадлежат своим брендам, поэтому их нет в KHome.\nСкачайте его на %1$s</string>
+    <string name="logos_title">Логотипы устройств</string>
     <string name="menu_add_dock">Добавить в док</string>
     <string name="menu_hide">Скрыть</string>
     <string name="menu_info">О приложении</string>

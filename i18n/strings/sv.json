@@ -110,5 +110,8 @@
   "downloader_missing": "Koder kräver Downloader, en gratis app.",
   "downloader_install": "Installera Downloader",
   "downloader_no_store": "Den här tv:n har inte Google Play: sök efter ”Downloader” i tv:ns appbutik.",
-  "downloader_invalid": "Koden är för kort."
+  "downloader_invalid": "Koden är för kort.",
+  "logos_title": "Enhetslogotyper",
+  "logos_add": "Lägg till",
+  "logos_text": "För att se de officiella logotyperna för enheterna som är anslutna till din tv (PlayStation, Xbox, Fire TV…) behöver du ”KHome Logos”, ett gratis tillägg: logotyperna tillhör sina varumärken och ingår därför inte i KHome.\nHämta det på %1$s"
 }

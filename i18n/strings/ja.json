@@ -110,5 +110,8 @@
   "downloader_missing": "コードを使うには無料アプリ「Downloader」が必要です。",
   "downloader_install": "Downloader をインストール",
   "downloader_no_store": "このテレビには Google Play がありません。テレビのアプリストアで「Downloader」を探してください。",
-  "downloader_invalid": "コードが短すぎます。"
+  "downloader_invalid": "コードが短すぎます。",
+  "logos_title": "デバイスのロゴ",
+  "logos_add": "追加",
+  "logos_text": "テレビにつないだデバイス（PlayStation、Xbox、Fire TV など）の公式ロゴを表示するには、無料の追加パック「KHome Logos」が必要です。ロゴは各ブランドのものなので、KHome には含まれていません。\n%1$s から入手できます"
 }

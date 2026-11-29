@@ -26,6 +26,8 @@
     <string name="color_white">Beyaz</string>
     <string name="common_cancel">İptal</string>
     <string name="common_close">Kapat</string>
+    <string name="common_off">Kapalı</string>
+    <string name="common_on">Açık</string>
     <string name="downloader_example">Örn. 6562468 (KIPTV)</string>
     <string name="downloader_install">Downloader\'ı yükle</string>
     <string name="downloader_invalid">Kod çok kısa.</string>
@@ -60,6 +62,9 @@
     <string name="labels_always">Her zaman</string>
     <string name="labels_focused">Yalnızca seçili olan</string>
     <string name="labels_title">Uygulama adları</string>
+    <string name="logos_add">Ekle</string>
+    <string name="logos_text">TV\'ye bağlı cihazların (PlayStation, Xbox, Fire TV…) resmi logolarını görmek için ücretsiz bir eklenti olan “KHome Logos” gerekir: logolar kendi markalarına ait olduğu için KHome\'un içinde yer almaz.\n%1$s adresinden indirebilirsiniz</string>
+    <string name="logos_title">Cihaz logoları</string>
     <string name="menu_add_dock">Dock\'a ekle</string>
     <string name="menu_hide">Gizle</string>
     <string name="menu_info">Uygulama bilgisi</string>

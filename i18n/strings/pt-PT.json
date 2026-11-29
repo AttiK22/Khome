@@ -110,5 +110,8 @@
   "downloader_missing": "Para usar códigos precisa do Downloader, uma app gratuita.",
   "downloader_install": "Instalar o Downloader",
   "downloader_no_store": "Este televisor não tem Google Play: procure «Downloader» na loja do televisor.",
-  "downloader_invalid": "O código é demasiado curto."
+  "downloader_invalid": "O código é demasiado curto.",
+  "logos_title": "Logótipos dos dispositivos",
+  "logos_add": "Adicionar",
+  "logos_text": "Para ver os logótipos oficiais dos dispositivos ligados à TV (PlayStation, Xbox, Fire TV…) é preciso o «KHome Logos», um complemento gratuito: os logótipos pertencem às respetivas marcas e por isso não estão incluídos no KHome.\nTransfira-o em %1$s"
 }

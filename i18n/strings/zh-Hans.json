@@ -110,5 +110,8 @@
   "downloader_missing": "使用代码需要免费应用 Downloader。",
   "downloader_install": "安装 Downloader",
   "downloader_no_store": "这台电视没有 Google Play：请在电视的应用商店中搜索“Downloader”。",
-  "downloader_invalid": "代码太短。"
+  "downloader_invalid": "代码太短。",
+  "logos_title": "设备标志",
+  "logos_add": "添加",
+  "logos_text": "要显示连接到电视的设备（PlayStation、Xbox、Fire TV 等）的官方标志，需要免费的附加组件“KHome Logos”：这些标志归各自品牌所有，因此不包含在 KHome 中。\n请从 %1$s 下载"
 }

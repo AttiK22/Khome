@@ -110,5 +110,8 @@
   "downloader_missing": "تحتاج الرموز إلى تطبيق Downloader المجاني.",
   "downloader_install": "تثبيت Downloader",
   "downloader_no_store": "لا يوجد Google Play على هذا التلفزيون: ابحث عن «Downloader» في متجر التلفزيون.",
-  "downloader_invalid": "الرمز قصير جدًا."
+  "downloader_invalid": "الرمز قصير جدًا.",
+  "logos_title": "شعارات الأجهزة",
+  "logos_add": "إضافة",
+  "logos_text": "لعرض الشعارات الرسمية للأجهزة المتصلة بالتلفزيون (PlayStation وXbox وFire TV…) تحتاج إلى «KHome Logos»، وهي إضافة مجانية: الشعارات ملك لعلاماتها التجارية، لذلك لا تأتي ضمن KHome.\nنزّلها من %1$s"
 }

@@ -110,5 +110,8 @@
   "downloader_missing": "Kodlar için ücretsiz Downloader uygulaması gerekir.",
   "downloader_install": "Downloader'ı yükle",
   "downloader_no_store": "Bu TV'de Google Play yok: TV'nin uygulama mağazasında \"Downloader\" arayın.",
-  "downloader_invalid": "Kod çok kısa."
+  "downloader_invalid": "Kod çok kısa.",
+  "logos_title": "Cihaz logoları",
+  "logos_add": "Ekle",
+  "logos_text": "TV'ye bağlı cihazların (PlayStation, Xbox, Fire TV…) resmi logolarını görmek için ücretsiz bir eklenti olan “KHome Logos” gerekir: logolar kendi markalarına ait olduğu için KHome'un içinde yer almaz.\n%1$s adresinden indirebilirsiniz"
 }

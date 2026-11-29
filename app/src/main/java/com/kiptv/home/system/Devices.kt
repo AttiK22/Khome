@@ -11,8 +11,9 @@ import com.kiptv.home.design.KhGlyphs
  * The TV lists it as an input with that name; KHome only reads it. From the name: a cleaner name when the
  * device's own was cut, the kind of device (its drawing on the tile) and a dark tone for the tile.
  *
- * No brand's logo is drawn, on purpose: logos are their owners' (Play rejects apps that use them), and a
- * drawing of the kind of device with its name says the same.
+ * KHome itself draws no brand's logo: logos are their owners' (Play's rules), so its tile is a drawing of the kind
+ * of device with its name. The official logo comes only from the "KHome Loghi" add-on, outside the Play
+ * (DeviceLogos): [brand] is the name of the logo to ask it for.
  */
 object Devices {
     enum class Kind(val glyph: KipGlyph) {
@@ -47,6 +48,44 @@ object Devices {
         Known(listOf("soundbar", "sonos", "receiver", "avr", "denon", "yamaha", "marantz", "onkyo", "bose", "audio"), Kind.AUDIO, null),
     )
 
+    /**
+     * The brand whose logo the "KHome Loghi" add-on draws for a device (the name of its picture, logo_<brand>),
+     * checked in order on the name in lower case: the product before its maker ("apple tv" before "apple", "steam
+     * deck" before "steam"), the maker before a kind of device ("Sony Blu-ray" is Sony's). Ids = the add-on's
+     * (scripts/logos/import_logos.py, SOURCES): change one, change both.
+     */
+    private val BRANDS = listOf(
+        "playstation" to listOf("playstation", "ps5", "ps4", "ps3"),
+        "xbox" to listOf("xbox"),
+        "nintendoswitch" to listOf("nintendo", "switch"),
+        "steamdeck" to listOf("steam deck"),
+        "steam" to listOf("steam"),
+        "appletv" to listOf("apple tv"),
+        "firetv" to listOf("fire tv", "fire t", "firetv", "amazon"),
+        "googletv" to listOf("google tv"),
+        "chromecast" to listOf("chromecast"),
+        "roku" to listOf("roku"),
+        "nvidia" to listOf("shield", "nvidia"),
+        "xiaomi" to listOf("mi box", "mibox", "mi tv", "xiaomi"),
+        "onn" to listOf("onn"),
+        "sky" to listOf("sky"),
+        "tim" to listOf("tim", "timvision"),
+        "vodafone" to listOf("vodafone"),
+        "sonos" to listOf("sonos"),
+        "bose" to listOf("bose"),
+        "denon" to listOf("denon"),
+        "yamaha" to listOf("yamaha"),
+        "marantz" to listOf("marantz"),
+        "onkyo" to listOf("onkyo"),
+        "samsung" to listOf("samsung"),
+        "lg" to listOf("lg"),
+        "sony" to listOf("sony", "bravia"),
+        "panasonic" to listOf("panasonic"),
+        "philips" to listOf("philips"),
+        "apple" to listOf("mac mini", "macbook", "mac studio", "imac", "apple"),
+        "bluray" to listOf("blu-ray", "bluray", "blu ray"),
+    )
+
     /** Full names that HDMI-CEC cuts at 14 characters: a cut name that starts one of these gets it back. */
     private val FULL_NAMES = mapOf(
         "Amazon Fire TV" to "Fire TV",
@@ -72,11 +111,18 @@ object Devices {
     /** A dark tone of the device's own colours, for its tile; null = the look's neutral surface. */
     fun tone(name: String): Int? = match(name)?.tone
 
+    /** The brand of the device's logo in the "KHome Loghi" add-on; null when it is none of the known ones. */
+    fun brand(name: String): String? {
+        val lower = name.lowercase()
+        return BRANDS.firstOrNull { (_, words) -> words.any { contains(lower, it) } }?.first
+    }
+
     private fun match(name: String): Known? {
         val lower = name.lowercase()
-        // Whole words for the short ones ("pc", "sat", "onn"), anywhere for the rest.
-        return KNOWN.firstOrNull { known ->
-            known.words.any { w -> if (w.length <= 3) Regex("(^|[^a-z0-9])" + Regex.escape(w) + "([^a-z0-9]|$)").containsMatchIn(lower) else w in lower }
-        }
+        return KNOWN.firstOrNull { known -> known.words.any { contains(lower, it) } }
     }
+
+    /** Whole words for the short ones ("pc", "sat", "onn", "tim"), anywhere for the rest. */
+    private fun contains(lower: String, w: String): Boolean =
+        if (w.length <= 3) Regex("(^|[^a-z0-9])" + Regex.escape(w) + "([^a-z0-9]|$)").containsMatchIn(lower) else w in lower
 }

@@ -110,5 +110,8 @@
   "downloader_missing": "Für Codes brauchst du Downloader, eine kostenlose App.",
   "downloader_install": "Downloader installieren",
   "downloader_no_store": "Auf diesem Fernseher gibt es kein Google Play: Suche „Downloader“ im App-Store des Fernsehers.",
-  "downloader_invalid": "Der Code ist zu kurz."
+  "downloader_invalid": "Der Code ist zu kurz.",
+  "logos_title": "Geräte-Logos",
+  "logos_add": "Hinzufügen",
+  "logos_text": "Um die offiziellen Logos der mit deinem Fernseher verbundenen Geräte (PlayStation, Xbox, Fire TV…) zu sehen, brauchst du „KHome Logos“, eine kostenlose Erweiterung: Die Logos gehören ihren Marken und sind deshalb nicht in KHome enthalten.\nDu findest sie unter %1$s"
 }

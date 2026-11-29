@@ -26,6 +26,8 @@
     <string name="color_white">Λευκό</string>
     <string name="common_cancel">Ακύρωση</string>
     <string name="common_close">Κλείσιμο</string>
+    <string name="common_off">Όχι</string>
+    <string name="common_on">Ναι</string>
     <string name="downloader_example">Π.χ. 6562468 (KIPTV)</string>
     <string name="downloader_install">Εγκατάσταση Downloader</string>
     <string name="downloader_invalid">Ο κωδικός είναι πολύ σύντομος.</string>
@@ -60,6 +62,9 @@
     <string name="labels_always">Πάντα</string>
     <string name="labels_focused">Μόνο η επιλεγμένη</string>
     <string name="labels_title">Ονόματα εφαρμογών</string>
+    <string name="logos_add">Προσθήκη</string>
+    <string name="logos_text">Για να βλέπετε τα επίσημα λογότυπα των συσκευών που είναι συνδεδεμένες στην τηλεόραση (PlayStation, Xbox, Fire TV…), χρειάζεστε το «KHome Logos», ένα δωρεάν πρόσθετο: τα λογότυπα ανήκουν στις μάρκες τους και γι\' αυτό δεν περιλαμβάνονται στο KHome.\nΚατεβάστε το από το %1$s</string>
+    <string name="logos_title">Λογότυπα συσκευών</string>
     <string name="menu_add_dock">Προσθήκη στο dock</string>
     <string name="menu_hide">Απόκρυψη</string>
     <string name="menu_info">Πληροφορίες εφαρμογής</string>

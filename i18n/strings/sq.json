@@ -110,5 +110,8 @@
   "downloader_missing": "Për kodet duhet Downloader, një aplikacion falas.",
   "downloader_install": "Instalo Downloader",
   "downloader_no_store": "Ky televizor nuk ka Google Play: kërko «Downloader» në dyqanin e televizorit.",
-  "downloader_invalid": "Kodi është shumë i shkurtër."
+  "downloader_invalid": "Kodi është shumë i shkurtër.",
+  "logos_title": "Logot e pajisjeve",
+  "logos_add": "Shto",
+  "logos_text": "Për të parë logot zyrtare të pajisjeve të lidhura me televizorin (PlayStation, Xbox, Fire TV…) të nevojitet «KHome Logos», një shtesë falas: logot u përkasin markave të tyre, prandaj nuk janë brenda KHome.\nShkarkoje nga %1$s"
 }

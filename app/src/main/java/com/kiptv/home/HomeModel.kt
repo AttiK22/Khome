@@ -34,7 +34,7 @@ class HomeModel(apps: AppsRepository, private val prefs: Prefs) {
     private val inputs = MutableStateFlow<List<TvSource>>(emptyList())
 
     val state: StateFlow<HomeState> = combine(apps.installed, prefs.data, inputs) { installed, data, sources ->
-        if (installed == null) HomeState() else arrange(installed.apps, data, installed.kiptv, sources)
+        if (installed == null) HomeState() else arrange(installed.apps, data, installed.kiptv, sources, installed.logos)
     }.stateIn(scope, SharingStarted.Eagerly, HomeState())
 
     fun inputsChanged(sources: List<TvSource>) { inputs.value = sources }
@@ -210,7 +210,7 @@ class HomeModel(apps: AppsRepository, private val prefs: Prefs) {
         /** The tile shown in KIPTV's place while KIPTV is not on the TV: OK opens its page on Google Play. */
         val KIPTV_PROMO = AppEntry(KIPTV_PACKAGE, activityName = "", label = "KIPTV", leanback = true, versionKey = "promo", promo = true)
 
-        fun arrange(apps: List<AppEntry>, prefs: PrefsData, kiptvInstalled: Boolean = true, sources: List<TvSource> = emptyList()): HomeState {
+        fun arrange(apps: List<AppEntry>, prefs: PrefsData, kiptvInstalled: Boolean = true, sources: List<TvSource> = emptyList(), logos: Long = 0): HomeState {
             // The inputs put on the Home, as tiles: in the same lists as the apps, after them by default.
             // The names the user gave (only in KHome): the tiles, menus and lists all show them. Their place in
             // the list follows the new name.
@@ -218,8 +218,11 @@ class HomeModel(apps: AppsRepository, private val prefs: Prefs) {
             val inputTiles = shownInputs(prefs, sources).mapNotNull { id -> sources.firstOrNull { it.inputId == id } }.map { source ->
                 val key = INPUT_PREFIX + source.inputId
                 val name = prefs.names[key] ?: source.label
-                // Its picture shows the device (worked out from the TV's name for it) and the name shown.
-                AppEntry(key, "", name, leanback = true, versionKey = "in2-" + (name + "|" + source.label).hashCode().toUInt().toString(36), input = source, renamed = key in prefs.names)
+                // Its picture shows the device (worked out from the TV's name for it) and the name shown: its
+                // official logo when the "KHome Loghi" add-on is there (drawn again when the add-on changes).
+                val logo = if (logos > 0 && prefs.deviceLogos) com.kiptv.home.system.Devices.brand(source.label) else null
+                val art = name + "|" + source.label + (logo?.let { "|$it@$logos" } ?: "")
+                AppEntry(key, "", name, leanback = true, versionKey = "in2-" + art.hashCode().toUInt().toString(36), input = source, renamed = key in prefs.names, logo = logo)
             }
             val shown = apps.filter { it.packageName !in prefs.hidden }.map(::named).sortedBy { it.label.lowercase() } + inputTiles
             val byApp = shown.associateBy { it.packageName }

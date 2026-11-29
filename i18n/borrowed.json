@@ -30,5 +30,7 @@
   "promo_sub": "store:live.headline",
   "shelf_resume": "common.resume",
   "shelf_play": "detail.play",
-  "shelf_watch": "sports.watch"
+  "shelf_watch": "sports.watch",
+  "common_on": "common.on",
+  "common_off": "common.off"
 }

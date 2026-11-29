@@ -26,6 +26,8 @@
     <string name="color_white">Vit</string>
     <string name="common_cancel">Avbryt</string>
     <string name="common_close">Stäng</string>
+    <string name="common_off">Av</string>
+    <string name="common_on">På</string>
     <string name="downloader_example">T.ex. 6562468 (KIPTV)</string>
     <string name="downloader_install">Installera Downloader</string>
     <string name="downloader_invalid">Koden är för kort.</string>
@@ -60,6 +62,9 @@
     <string name="labels_always">Alltid</string>
     <string name="labels_focused">Bara den valda</string>
     <string name="labels_title">Appnamn</string>
+    <string name="logos_add">Lägg till</string>
+    <string name="logos_text">För att se de officiella logotyperna för enheterna som är anslutna till din tv (PlayStation, Xbox, Fire TV…) behöver du ”KHome Logos”, ett gratis tillägg: logotyperna tillhör sina varumärken och ingår därför inte i KHome.\nHämta det på %1$s</string>
+    <string name="logos_title">Enhetslogotyper</string>
     <string name="menu_add_dock">Lägg till i dockan</string>
     <string name="menu_hide">Dölj</string>
     <string name="menu_info">Appinfo</string>

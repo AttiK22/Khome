@@ -26,6 +26,8 @@
     <string name="color_white">সাদা</string>
     <string name="common_cancel">বাতিল করুন</string>
     <string name="common_close">বন্ধ করুন</string>
+    <string name="common_off">বন্ধ</string>
+    <string name="common_on">চালু</string>
     <string name="downloader_example">যেমন 6562468 (KIPTV)</string>
     <string name="downloader_install">Downloader ইনস্টল করুন</string>
     <string name="downloader_invalid">কোডটি খুব ছোট।</string>
@@ -60,6 +62,9 @@
     <string name="labels_always">সবসময়</string>
     <string name="labels_focused">শুধু বেছে নেওয়া অ্যাপ</string>
     <string name="labels_title">অ্যাপের নাম</string>
+    <string name="logos_add">যোগ করুন</string>
+    <string name="logos_text">টিভির সঙ্গে যুক্ত ডিভাইসগুলোর (PlayStation, Xbox, Fire TV…) অফিশিয়াল লোগো দেখতে “KHome Logos” লাগবে, এটি একটি ফ্রি অ্যাড-অন: লোগোগুলো তাদের ব্র্যান্ডের, তাই সেগুলো KHome-এ নেই।\n%1$s থেকে ডাউনলোড করুন</string>
+    <string name="logos_title">ডিভাইসের লোগো</string>
     <string name="menu_add_dock">ডকে যোগ করুন</string>
     <string name="menu_hide">লুকান</string>
     <string name="menu_info">অ্যাপের তথ্য</string>

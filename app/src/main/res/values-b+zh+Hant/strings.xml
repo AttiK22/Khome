@@ -26,6 +26,8 @@
     <string name="color_white">白色</string>
     <string name="common_cancel">取消</string>
     <string name="common_close">關閉</string>
+    <string name="common_off">關閉</string>
+    <string name="common_on">開啟</string>
     <string name="downloader_example">例如 6562468（KIPTV）</string>
     <string name="downloader_install">安裝 Downloader</string>
     <string name="downloader_invalid">代碼太短。</string>
@@ -60,6 +62,9 @@
     <string name="labels_always">一律顯示</string>
     <string name="labels_focused">僅限選取的 App</string>
     <string name="labels_title">App 名稱</string>
+    <string name="logos_add">新增</string>
+    <string name="logos_text">要顯示連接到電視的裝置（PlayStation、Xbox、Fire TV 等）的官方標誌，需要免費的附加元件「KHome Logos」：這些標誌屬於各自的品牌，因此不包含在 KHome 中。\n請從 %1$s 下載</string>
+    <string name="logos_title">裝置標誌</string>
     <string name="menu_add_dock">加入 Dock</string>
     <string name="menu_hide">隱藏</string>
     <string name="menu_info">應用程式資訊</string>
