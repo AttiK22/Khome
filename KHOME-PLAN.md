@@ -370,7 +370,7 @@ Da fare (tecnico):
   centro di controllo: lì si fotografa e si sfoca lo schermo) quando l'utente non la sta usando.
 - Firma di rilascio, numerazione. Git c'è dal 29/11/2026 pomeriggio (solo locale, niente remoto, richiesta
   dell'utente per vedere le modifiche in VS Code; `lab/ref/` resta fuori: ~800 MB di schermate).
-- Componente «Khome Loghi» (serve solo a Khome dal Play): pagina `kiptv.app/khome-logos` + codice Downloader al lancio
+- Componente «Khome Loghi» (serve solo a Khome dal Play): pagina `akode.dev/khome-logos` (era `kiptv.app/khome-logos`: cambiare `LOGOS_ADDRESS`) + codice Downloader al lancio
   sul Play; impronta della chiave di caricamento già in `DeviceLogos.TRUSTED_SIGNERS` (29/11).
 - Telecomandi che mandano un altro codice per "casa" (Xiaomi) e TV di altre marche: l'utente non ne ha, si
   vedrà dalle segnalazioni dopo l'uscita. Google TV vero: solo emulatori.
@@ -394,6 +394,12 @@ Prove fatte il 27/11 notte (emulatore Android TV 16):
   (l'orologio, uno al minuto), 0,55 s di processore, stesso processo. Un primo giro si era fermato a 400
   giri puliti perché **si è piantato l'emulatore** (la macchina virtuale non rispondeva più nemmeno ad adb):
   rifatto col controllo della memoria dell'emulatore, non si è ripetuto.
+
+### 29/11 notte: la pagina di Khome su akode.dev
+
+- Scelta dell'utente: Khome è un'app di AKode, non di KIPTV, quindi la pagina passa da kiptv.app/khome ad
+  **akode.dev/khome** (stessi testi, 23 lingue, grafica di akode); kiptv.app/khome rimanda lì (301).
+- Download (`kiptv.app/khome/download`, codice 9498040) e `kiptv.app/khome/latest.json` restano su kiptv.app (scelta dell'utente).
 
 ### 29/11 sera, 1.2: loghi nel Top Shelf, tessera TV sui canali, via gli aiutanti di sistema
 
@@ -447,7 +453,7 @@ Prove fatte il 27/11 notte (emulatore Android TV 16):
   «Loghi dei dispositivi» Sì/No e «Aggiungi ›» con la pagina; pannello Ingressi coi loghi (riga a fuoco: logo
   nero); Vetro e Carta. **Sulla Philips vera** (versione definitiva + componente, Khome resta la Home): PlayStation
   5, Apple TV e Fire TV della dock coi loghi ufficiali.
-- Da fare al lancio: pagina `kiptv.app/khome-logos` (+ codice Downloader) col componente firmato con la chiave di
+- Da fare al lancio: pagina `akode.dev/khome-logos` (era `kiptv.app/khome-logos`) (+ codice Downloader) col componente firmato con la chiave di
   caricamento di KIPTV, e la sua impronta in `DeviceLogos.TRUSTED_SIGNERS`. Mai nella scheda Play.
 
 ### 29/11 sera: tessere personalizzate per le app famose, fase 1 (scelta con l'utente, niente disegnato)

@@ -217,9 +217,14 @@ Di KIPTV restano font, colori del tema, icone, K di caricamento. In pratica:
   sotto, dimensioni «a pari peso» (stessa superficie per simboli e scritte) in `SettingsArt.input`; nel pannello
   Ingressi il logo piccolo al posto dell'icona. Impostazioni › Aspetto › «Loghi dei dispositivi» (solo se la TV ha
   ingressi): Sì/No col componente, senza «Aggiungi ›» con la pagina che dice dove trovarlo (`LOGOS_ADDRESS`,
-  `kiptv.app/khome-logos`: pagina del sito da fare al lancio).
+  `kiptv.app/khome-logos`: pagina del sito da fare al lancio; quando si fa, va su **akode.dev** come la pagina di
+  Khome, e `LOGOS_ADDRESS` si cambia nella stessa uscita).
 
 ### APK del sito (kiptv.app/khome) e aggiornamento automatico (dal 29/11/2026 sera)
+- **Pagina di Khome su akode.dev dal 29/11/2026** (scelta dell'utente: Khome è un'app di AKode, non di KIPTV):
+  `https://akode.dev/khome/` (repo `~/APP/akode-website`, cartella `khome/`, 23 lingue in `khome/strings.js`).
+  `kiptv.app/khome` rimanda lì (301). **Download e manifest restano su kiptv.app per sempre** (scelta dell'utente):
+  `kiptv.app/khome/download` (codice Downloader) e `kiptv.app/khome/latest.json` (le app installate lo leggono).
 - **Scelta dell'utente (29/11)**: Khome esce PRIMA come APK sul sito (codice Downloader), coi loghi ufficiali dentro;
   il Play dopo (gennaio-febbraio 2027, dopo partita IVA e passaggio dell'account a «organizzazione», per evitare i 12
   tester). Il nome è **Khome** (h minuscola).

@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Pubblica l'APK di Khome sul sito (kiptv.app/khome): R2 + link + manifest dell'autoaggiornamento.
+"""Pubblica l'APK di Khome sul sito (kiptv.app/khome/download): R2 + link + manifest dell'autoaggiornamento.
+
+La pagina di Khome sta su akode.dev (~/APP/akode-website/khome) dal 2026-11-29: questo script non la tocca.
 
 L'APK del sito è la build `site` di app/build.gradle.kts: i loghi ufficiali dei dispositivi dentro, il proprio
 aggiornamento automatico, firmato con la chiave di caricamento di KIPTV (la stessa degli APK di KIPTV fuori dal
@@ -50,6 +52,7 @@ GRADLE = ROOT / "app" / "build.gradle.kts"
 BUILD_OUTPUT = ROOT / "app" / "build" / "outputs" / "apk" / "site" / "app-site.apk"
 ARTIFACTS = ROOT / "release-artifacts"
 WEBSITE = Path(os.environ.get("KIPTV_WEBSITE", Path.home() / "APP" / "kiptv-website"))
+AKODE_WEBSITE = Path(os.environ.get("AKODE_WEBSITE", Path.home() / "APP" / "akode-website"))
 SECRETS = Path(os.path.expanduser(os.environ.get("KIPTV_R2_ENV", "~/.kiptv-secrets/r2.env")))
 SDK = Path(os.path.expanduser("~/Library/Android/sdk"))
 
@@ -279,10 +282,11 @@ def main() -> None:
     site_files = ("_redirects", MANIFEST_PATH)
     if not git_clean(WEBSITE, ("_redirects",)):
         die("kiptv-website: _redirects ha modifiche non committate")
-    if not (WEBSITE / "khome" / "index.html").exists():
+    # La pagina di Khome sta su akode.dev dal 2026-11-29; su kiptv.app restano solo download e manifest.
+    if not (AKODE_WEBSITE / "khome" / "index.html").exists():
         if args.publish:
-            die("kiptv-website: manca la pagina khome/index.html (va pubblicata prima dell'APK)")
-        print("! kiptv-website: manca ancora la pagina khome/index.html (serve prima di --publish)")
+            die("akode-website: manca la pagina khome/index.html (va pubblicata prima dell'APK)")
+        print("! akode-website: manca ancora la pagina khome/index.html (serve prima di --publish)")
 
     env = r2_env() if args.publish else None
     apk = build(args.skip_build, name, code)
