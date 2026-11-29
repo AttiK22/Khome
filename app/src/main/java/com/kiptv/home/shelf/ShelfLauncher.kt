@@ -10,7 +10,8 @@ object ShelfLauncher {
 
     /**
      * The card's intent was written by another app, so it is treated as untrusted text:
-     * it may open only the app that published it, and can never carry access to KHome's data.
+     * it may open only the app that published it (or the one a TV's own app published it for: [ShelfCard.opens]),
+     * and can never carry access to KHome's data.
      * False when there was nothing safe to open.
      */
     fun open(context: Context, card: ShelfCard): Boolean {
@@ -20,7 +21,7 @@ object ShelfLauncher {
             intent.selector = null
             intent.clipData = null
             val target = intent.component?.packageName ?: intent.`package`
-            if (target == null) intent.setPackage(card.packageName) else if (target != card.packageName) return false
+            if (target == null) intent.setPackage(card.opens) else if (target != card.opens) return false
             context.startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
             return true
         } catch (_: Exception) {

@@ -402,6 +402,9 @@ Prove fatte il 27/11 notte (emulatore Android TV 16):
   apriva l'Apple TV → l'app TV torna all'ultima sorgente, ora si apre coi canali (confronto sulla Philips: prima HDMI 2,
   dopo antenna); (3) «LiveTV» apriva Netflix → era `com.mediatek.tv.service`, il lanciatore del tasto Netflix: le app di
   sistema solo «da telefono» senza un lavoro riconosciuto non si mostrano più.
+- 1.3: i canali recenti della Philips («Live TV», pubblicati dal componente nascosto) ora stanno sotto la tessera della
+  TV e si aprono (prima, anche sotto «LiveTV», toccarli non apriva nulla: la scheda può aprire solo chi l'ha
+  pubblicata). Provato sull'emulatore con una riga di prova; letta la riga vera della Philips senza toccarla.
 
 ### 29/11 sera, dopo: online, poi il blocco di Play Protect e la 1.1 senza servizio
 

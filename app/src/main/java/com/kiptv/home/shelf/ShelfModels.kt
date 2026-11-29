@@ -19,6 +19,11 @@ data class ShelfCard(
     val live: Boolean,
     /** What opens it, in the system's own text form. */
     val intentUri: String,
+    /**
+     * The one app it may open ([ShelfLauncher]): the app that published it, or — for a row a TV's own app publishes for
+     * another app (TvProviderReader.adopt) — that other app.
+     */
+    val opens: String = packageName,
 )
 
 @Immutable

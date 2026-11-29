@@ -32,7 +32,45 @@ class TvProviderReader(private val context: Context) {
                 result.getOrPut(channel.packageName) { mutableListOf() } += ShelfSection("channel:${channel.id}", channel.name, cards)
             }
         }
-        return result
+        return adopt(result)
+    }
+
+    /**
+     * Rows a TV's own app publishes for another app go under that app's tile. On the Philips the TV service
+     * (com.mediatek.tv.service, no tile of its own: SystemApps) publishes "Live TV", the channels watched last, and every
+     * card opens the TV app (com.mediatek.wwtv.tvcenter): shown under the TV app, they open there. Only for apps that came
+     * with the TV, and only when every card of the row opens the same one other app: a row of an app downloaded by the
+     * user always stays its own, opening only itself.
+     */
+    private fun adopt(rows: LinkedHashMap<String, MutableList<ShelfSection>>): Map<String, List<ShelfSection>> {
+        val pm = context.packageManager
+        val moved = ArrayList<Pair<String, ShelfSection>>()
+        for ((pkg, sections) in rows) {
+            if (!isSystem(pm, pkg)) continue
+            val iterator = sections.iterator()
+            while (iterator.hasNext()) {
+                val section = iterator.next()
+                val target = section.cards.map { opened(it) }.toSet().singleOrNull() ?: continue
+                if (target == pkg) continue
+                iterator.remove()
+                // A key of its own: the app may have a row with the same key ("continue").
+                moved += target to section.copy(key = "${section.key}@$pkg", cards = section.cards.map { it.copy(opens = target) })
+            }
+        }
+        for ((target, section) in moved) rows.getOrPut(target) { mutableListOf() } += section
+        return rows.filterValues { it.isNotEmpty() }
+    }
+
+    /** The app a card's intent names (component or package); null when it names none or cannot be read. */
+    private fun opened(card: ShelfCard): String? = runCatching {
+        val intent = android.content.Intent.parseUri(card.intentUri, android.content.Intent.URI_INTENT_SCHEME)
+        intent.component?.packageName ?: intent.`package`
+    }.getOrNull()
+
+    private fun isSystem(pm: android.content.pm.PackageManager, pkg: String): Boolean {
+        if (pkg in com.kiptv.home.apps.SystemApps.labSystem) return true
+        val flags = runCatching { pm.getApplicationInfo(pkg, 0).flags }.getOrNull() ?: return false
+        return flags and (android.content.pm.ApplicationInfo.FLAG_SYSTEM or android.content.pm.ApplicationInfo.FLAG_UPDATED_SYSTEM_APP) != 0
     }
 
     private class Channel(val id: Long, val packageName: String, val name: String?)

@@ -189,6 +189,12 @@ Di KIPTV restano font, colori del tema, icone, K di caricamento. In pratica:
   (`AppsRepository.query`): sono aiutanti del produttore che la Home della TV nasconde (sulla Philips «LiveTV» =
   il lanciatore del tasto Netflix di MediaTek, che apre Netflix; condizioni d'uso; avviso legale).
 - Ingressi nel Top Shelf: il logo del dispositivo grande sul suo tono (`SettingsArt.inputHero`), come l'icona di un'app.
+- Righe del Top Shelf «adottate» (`TvProviderReader.adopt`): una riga pubblicata da un'app di sistema della TV i cui
+  elementi aprono tutti UN'altra app va sotto la tessera di quell'altra app, e si apre lì (`ShelfCard.opens`). Sulla
+  Philips: «Live TV», i canali visti di recente, la pubblica `com.mediatek.tv.service` (nascosta) e apre l'app TV.
+  Le righe di app scaricate dall'utente restano sempre loro. Per leggere le righe su una TV senza toccarla: versione
+  di sviluppo + `am broadcast -n com.kiptv.home.dev/com.kiptv.home.lab.ShelfDumpReceiver` (log `KHOME_SHELF`);
+  prova sull'emulatore: feeder `--es cmd foreign --es component <app>/<activity>` e Khome dev con `--es fakeSystem lab.khome.feeder`.
 - Prova sull'emulatore: le app vere della Philips non si installano lì (32 bit); si usano app finte con i banner
   veri (`~/KIPTV-lab/khome-notes/tessere-fase1/realart`, fuori dal repo) e `--es fakeSystem "pacchetto,…"` nella
   versione di sviluppo.

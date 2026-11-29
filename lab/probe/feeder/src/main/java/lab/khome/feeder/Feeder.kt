@@ -53,6 +53,9 @@ class MainActivity : Activity() {
         runCatching {
             when (intent.getStringExtra("cmd")) {
                 "publish" -> publish()
+                // A row whose cards all open ANOTHER app, like the Philips TV service's "Live TV" (it opens the TV app):
+                // `--es cmd foreign --es component pkg/.Activity`. Run Khome with `--es fakeSystem lab.khome.feeder`.
+                "foreign" -> foreign(android.content.ComponentName.unflattenFromString(intent.getStringExtra("component") ?: return@runCatching)!!)
                 "clear" -> clear()
                 // The real contract of KHome's direct channel (KHOME-PLAN.md § 5), as KIPTV will speak it.
                 "direct" -> {
@@ -115,6 +118,22 @@ class MainActivity : Activity() {
                 .setLastPlaybackPositionMillis(600_000).setDurationMillis(5_400_000).build())
         }
         log("PUBLISH done")
+    }
+
+    private fun foreign(target: android.content.ComponentName) {
+        val helper = PreviewChannelHelper(this)
+        val channelId = helper.allChannels.firstOrNull { it.internalProviderId == "lab:foreign" }?.id
+            ?: helper.publishChannel(PreviewChannel.Builder().setDisplayName("Lab live").setAppLinkIntent(link("open"))
+                .setInternalProviderId("lab:foreign").setLogo(Bitmap.createBitmap(128, 128, Bitmap.Config.ARGB_8888).apply { eraseColor(Color.RED) }).build())
+        for (i in 1..4) {
+            val open = Intent(Intent.ACTION_VIEW, Uri.parse("content://android.media.tv/channel/$i")).setComponent(target)
+            helper.publishPreviewProgram(PreviewProgram.Builder().setChannelId(channelId).setWeight(10 - i)
+                .setType(TvContractCompat.PreviewProgramColumns.TYPE_CHANNEL).setTitle("Lab channel $i").setLive(true)
+                .setPosterArtUri(art("wide$i.jpg")).setPosterArtAspectRatio(TvContractCompat.PreviewProgramColumns.ASPECT_RATIO_16_9)
+                .setIntent(open).setInternalProviderId("lab:fx:$i").build())
+        }
+        helper.allChannels.firstOrNull { it.id == channelId }?.let { if (!it.isBrowsable) runCatching { TvContractCompat.requestChannelBrowsable(this, channelId) } }
+        log("FOREIGN channel=$channelId for $target")
     }
 
     private fun clear() {

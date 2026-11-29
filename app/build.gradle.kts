@@ -8,8 +8,8 @@ plugins {
 
 // One number everywhere, like KIPTV: versionName "X.Y", versionCode a plain counter. The site APK and (later) the
 // Play app carry the same numbers; the versionCode only goes up (scripts/site/publish.py refuses one already out).
-val khomeVersionName = "1.2"
-val khomeVersionCode = 5
+val khomeVersionName = "1.3"
+val khomeVersionCode = 6
 
 // The official logos (logos/drawables), inside the site APK only: their version redraws the input tiles.
 val logosVersion = (project.findProperty("khome.logosVersion") as String).toInt()
