@@ -119,5 +119,7 @@
   "update_installing": "Installerar version %1$s… Om systemskärmen visas, bekräfta.",
   "update_install_failed": "Systemet installerade inte uppdateringen (%1$s). Försök igen.",
   "update_permission_body": "Din tv måste tillåta Khome att installera appar: öppna inställningarna, slå på reglaget för Khome och kom tillbaka hit. Uppdateringen fortsätter av sig själv.",
-  "update_status_available": "Tillgänglig: %1$s"
+  "update_status_available": "Tillgänglig: %1$s",
+  "setup_site_title": "Hemknappen stannar hos tv:n",
+  "setup_site_text": "På den här tv:n öppnar fjärrkontrollens hemknapp alltid den ursprungliga startskärmen. Du hittar Khome bland dina appar, och när den kommer till Google Play kan den ta över hemknappen också."
 }

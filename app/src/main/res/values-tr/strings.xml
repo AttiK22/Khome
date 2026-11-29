@@ -135,6 +135,8 @@
     <string name="setup_service_text">Bu TV\'de sistem, Ana ekran düğmesini kendi ana ekranına ayırır. Khome\'u bu düğmeyle açmak için Khome\'un bir erişilebilirlik hizmetine ihtiyacı vardır.\n\nHizmet ne yapar: Ana ekran düğmesine bastığınızı ve özgün ana ekranın göründüğünü fark eder, onun yerine Khome\'u gösterir. İstediğinizde TV\'yi de kapatır.\n\nNe yapmaz: ekranı, yazdıklarınızı veya izlediklerinizi okumaz; hiçbir veri toplamaz veya göndermez.</string>
     <string name="setup_service_title">Bir adım daha</string>
     <string name="setup_service_waiting">Hizmet hâlâ kapalı. Hizmetler arasından “Khome”u seçip açın.</string>
+    <string name="setup_site_text">Bu TV\'de kumandanın ana ekran tuşu her zaman orijinal ana ekranı açar. Khome\'u uygulamalarınız arasında bulabilirsiniz; Google Play\'e geldiğinde ana ekran tuşunu da alabilecek.</string>
+    <string name="setup_site_title">Ana ekran tuşu TV\'de kalıyor</string>
     <string name="setup_title">Khome\'u ana ekranınız yapın</string>
     <string name="shelf_allow">Uygulamalarınızın içeriğini burada göster</string>
     <string name="shelf_continue">Devam Et İzleniyor</string>

@@ -135,6 +135,8 @@
     <string name="setup_service_text">このテレビでは、ホームボタンはシステム自身のホーム画面に割り当てられています。そのボタンで Khome を開くには、ユーザー補助サービスが必要です。\n\nサービスが行うこと：ホームボタンが押されたときと元のホーム画面が表示されたときを検知し、代わりに Khome を表示します。必要なときはテレビの電源も切ります。\n\n行わないこと：画面、入力内容、視聴内容を読み取ることはなく、データの収集や送信も行いません。</string>
     <string name="setup_service_title">あと 1 ステップ</string>
     <string name="setup_service_waiting">サービスはまだオフです。サービスの中から「Khome」を選んでオンにしてください。</string>
+    <string name="setup_site_text">このテレビでは、リモコンのホームボタンは常に元のホーム画面を開きます。Khome はアプリの中にあります。Google Play で公開されれば、ホームボタンも使えるようになります。</string>
+    <string name="setup_site_title">ホームボタンはテレビのまま</string>
     <string name="setup_title">Khome をホームにする</string>
     <string name="shelf_allow">アプリのコンテンツをここに表示</string>
     <string name="shelf_continue">視聴を続ける</string>

@@ -228,7 +228,8 @@ class HomeActivity : ComponentActivity() {
                 app.prefs.update { it.copy(homeByService = false) }
                 // The service was on and now is not, and not by the user's own "go back" (that clears the note
                 // first): a TV update or a forced stop switched it off. Say so, once, with the way back.
-                if (homeMode == HomeMode.NONE && page == null) { serviceLost = true; page = Page.SETUP }
+                // Not in the site APK: it has no service to turn back on.
+                if (homeMode == HomeMode.NONE && page == null && BuildConfig.HOME_SERVICE) { serviceLost = true; page = Page.SETUP }
             }
         }
     }

@@ -119,5 +119,7 @@
   "update_installing": "正在安装 %1$s 版… 如果出现系统界面，请确认。",
   "update_install_failed": "系统未安装更新（%1$s）。请重试。",
   "update_permission_body": "电视需要允许 Khome 安装应用：打开设置，开启 Khome 的开关，然后回到这里。更新会自动继续。",
-  "update_status_available": "可用：%1$s"
+  "update_status_available": "可用：%1$s",
+  "setup_site_title": "主页键仍归电视使用",
+  "setup_site_text": "在这台电视上，遥控器的主页键总是打开原来的主屏幕。你可以在应用中找到 Khome；等它上架 Google Play 后，也能接管主页键。"
 }

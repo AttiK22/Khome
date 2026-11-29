@@ -135,6 +135,8 @@
     <string name="setup_service_text">इस टीवी पर सिस्टम होम बटन को अपनी होम स्क्रीन के लिए रखता है। उस बटन से Khome खोलने के लिए Khome को एक सुलभता सेवा चाहिए।\n\nसेवा क्या करती है: यह पहचानती है कि आपने होम बटन कब दबाया और मूल होम स्क्रीन कब दिखी, और उसकी जगह Khome दिखाती है। आपके कहने पर टीवी भी बंद करता है।\n\nयह क्या नहीं करती: यह स्क्रीन, आपका टाइप किया हुआ या जो आप देखते हैं वह नहीं पढ़ती, और कोई डेटा इकट्ठा या भेजती नहीं।</string>
     <string name="setup_service_title">एक और चरण</string>
     <string name="setup_service_waiting">सेवा अभी बंद है। सेवाओं में से “Khome” चुनें और उसे चालू करें।</string>
+    <string name="setup_site_text">इस टीवी पर रिमोट का होम बटन हमेशा मूल होम स्क्रीन खोलता है। Khome आपको अपने ऐप्स में मिलेगा, और जब यह Google Play पर आएगा तो होम बटन भी संभाल सकेगा।</string>
+    <string name="setup_site_title">होम बटन टीवी का ही रहता है</string>
     <string name="setup_title">Khome को अपनी होम स्क्रीन बनाएँ</string>
     <string name="shelf_allow">अपने ऐप्स का कॉन्टेंट यहाँ दिखाएँ</string>
     <string name="shelf_continue">जारी रखें देखना</string>

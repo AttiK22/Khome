@@ -119,5 +119,7 @@
   "update_installing": "Installerer version %1$s… Hvis systemskærmen vises, så bekræft.",
   "update_install_failed": "Systemet installerede ikke opdateringen (%1$s). Prøv igen.",
   "update_permission_body": "Dit tv skal give Khome lov til at installere apps: åbn indstillingerne, slå kontakten for Khome til, og kom tilbage hertil. Opdateringen fortsætter af sig selv.",
-  "update_status_available": "Tilgængelig: %1$s"
+  "update_status_available": "Tilgængelig: %1$s",
+  "setup_site_title": "Hjem-knappen bliver hos tv'et",
+  "setup_site_text": "På dette tv åbner fjernbetjeningens Hjem-knap altid den oprindelige startskærm. Du finder Khome blandt dine apps, og når det kommer på Google Play, kan det også overtage Hjem-knappen."
 }

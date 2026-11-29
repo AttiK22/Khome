@@ -135,6 +135,8 @@
     <string name="setup_service_text">এই টিভিতে সিস্টেম হোম বোতামটি নিজের হোম স্ক্রিনের জন্য রেখে দেয়। ওই বোতাম দিয়ে Khome খুলতে Khome-এর একটি অ্যাক্সেসিবিলিটি পরিষেবা দরকার।\n\nপরিষেবাটি যা করে: আপনি কখন হোম বোতাম চাপলেন এবং মূল হোম স্ক্রিন কখন দেখা দিল তা লক্ষ করে, আর তার জায়গায় Khome দেখায়। আপনি চাইলে টিভিও বন্ধ করে।\n\nযা করে না: স্ক্রিন, আপনি যা টাইপ করেন বা যা দেখেন তা পড়ে না, এবং কোনো ডেটা সংগ্রহ বা পাঠায় না।</string>
     <string name="setup_service_title">আর একটি ধাপ</string>
     <string name="setup_service_waiting">পরিষেবাটি এখনো বন্ধ। পরিষেবাগুলোর মধ্যে থেকে “Khome” বেছে নিয়ে চালু করুন।</string>
+    <string name="setup_site_text">এই টিভিতে রিমোটের হোম বোতাম সব সময় আসল হোম স্ক্রিন খোলে। Khome আপনার অ্যাপগুলোর মধ্যে পাবেন, আর এটি Google Play-তে এলে হোম বোতামও নিতে পারবে।</string>
+    <string name="setup_site_title">হোম বোতাম টিভিরই থাকে</string>
     <string name="setup_title">Khome-কে আপনার হোম স্ক্রিন করুন</string>
     <string name="shelf_allow">আপনার অ্যাপের কনটেন্ট এখানে দেখান</string>
     <string name="shelf_continue">চলতে থাকুন</string>

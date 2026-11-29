@@ -135,6 +135,8 @@
     <string name="setup_service_text">Su questa TV il sistema riserva il tasto Home alla sua schermata. Per aprire Khome con quel tasto serve un servizio di accessibilità.\n\nCosa fa il servizio: si accorge di quando premi il tasto Home e di quando compare la Home originale, e mostra Khome al suo posto. Spegne anche la TV quando lo chiedi.\n\nCosa non fa: non legge lo schermo, quello che scrivi o quello che guardi, e non raccoglie né invia alcun dato.</string>
     <string name="setup_service_title">Ancora un passaggio</string>
     <string name="setup_service_waiting">Il servizio è ancora spento. Scegli «Khome» fra i servizi e accendilo.</string>
+    <string name="setup_site_text">Su questa TV il tasto Home del telecomando apre sempre la schermata Home originale. Khome la trovi fra le app, e quando arriverà su Google Play potrà prendere anche il tasto Home.</string>
+    <string name="setup_site_title">Il tasto Home resta della TV</string>
     <string name="setup_title">Fai di Khome la tua Home</string>
     <string name="shelf_allow">Mostra qui i contenuti delle tue app</string>
     <string name="shelf_continue">Continua a guardare</string>

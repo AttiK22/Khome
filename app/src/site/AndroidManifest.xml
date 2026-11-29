@@ -3,11 +3,20 @@
   Site APK only (build type "site", kiptv.app): what Khome needs to update itself, which the Play app must not
   declare. The engine is in update/ and stays inert in every other build (BuildConfig.SITE).
 -->
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
 
     <!-- Plain http only in a test build (-Pkhome.updateTest, app/build.gradle.kts): never in a published APK. -->
     <application android:usesCleartextTraffic="${updateCleartext}">
+        <!--
+          Out of the site APK: Google Play Protect blocks a downloaded APK that declares an accessibility service or a
+          notification listener ("App bloccata per proteggere il tuo dispositivo", Philips, 29/11/2026). Without them
+          it installs; Khome is the Home where the TV lets the user choose it (BuildConfig.HOME_SERVICE / NOTIFICATIONS).
+        -->
+        <service android:name=".system.HomeKeyService" tools:node="remove" />
+        <service android:name=".system.KHomeNotifications" tools:node="remove" />
+
         <!-- The system installer's answers (confirm, done, failed) for the update session. -->
         <receiver
             android:name=".update.UpdateInstallReceiver"

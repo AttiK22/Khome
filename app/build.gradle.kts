@@ -8,8 +8,8 @@ plugins {
 
 // One number everywhere, like KIPTV: versionName "X.Y", versionCode a plain counter. The site APK and (later) the
 // Play app carry the same numbers; the versionCode only goes up (scripts/site/publish.py refuses one already out).
-val khomeVersionName = "1.0"
-val khomeVersionCode = 2
+val khomeVersionName = "1.1"
+val khomeVersionCode = 4
 
 // The official logos (logos/drawables), inside the site APK only: their version redraws the input tiles.
 val logosVersion = (project.findProperty("khome.logosVersion") as String).toInt()
@@ -37,6 +37,10 @@ android {
         buildConfigField("int", "LOGOS_VERSION", "0")
         buildConfigField("String", "UPDATE_MANIFEST_URL", "\"https://kiptv.app/khome/latest.json\"")
         buildConfigField("boolean", "UPDATE_ALLOW_HTTP", "false")
+        // The Home-button service (also standby and the sleep timer) and the notifications panel. Off in the site APK:
+        // Play Protect blocks a downloaded APK that declares an accessibility service or a notification listener.
+        buildConfigField("boolean", "HOME_SERVICE", "true")
+        buildConfigField("boolean", "NOTIFICATIONS", "true")
     }
 
     signingConfigs {
@@ -83,6 +87,11 @@ android {
             buildConfigField("boolean", "SITE", "true")
             buildConfigField("boolean", "LOGOS_BUNDLED", "true")
             buildConfigField("int", "LOGOS_VERSION", logosVersion.toString())
+            // Play Protect ("enhanced fraud protection") refuses to install a downloaded APK that declares an
+            // accessibility service or a notification listener (seen on the Philips, 29/11/2026): the site APK has
+            // neither (src/site removes them); the Play app keeps both.
+            buildConfigField("boolean", "HOME_SERVICE", "false")
+            buildConfigField("boolean", "NOTIFICATIONS", "false")
             // Trying the update on an emulator, never for a published APK (scripts/site/publish.py refuses it):
             // `-Pkhome.updateTest=http://10.0.2.2:8765/latest.json` reads the manifest from the Mac, over plain http,
             // and `-Pkhome.versionCode=N` makes the "newer" APK to offer.

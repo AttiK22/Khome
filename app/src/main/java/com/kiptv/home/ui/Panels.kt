@@ -166,7 +166,9 @@ fun QuickPanel(
                 if (runCatching { target.requestFocus() }.getOrDefault(false)) return@LaunchedEffect
             }
         }
-        val power = TvPower.supported
+        // Standby and the timer go through the Home-button service, which the site APK does not have.
+        val power = TvPower.supported && com.kiptv.home.BuildConfig.HOME_SERVICE
+        val notifications = com.kiptv.home.BuildConfig.NOTIFICATIONS
         fun needing(action: () -> Unit): () -> Unit = { if (TvPower.ready) action() else { onDismiss(); onNeedService() } }
         CompositionLocalProvider(LocalBackdrop provides backdrop) {
             Box(Modifier.fillMaxSize()) {
@@ -241,11 +243,16 @@ fun QuickPanel(
                                 modifier = Modifier.size(SideCapsule, CapsuleHeight),
                                 onClick = { onDismiss(); openNetworkSettings(context) },
                             )
-                            ControlTile(
+                            if (notifications) ControlTile(
                                 stringResource(R.string.notifications_title), KipGlyphs.Reminders,
                                 modifier = Modifier.size(SideCapsule, CapsuleHeight),
                                 dot = notificationCount > 0,
                                 onClick = onNotifications,
+                            ) else if (hasInputs) ControlTile(
+                                // No notifications (the site APK): the inputs take their place, under the network.
+                                stringResource(R.string.inputs_title), KhGlyphs.Input,
+                                modifier = Modifier.size(SideCapsule, CapsuleHeight),
+                                onClick = onInputs,
                             )
                         }
                     }
@@ -258,7 +265,7 @@ fun QuickPanel(
                             onClick = needing { timerList = true },
                         )
                         if (power) ControlTile(stringResource(R.string.settings_tile), KipGlyphs.Settings, modifier = Modifier.size(HalfWidth, CapsuleHeight), onClick = onSettings)
-                        else if (hasInputs) ControlTile(stringResource(R.string.inputs_title), KhGlyphs.Input, modifier = Modifier.size(HalfWidth, CapsuleHeight), onClick = onInputs)
+                        else if (hasInputs && notifications) ControlTile(stringResource(R.string.inputs_title), KhGlyphs.Input, modifier = Modifier.size(HalfWidth, CapsuleHeight), onClick = onInputs)
                     }
                     if (power && hasInputs) {
                         ControlTile(stringResource(R.string.inputs_title), KhGlyphs.Input, modifier = Modifier.size(HalfWidth, CapsuleHeight), onClick = onInputs)

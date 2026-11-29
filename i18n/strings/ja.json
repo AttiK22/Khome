@@ -119,5 +119,7 @@
   "update_installing": "バージョン %1$s をインストールしています… システムの画面が表示されたら、確定してください。",
   "update_install_failed": "システムがアップデートをインストールしませんでした（%1$s）。もう一度お試しください。",
   "update_permission_body": "テレビで Khome にアプリのインストールを許可する必要があります。設定を開いて Khome のスイッチをオンにし、ここに戻ってください。アップデートは自動で続きます。",
-  "update_status_available": "入手可能: %1$s"
+  "update_status_available": "入手可能: %1$s",
+  "setup_site_title": "ホームボタンはテレビのまま",
+  "setup_site_text": "このテレビでは、リモコンのホームボタンは常に元のホーム画面を開きます。Khome はアプリの中にあります。Google Play で公開されれば、ホームボタンも使えるようになります。"
 }

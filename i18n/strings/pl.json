@@ -119,5 +119,7 @@
   "update_installing": "Instalowanie wersji %1$s… Jeśli pojawi się ekran systemu, potwierdź.",
   "update_install_failed": "System nie zainstalował aktualizacji (%1$s). Spróbuj ponownie.",
   "update_permission_body": "Telewizor musi zezwolić Khome na instalowanie aplikacji: otwórz ustawienia, włącz przełącznik Khome i wróć tutaj. Aktualizacja będzie kontynuowana sama.",
-  "update_status_available": "Dostępna: %1$s"
+  "update_status_available": "Dostępna: %1$s",
+  "setup_site_title": "Przycisk ekranu głównego zostaje przy telewizorze",
+  "setup_site_text": "Na tym telewizorze przycisk ekranu głównego na pilocie zawsze otwiera oryginalny ekran główny. Khome znajdziesz wśród aplikacji, a gdy pojawi się w Google Play, będzie mógł przejąć także ten przycisk."
 }

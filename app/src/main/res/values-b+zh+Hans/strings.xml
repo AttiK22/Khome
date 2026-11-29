@@ -135,6 +135,8 @@
     <string name="setup_service_text">在这台电视上，系统将主屏幕键留给自己的主屏幕。要用该按键打开 Khome，Khome 需要一项无障碍服务。\n\n该服务的作用：检测你何时按下主屏幕键以及原始主屏幕何时出现，并改为显示 Khome。在你要求时也会关闭电视。\n\n它不会做的事：不读取屏幕、你输入的内容或你观看的内容，也不收集或发送任何数据。</string>
     <string name="setup_service_title">还差一步</string>
     <string name="setup_service_waiting">该服务仍处于关闭状态。请在服务列表中选择“Khome”并将其开启。</string>
+    <string name="setup_site_text">在这台电视上，遥控器的主页键总是打开原来的主屏幕。你可以在应用中找到 Khome；等它上架 Google Play 后，也能接管主页键。</string>
+    <string name="setup_site_title">主页键仍归电视使用</string>
     <string name="setup_title">将 Khome 设为主屏幕</string>
     <string name="shelf_allow">在此显示应用的内容</string>
     <string name="shelf_continue">继续观看</string>

@@ -211,6 +211,14 @@ Di KIPTV restano font, colori del tema, icone, K di caricamento. In pratica:
 - **Scelta dell'utente (29/11)**: Khome esce PRIMA come APK sul sito (codice Downloader), coi loghi ufficiali dentro;
   il Play dopo (gennaio-febbraio 2027, dopo partita IVA e passaggio dell'account a «organizzazione», per evitare i 12
   tester). Il nome è **Khome** (h minuscola).
+- ⛔ **Play Protect blocca l'APK scaricato (Downloader, browser) se dichiara un servizio di accessibilità o la lettura
+  delle notifiche** («App bloccata per proteggere il tuo dispositivo», provato sulla Philips il 29/11; con adb non si
+  vede, perché quel controllo vale solo per le installazioni da internet). Quindi la build `site` NON ha `HomeKeyService` né
+  `KHomeNotifications` (`src/site/AndroidManifest.xml`, `tools:node="remove"`; `BuildConfig.HOME_SERVICE` e
+  `NOTIFICATIONS` = false): niente Spegni/timer né pannello notifiche nel centro di controllo, e dove la Home di Google
+  ha la precedenza la guida dice che il tasto Home resta della TV (`SetupStep.NO_SERVICE`). `scripts/site/publish.py`
+  rifiuta un APK del sito che li contiene. Scelta dell'utente (29/11): sito senza i due, versione completa sul Play.
+  Ogni prova dell'APK del sito si fa installandolo **da Downloader**, mai solo con adb.
 - Build `site` in `app/build.gradle.kts`: la release con i loghi (`logos/drawables`), `BuildConfig.SITE`, firmata con
   la **chiave di caricamento di KIPTV** (`KHOME_SIGN_*` in `local.properties`, mai in git). Manifest suo in
   `src/site/` (permesso di installare, receiver dell'aggiornamento, FileProvider): la build Play non li ha.
@@ -226,8 +234,8 @@ Di KIPTV restano font, colori del tema, icone, K di caricamento. In pratica:
   (`khomeVersionCode`). Lo script rifiuta APK di prova, firme diverse, http in chiaro, modifiche non committate.
 - Prove sull'emulatore: `-Pkhome.updateTest=http://10.0.2.2:8765/latest.json -Pkhome.siteSignDebug=true
   [-Pkhome.versionCode=N]` (manifest servito dal Mac con `python3 -m http.server 8765`); mai per un APK pubblicato.
-- ⚠️ Una TV con Khome firmata con la chiave di sviluppo (la Philips oggi) non accetta l'APK del sito sopra: serve
-  disinstallare (si perdono dock e impostazioni). Chiedere all'utente prima.
+- La Philips ha la Khome del sito (chiave di KIPTV) dal 29/11 sera, ed è la sua Home di sistema. Una TV con Khome firmata
+  con la chiave di sviluppo non accetta l'APK del sito sopra: serve disinstallare (si perdono dock e impostazioni).
 - Pagine dei siti: bozze su rami a parte (kiptv-website `khome-page` in `~/KIPTV-lab/web-khome`, akode-website `khome`
   in `~/KIPTV-lab/akode-khome`), da unire a `main` solo dopo il sì dell'utente.
 

@@ -119,5 +119,7 @@
   "update_installing": "Asennetaan versiota %1$s… Jos järjestelmän näkymä tulee esiin, vahvista.",
   "update_install_failed": "Järjestelmä ei asentanut päivitystä (%1$s). Yritä uudelleen.",
   "update_permission_body": "Television täytyy sallia Khomen asentaa sovelluksia: avaa asetukset, kytke Khomen kytkin päälle ja palaa tänne. Päivitys jatkuu itsestään.",
-  "update_status_available": "Saatavilla: %1$s"
+  "update_status_available": "Saatavilla: %1$s",
+  "setup_site_title": "Koti-painike jää televisiolle",
+  "setup_site_text": "Tässä televisiossa kaukosäätimen Koti-painike avaa aina alkuperäisen aloitusnäytön. Khomen löydät sovellustesi joukosta, ja kun se tulee Google Playhin, se voi ottaa myös Koti-painikkeen."
 }

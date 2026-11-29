@@ -119,5 +119,7 @@
   "update_installing": "Installing version %1$s… If the system screen appears, confirm.",
   "update_install_failed": "The system did not install the update (%1$s). Try again.",
   "update_permission_body": "Your TV needs to let Khome install apps: open the settings, turn on the switch for Khome and come back here. The update carries on by itself.",
-  "update_status_available": "Available: %1$s"
+  "update_status_available": "Available: %1$s",
+  "setup_site_title": "The Home button stays with the TV",
+  "setup_site_text": "On this TV the remote's Home button always opens the original Home screen. You'll find Khome among your apps, and when it comes to Google Play it will be able to take over the Home button too."
 }

@@ -135,6 +135,8 @@
     <string name="setup_service_text">في هذا التلفزيون يحتفظ النظام بزر الشاشة الرئيسية لشاشته الخاصة. لفتح Khome بهذا الزر يحتاج Khome إلى خدمة تسهيل الاستخدام.\n\nما تفعله الخدمة: تلاحظ متى تضغط على زر الشاشة الرئيسية ومتى تظهر الشاشة الرئيسية الأصلية، وتعرض Khome مكانها. ويُطفئ التلفزيون أيضًا عندما تطلب ذلك.\n\nما لا تفعله: لا تقرأ الشاشة ولا ما تكتبه ولا ما تشاهده، ولا تجمع أو ترسل أي بيانات.</string>
     <string name="setup_service_title">خطوة أخرى</string>
     <string name="setup_service_waiting">الخدمة ما زالت متوقفة. اختر «Khome» من بين الخدمات وشغّلها.</string>
+    <string name="setup_site_text">على هذا التلفزيون يفتح زر الصفحة الرئيسية في جهاز التحكم دائمًا الشاشة الرئيسية الأصلية. ستجد Khome بين تطبيقاتك، وعندما يصل إلى Google Play سيتمكن من استخدام زر الصفحة الرئيسية أيضًا.</string>
+    <string name="setup_site_title">يبقى زر الصفحة الرئيسية للتلفزيون</string>
     <string name="setup_title">اجعل Khome شاشتك الرئيسية</string>
     <string name="shelf_allow">عرض محتوى تطبيقاتك هنا</string>
     <string name="shelf_continue">استكمل المشاهدة</string>

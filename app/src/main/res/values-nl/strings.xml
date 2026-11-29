@@ -135,6 +135,8 @@
     <string name="setup_service_text">Op deze tv houdt het systeem de Home-knop voor zijn eigen startscherm. Om Khome met die knop te openen, heeft Khome een toegankelijkheidsservice nodig.\n\nWat de service doet: hij merkt wanneer je op de Home-knop drukt en wanneer het oorspronkelijke startscherm verschijnt, en toont in plaats daarvan Khome. Zet ook de tv uit wanneer je dat vraagt.\n\nWat hij niet doet: hij leest het scherm niet, niet wat je typt en niet wat je kijkt, en hij verzamelt of verstuurt geen gegevens.</string>
     <string name="setup_service_title">Nog één stap</string>
     <string name="setup_service_waiting">De service staat nog uit. Kies ‘Khome’ tussen de services en zet het aan.</string>
+    <string name="setup_site_text">Op deze tv opent de Home-knop van de afstandsbediening altijd het oorspronkelijke startscherm. Je vindt Khome tussen je apps, en zodra het op Google Play staat, kan het ook de Home-knop overnemen.</string>
+    <string name="setup_site_title">De Home-knop blijft bij de tv</string>
     <string name="setup_title">Maak Khome je startscherm</string>
     <string name="shelf_allow">Toon hier de content van je apps</string>
     <string name="shelf_continue">Verder kijken</string>

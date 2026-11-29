@@ -395,6 +395,15 @@ Prove fatte il 27/11 notte (emulatore Android TV 16):
   giri puliti perché **si è piantato l'emulatore** (la macchina virtuale non rispondeva più nemmeno ad adb):
   rifatto col controllo della memoria dell'emulatore, non si è ripetuto.
 
+### 29/11 sera, dopo: online, poi il blocco di Play Protect e la 1.1 senza servizio
+
+- Pubblicati la pagina kiptv.app/khome (23 lingue), l'APK 1.0 (2) e la scheda su akode.dev. Prova vera sulla Philips col
+  codice 9498040 dal Downloader: **Play Protect ha bloccato l'installazione** (servizio di accessibilità + lettura notifiche).
+  Una versione senza i due, servita dal Mac e installata dal Downloader, è passata. Scelta dell'utente: **APK del sito senza
+  i due** (1.1, versionCode 4), Khome completa solo dal Play. Fatto e provato sull'emulatore (centro di controllo senza
+  Spegni/timer/notifiche, guida «Il tasto Home resta della TV»); pagina aggiornata (4 frasi, 23 lingue).
+- La Philips ha avuto per qualche minuto una 1.1 di prova (versionCode 3): per questo la 1.1 vera è il 4.
+
 ### 29/11 sera: APK sul sito coi loghi dentro, aggiornamento automatico, pagine
 
 - Scelte dell'utente: nome **Khome**; repo GitHub privato `AttiK22/Khome` (fatto, push); Play rimandato a dopo la

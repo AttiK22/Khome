@@ -134,6 +134,11 @@ def verify(apk: Path, name: str, code: int) -> None:
     for receiver in RECEIVERS:
         if receiver not in manifest:
             die(f"manca {receiver} nel manifest")
+    # Play Protect blocks a downloaded APK that declares either of these (Philips, 29/11/2026): never in the site APK.
+    for blocked in ("BIND_ACCESSIBILITY_SERVICE", "BIND_NOTIFICATION_LISTENER_SERVICE", "HomeKeyService", "KHomeNotifications"):
+        if blocked in manifest:
+            die(f"il manifest contiene {blocked}: Play Protect bloccherebbe l'installazione da Downloader")
+    ok("niente servizio di accessibilità né lettura delle notifiche (Play Protect)")
     if re.search(r"usesCleartextTraffic\([^)]*\)=true", manifest):
         die("http in chiaro acceso: è una build di prova (-Pkhome.updateTest), non si pubblica")
     ok("aggiornamento automatico dichiarato, niente http in chiaro")

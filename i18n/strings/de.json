@@ -119,5 +119,7 @@
   "update_installing": "Version %1$s wird installiert… Wenn der Systembildschirm erscheint, bestätige.",
   "update_install_failed": "Das System hat das Update nicht installiert (%1$s). Versuche es erneut.",
   "update_permission_body": "Dein Fernseher muss Khome erlauben, Apps zu installieren: Öffne die Einstellungen, aktiviere den Schalter für Khome und kehre hierher zurück. Das Update läuft dann von selbst weiter.",
-  "update_status_available": "Verfügbar: %1$s"
+  "update_status_available": "Verfügbar: %1$s",
+  "setup_site_title": "Die Home-Taste bleibt beim Fernseher",
+  "setup_site_text": "Auf diesem Fernseher öffnet die Home-Taste der Fernbedienung immer den ursprünglichen Startbildschirm. Khome findest du bei deinen Apps, und sobald es bei Google Play erscheint, kann es auch die Home-Taste übernehmen."
 }

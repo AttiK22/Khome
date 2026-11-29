@@ -119,5 +119,7 @@
   "update_installing": "Installation de la version %1$s… Si l'écran du système s'affiche, confirmez.",
   "update_install_failed": "Le système n'a pas installé la mise à jour (%1$s). Réessayez.",
   "update_permission_body": "Votre TV doit autoriser Khome à installer des applications : ouvrez les paramètres, activez l'interrupteur de Khome et revenez ici. La mise à jour reprend toute seule.",
-  "update_status_available": "Disponible : %1$s"
+  "update_status_available": "Disponible : %1$s",
+  "setup_site_title": "Le bouton Accueil reste à la TV",
+  "setup_site_text": "Sur cette TV, le bouton Accueil de la télécommande ouvre toujours l'écran d'accueil d'origine. Vous trouverez Khome parmi vos applications, et quand il arrivera sur Google Play, il pourra aussi prendre le bouton Accueil."
 }

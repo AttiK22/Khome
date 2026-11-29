@@ -135,6 +135,8 @@
     <string name="setup_service_text">Auf diesem Fernseher behält das System die Home-Taste seinem eigenen Startbildschirm vor. Um Khome mit dieser Taste zu öffnen, braucht Khome einen Bedienungshilfen-Dienst.\n\nWas der Dienst tut: Er bemerkt, wenn du die Home-Taste drückst und wenn der ursprüngliche Startbildschirm erscheint, und zeigt stattdessen Khome. Schaltet auf Wunsch auch den Fernseher aus.\n\nWas er nicht tut: Er liest weder den Bildschirm noch deine Eingaben noch das, was du ansiehst, und er erfasst oder sendet keine Daten.</string>
     <string name="setup_service_title">Noch ein Schritt</string>
     <string name="setup_service_waiting">Der Dienst ist noch aus. Wähle unter den Diensten „Khome“ aus und schalte es ein.</string>
+    <string name="setup_site_text">Auf diesem Fernseher öffnet die Home-Taste der Fernbedienung immer den ursprünglichen Startbildschirm. Khome findest du bei deinen Apps, und sobald es bei Google Play erscheint, kann es auch die Home-Taste übernehmen.</string>
+    <string name="setup_site_title">Die Home-Taste bleibt beim Fernseher</string>
     <string name="setup_title">Khome als Startbildschirm festlegen</string>
     <string name="shelf_allow">Inhalte deiner Apps hier anzeigen</string>
     <string name="shelf_continue">Weiterschauen</string>

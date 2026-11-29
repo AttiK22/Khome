@@ -135,6 +135,8 @@
     <string name="setup_service_text">Tässä televisiossa järjestelmä varaa Koti-painikkeen omalle aloitusnäytölleen. Jotta Khome avautuisi sillä painikkeella, Khome tarvitsee esteettömyyspalvelun.\n\nMitä palvelu tekee: se huomaa, kun painat Koti-painiketta ja kun alkuperäinen aloitusnäyttö tulee näkyviin, ja näyttää sen tilalla Khomen. Sammuttaa myös television, kun pyydät.\n\nMitä se ei tee: se ei lue näyttöä, kirjoittamaasi tekstiä eikä katsomaasi sisältöä, eikä se kerää tai lähetä mitään tietoja.</string>
     <string name="setup_service_title">Vielä yksi vaihe</string>
     <string name="setup_service_waiting">Palvelu on yhä pois päältä. Valitse palveluista ”Khome” ja ota se käyttöön.</string>
+    <string name="setup_site_text">Tässä televisiossa kaukosäätimen Koti-painike avaa aina alkuperäisen aloitusnäytön. Khomen löydät sovellustesi joukosta, ja kun se tulee Google Playhin, se voi ottaa myös Koti-painikkeen.</string>
+    <string name="setup_site_title">Koti-painike jää televisiolle</string>
     <string name="setup_title">Tee Khomesta aloitusnäyttösi</string>
     <string name="shelf_allow">Näytä sovellustesi sisältö tässä</string>
     <string name="shelf_continue">Jatka katselua</string>

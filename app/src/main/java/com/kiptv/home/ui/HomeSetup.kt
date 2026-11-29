@@ -44,7 +44,7 @@ import com.kiptv.home.system.HomeStatus
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
-private enum class SetupStep { INTRO, SERVICE, DONE, CONTENT }
+private enum class SetupStep { INTRO, SERVICE, NO_SERVICE, DONE, CONTENT }
 
 /**
  * "Make KHome your Home", in the order that asks the least of the user:
@@ -67,7 +67,7 @@ fun HomeSetup(
         mutableStateOf(
             when {
                 HomeStatus.mode(context) != HomeMode.NONE -> SetupStep.DONE
-                serviceLost -> SetupStep.SERVICE
+                serviceLost && com.kiptv.home.BuildConfig.HOME_SERVICE -> SetupStep.SERVICE
                 else -> SetupStep.INTRO
             },
         )
@@ -90,7 +90,8 @@ fun HomeSetup(
                 if (HomeStatus.mode(context) != HomeMode.NONE) { step = SetupStep.DONE; return@launch }
                 delay(250)
             }
-            if (step == SetupStep.INTRO) step = SetupStep.SERVICE else if (sentToSettings) stillOff = true
+            // The system's choice was cancelled: the service is the other way in (not in the site APK: the guide stays).
+            if (step == SetupStep.INTRO) { if (com.kiptv.home.BuildConfig.HOME_SERVICE) step = SetupStep.SERVICE } else if (sentToSettings) stillOff = true
         }
     }
 
@@ -127,6 +128,8 @@ fun HomeSetup(
                             request != null -> runCatching { roleRequest.launch(request) }.onFailure { lookAgain() }
                             // No system choice to ask for: straight to what is true right now.
                             HomeStatus.mode(context) != HomeMode.NONE -> step = SetupStep.DONE
+                            // No service in the site APK: say that the Home button stays with the TV here.
+                            !com.kiptv.home.BuildConfig.HOME_SERVICE -> step = SetupStep.NO_SERVICE
                             else -> step = SetupStep.SERVICE
                         }
                     })
@@ -149,6 +152,13 @@ fun HomeSetup(
                     })
                     KhButton(stringResource(R.string.common_cancel), onClick = { leave() })
                 }
+            }
+            SetupStep.NO_SERVICE -> {
+                KhText(stringResource(R.string.setup_site_title), KhType.pageTitle, textAlign = TextAlign.Center)
+                Spacer(Modifier.height(18.dp))
+                Paragraph(stringResource(R.string.setup_site_text))
+                Spacer(Modifier.height(28.dp))
+                KhButton(stringResource(R.string.setup_done_button), modifier = Modifier.focusRequester(first), onClick = { leave() })
             }
             SetupStep.DONE -> {
                 KhText(stringResource(R.string.setup_done_title), KhType.pageTitle, textAlign = TextAlign.Center)

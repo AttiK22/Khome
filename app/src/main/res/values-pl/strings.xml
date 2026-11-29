@@ -135,6 +135,8 @@
     <string name="setup_service_text">W tym telewizorze system rezerwuje przycisk ekranu głównego dla własnego ekranu. Aby otwierać Khome tym przyciskiem, Khome potrzebuje usługi ułatwień dostępu.\n\nCo robi usługa: zauważa, kiedy naciskasz przycisk ekranu głównego i kiedy pojawia się oryginalny ekran główny, i pokazuje zamiast niego Khome. Wyłącza też telewizor, gdy o to poprosisz.\n\nCzego nie robi: nie odczytuje ekranu, tego, co wpisujesz, ani tego, co oglądasz, oraz nie zbiera i nie wysyła żadnych danych.</string>
     <string name="setup_service_title">Jeszcze jeden krok</string>
     <string name="setup_service_waiting">Usługa jest nadal wyłączona. Wybierz „Khome” spośród usług i włącz ją.</string>
+    <string name="setup_site_text">Na tym telewizorze przycisk ekranu głównego na pilocie zawsze otwiera oryginalny ekran główny. Khome znajdziesz wśród aplikacji, a gdy pojawi się w Google Play, będzie mógł przejąć także ten przycisk.</string>
+    <string name="setup_site_title">Przycisk ekranu głównego zostaje przy telewizorze</string>
     <string name="setup_title">Ustaw Khome jako ekran główny</string>
     <string name="shelf_allow">Pokaż tutaj treści z Twoich aplikacji</string>
     <string name="shelf_continue">Kontynuuj oglądanie</string>

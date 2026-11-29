@@ -119,5 +119,7 @@
   "update_installing": "Instalando a versão %1$s… Se a tela do sistema aparecer, confirme.",
   "update_install_failed": "O sistema não instalou a atualização (%1$s). Tente de novo.",
   "update_permission_body": "A TV precisa permitir que o Khome instale apps: abra as configurações, ative a chave do Khome e volte aqui. A atualização continua sozinha.",
-  "update_status_available": "Disponível: %1$s"
+  "update_status_available": "Disponível: %1$s",
+  "setup_site_title": "O botão Início continua sendo da TV",
+  "setup_site_text": "Nesta TV, o botão Início do controle remoto sempre abre a tela inicial original. Você encontra o Khome entre seus apps e, quando ele chegar ao Google Play, também poderá usar o botão Início."
 }

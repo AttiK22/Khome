@@ -119,5 +119,7 @@
   "update_installing": "Installazione della versione %1$s… Se compare la schermata di sistema, conferma.",
   "update_install_failed": "Il sistema non ha installato l'aggiornamento (%1$s). Riprova.",
   "update_permission_body": "La TV deve permettere a Khome di installare app: apri le impostazioni, attiva l'interruttore di Khome e torna qui. L'aggiornamento riparte da solo.",
-  "update_status_available": "Disponibile: %1$s"
+  "update_status_available": "Disponibile: %1$s",
+  "setup_site_title": "Il tasto Home resta della TV",
+  "setup_site_text": "Su questa TV il tasto Home del telecomando apre sempre la schermata Home originale. Khome la trovi fra le app, e quando arriverà su Google Play potrà prendere anche il tasto Home."
 }

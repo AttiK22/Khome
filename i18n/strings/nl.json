@@ -119,5 +119,7 @@
   "update_installing": "Versie %1$s wordt geïnstalleerd… Verschijnt het systeemscherm, bevestig dan.",
   "update_install_failed": "Het systeem heeft de update niet geïnstalleerd (%1$s). Probeer het opnieuw.",
   "update_permission_body": "Je tv moet Khome toestaan apps te installeren: open de instellingen, zet de schakelaar van Khome aan en kom hier terug. De update gaat daarna vanzelf verder.",
-  "update_status_available": "Beschikbaar: %1$s"
+  "update_status_available": "Beschikbaar: %1$s",
+  "setup_site_title": "De Home-knop blijft bij de tv",
+  "setup_site_text": "Op deze tv opent de Home-knop van de afstandsbediening altijd het oorspronkelijke startscherm. Je vindt Khome tussen je apps, en zodra het op Google Play staat, kan het ook de Home-knop overnemen."
 }

@@ -135,6 +135,8 @@
     <string name="setup_service_text">En este televisor, el sistema reserva el botón de inicio para su propia pantalla de inicio. Para abrir Khome con ese botón, Khome necesita un servicio de accesibilidad.\n\nQué hace el servicio: detecta cuándo presionas el botón de inicio y cuándo aparece la pantalla de inicio original, y muestra Khome en su lugar. También apaga el televisor cuando lo pides.\n\nQué no hace: no lee la pantalla, ni lo que escribes, ni lo que ves, y no recopila ni envía ningún dato.</string>
     <string name="setup_service_title">Un paso más</string>
     <string name="setup_service_waiting">El servicio sigue desactivado. Elige «Khome» entre los servicios y actívalo.</string>
+    <string name="setup_site_text">En esta TV, el botón Inicio del control remoto siempre abre la pantalla de inicio original. Encontrarás Khome entre tus apps y, cuando llegue a Google Play, también podrá usar el botón Inicio.</string>
+    <string name="setup_site_title">El botón Inicio sigue siendo de la TV</string>
     <string name="setup_title">Haz de Khome tu inicio</string>
     <string name="shelf_allow">Mostrar aquí el contenido de tus apps</string>
     <string name="shelf_continue">Continuar Viendo</string>

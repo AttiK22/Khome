@@ -119,5 +119,7 @@
   "update_installing": "Po instalohet versioni %1$s… Nëse shfaqet ekrani i sistemit, konfirmo.",
   "update_install_failed": "Sistemi nuk e instaloi përditësimin (%1$s). Provo përsëri.",
   "update_permission_body": "Televizori duhet t'i lejojë Khome të instalojë aplikacione: hap cilësimet, aktivizo çelësin e Khome dhe kthehu këtu. Përditësimi vazhdon vetë.",
-  "update_status_available": "I disponueshëm: %1$s"
+  "update_status_available": "I disponueshëm: %1$s",
+  "setup_site_title": "Butoni Home mbetet i televizorit",
+  "setup_site_text": "Në këtë televizor butoni Home i telekomandës hap gjithmonë ekranin kryesor origjinal. Khome e gjen mes aplikacioneve, dhe kur të vijë në Google Play do të mund të marrë edhe butonin Home."
 }

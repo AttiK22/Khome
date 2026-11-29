@@ -135,6 +135,8 @@
     <string name="setup_service_text">Sur ce téléviseur, le système réserve le bouton Accueil à son propre écran d\'accueil. Pour ouvrir Khome avec ce bouton, Khome a besoin d\'un service d\'accessibilité.\n\nCe que fait le service : il remarque quand vous appuyez sur le bouton Accueil et quand l\'écran d\'accueil d\'origine apparaît, et affiche Khome à sa place. Éteint aussi le téléviseur quand vous le demandez.\n\nCe qu\'il ne fait pas : il ne lit ni l\'écran, ni ce que vous saisissez, ni ce que vous regardez, et il ne collecte ni n\'envoie aucune donnée.</string>
     <string name="setup_service_title">Encore une étape</string>
     <string name="setup_service_waiting">Le service est encore désactivé. Choisissez « Khome » parmi les services et activez-le.</string>
+    <string name="setup_site_text">Sur cette TV, le bouton Accueil de la télécommande ouvre toujours l\'écran d\'accueil d\'origine. Vous trouverez Khome parmi vos applications, et quand il arrivera sur Google Play, il pourra aussi prendre le bouton Accueil.</string>
+    <string name="setup_site_title">Le bouton Accueil reste à la TV</string>
     <string name="setup_title">Faire de Khome votre accueil</string>
     <string name="shelf_allow">Afficher ici le contenu de vos apps</string>
     <string name="shelf_continue">Continuer à Regarder</string>

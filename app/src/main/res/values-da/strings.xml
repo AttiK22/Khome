@@ -135,6 +135,8 @@
     <string name="setup_service_text">På dette tv forbeholder systemet Hjem-knappen til sin egen startskærm. For at åbne Khome med den knap har Khome brug for en hjælpefunktionstjeneste.\n\nHvad tjenesten gør: Den bemærker, når du trykker på Hjem-knappen, og når den oprindelige startskærm vises, og viser Khome i stedet. Slukker også tv\'et, når du beder om det.\n\nHvad den ikke gør: Den læser ikke skærmen, det du skriver eller det du ser, og den indsamler eller sender ingen data.</string>
     <string name="setup_service_title">Et trin mere</string>
     <string name="setup_service_waiting">Tjenesten er stadig slået fra. Vælg “Khome” blandt tjenesterne, og slå den til.</string>
+    <string name="setup_site_text">På dette tv åbner fjernbetjeningens Hjem-knap altid den oprindelige startskærm. Du finder Khome blandt dine apps, og når det kommer på Google Play, kan det også overtage Hjem-knappen.</string>
+    <string name="setup_site_title">Hjem-knappen bliver hos tv\'et</string>
     <string name="setup_title">Gør Khome til din startskærm</string>
     <string name="shelf_allow">Vis indholdet fra dine apps her</string>
     <string name="shelf_continue">Fortsæt med at se</string>

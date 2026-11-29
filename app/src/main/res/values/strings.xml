@@ -135,6 +135,8 @@
     <string name="setup_service_text">On this TV the system keeps the Home button for its own Home screen. To open Khome with that button, Khome needs an accessibility service.\n\nWhat the service does: it notices when you press the Home button and when the original Home screen appears, and shows Khome in its place. It also turns the TV off when you ask.\n\nWhat it does not do: it does not read the screen, what you type or what you watch, and it does not collect or send any data.</string>
     <string name="setup_service_title">One more step</string>
     <string name="setup_service_waiting">The service is still off. Choose “Khome” among the services and turn it on.</string>
+    <string name="setup_site_text">On this TV the remote\'s Home button always opens the original Home screen. You\'ll find Khome among your apps, and when it comes to Google Play it will be able to take over the Home button too.</string>
+    <string name="setup_site_title">The Home button stays with the TV</string>
     <string name="setup_title">Make Khome your Home</string>
     <string name="shelf_allow">Show your apps\' content here</string>
     <string name="shelf_continue">Continue Watching</string>

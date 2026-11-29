@@ -135,6 +135,8 @@
     <string name="setup_service_text">Në këtë televizor sistemi e mban butonin Home për ekranin e vet bazë. Që Khome të hapet me atë buton, Khome i duhet një shërbim aksesueshmërie.\n\nÇfarë bën shërbimi: vëren kur shtyp butonin Home dhe kur shfaqet ekrani bazë origjinal, dhe shfaq Khome në vend të tij. Fik edhe televizorin kur e kërkon.\n\nÇfarë nuk bën: nuk lexon ekranin, atë që shkruan apo atë që shikon, dhe nuk mbledh e nuk dërgon asnjë të dhënë.</string>
     <string name="setup_service_title">Edhe një hap</string>
     <string name="setup_service_waiting">Shërbimi është ende i fikur. Zgjidh «Khome» mes shërbimeve dhe aktivizoje.</string>
+    <string name="setup_site_text">Në këtë televizor butoni Home i telekomandës hap gjithmonë ekranin kryesor origjinal. Khome e gjen mes aplikacioneve, dhe kur të vijë në Google Play do të mund të marrë edhe butonin Home.</string>
+    <string name="setup_site_title">Butoni Home mbetet i televizorit</string>
     <string name="setup_title">Bëje Khome ekranin tënd bazë</string>
     <string name="shelf_allow">Shfaq këtu përmbajtjen e aplikacioneve të tua</string>
     <string name="shelf_continue">Vazhdo të Shikosh</string>

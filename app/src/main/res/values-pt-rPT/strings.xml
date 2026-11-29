@@ -135,6 +135,8 @@
     <string name="setup_service_text">Neste televisor, o sistema reserva o botão Início para o seu próprio ecrã inicial. Para abrir o Khome com esse botão, o Khome precisa de um serviço de acessibilidade.\n\nO que o serviço faz: deteta quando prime o botão Início e quando aparece o ecrã inicial original, e mostra o Khome no seu lugar. Também desliga o televisor quando pede.\n\nO que não faz: não lê o ecrã, nem o que escreve, nem o que vê, e não recolhe nem envia quaisquer dados.</string>
     <string name="setup_service_title">Mais um passo</string>
     <string name="setup_service_waiting">O serviço continua desativado. Escolha «Khome» entre os serviços e ative-o.</string>
+    <string name="setup_site_text">Nesta TV, o botão Início do comando abre sempre o ecrã inicial original. Encontra o Khome entre as suas apps e, quando chegar ao Google Play, também poderá usar o botão Início.</string>
+    <string name="setup_site_title">O botão Início continua a ser da TV</string>
     <string name="setup_title">Tornar o Khome o seu ecrã inicial</string>
     <string name="shelf_allow">Mostrar aqui o conteúdo das suas apps</string>
     <string name="shelf_continue">Continuar a Assistir</string>

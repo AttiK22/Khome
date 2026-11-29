@@ -135,6 +135,8 @@
     <string name="setup_service_text">اس ٹی وی پر سسٹم ہوم بٹن کو اپنی ہوم اسکرین کے لیے مخصوص رکھتا ہے۔ اس بٹن سے Khome کھولنے کے لیے Khome کو ایک ایکسیسبیلٹی سروس درکار ہے۔\n\nسروس کیا کرتی ہے: یہ محسوس کرتی ہے کہ آپ نے ہوم بٹن کب دبایا اور اصل ہوم اسکرین کب ظاہر ہوئی، اور اس کی جگہ Khome دکھاتی ہے۔ آپ کے کہنے پر ٹی وی بھی بند کرتا ہے۔\n\nیہ کیا نہیں کرتی: یہ اسکرین، آپ کی لکھی ہوئی چیزیں یا جو آپ دیکھتے ہیں وہ نہیں پڑھتی، اور کوئی ڈیٹا جمع یا ارسال نہیں کرتی۔</string>
     <string name="setup_service_title">ایک اور مرحلہ</string>
     <string name="setup_service_waiting">سروس ابھی بند ہے۔ سروسز میں سے ”Khome“ منتخب کریں اور اسے آن کریں۔</string>
+    <string name="setup_site_text">اس ٹی وی پر ریموٹ کا ہوم بٹن ہمیشہ اصل ہوم اسکرین کھولتا ہے۔ Khome آپ کو اپنی ایپس میں ملے گی، اور جب یہ Google Play پر آئے گی تو ہوم بٹن بھی سنبھال سکے گی۔</string>
+    <string name="setup_site_title">ہوم بٹن ٹی وی کا ہی رہتا ہے</string>
     <string name="setup_title">Khome کو اپنی ہوم اسکرین بنائیں</string>
     <string name="shelf_allow">اپنی ایپس کا مواد یہاں دکھائیں</string>
     <string name="shelf_continue">جاری دیکھیں</string>
