@@ -262,7 +262,8 @@ class HomeActivity : ComponentActivity() {
                 val clean = com.kiptv.home.system.Devices.clean(name)
                 // A bare port ("HDMI 3") is not a device the TV recognised; the others are, as over HDMI-CEC.
                 com.kiptv.home.system.TvSource("lab/hdmi$i", clean, connected = true, passthrough = true,
-                    recognised = com.kiptv.home.system.Devices.kind(clean) != com.kiptv.home.system.Devices.Kind.PORT)
+                    recognised = com.kiptv.home.system.Devices.kind(clean) != com.kiptv.home.system.Devices.Kind.PORT,
+                    port = "HDMI ${i + 1}")
             }
             TvInputs.labFake = fakes
             (application as KHomeApp).home.inputsChanged(TvInputs.list(this))

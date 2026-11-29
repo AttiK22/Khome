@@ -221,7 +221,7 @@ class HomeModel(apps: AppsRepository, private val prefs: Prefs) {
                 // Its picture shows the device (worked out from the TV's name for it) and the name shown: its
                 // official logo when the "KHome Loghi" add-on is there (drawn again when the add-on changes).
                 val logo = if (logos > 0 && prefs.deviceLogos) com.kiptv.home.system.Devices.brand(source.label) else null
-                val art = name + "|" + source.label + (logo?.let { "|$it@$logos" } ?: "")
+                val art = name + "|" + source.label + "|" + source.port.orEmpty() + (logo?.let { "|$it@$logos" } ?: "")
                 AppEntry(key, "", name, leanback = true, versionKey = "in2-" + art.hashCode().toUInt().toString(36), input = source, renamed = key in prefs.names, logo = logo)
             }
             val shown = apps.filter { it.packageName !in prefs.hidden }.map(::named).sortedBy { it.label.lowercase() } + inputTiles

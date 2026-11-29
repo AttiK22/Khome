@@ -234,7 +234,7 @@ class BannerStore(private val context: Context) {
         if (entry.settings) return SettingsArt.tile(width, height, paper = look == "paper")
         entry.input?.let {
             val logo = entry.logo?.let { brand -> com.kiptv.home.system.DeviceLogos.drawable(context, brand) }
-            return SettingsArt.input(width, height, entry.label, it.label, font, paper = look == "paper", logo = logo)
+            return SettingsArt.input(width, height, entry.label, it.label, font, paper = look == "paper", logo = logo, port = it.port)
         }
         entry.folder?.let { return renderFolder(it, width, height, paper = look == "paper") }
         if (entry.promo) {

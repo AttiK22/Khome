@@ -58,7 +58,7 @@ internal object SettingsArt {
      * banner of their own. [font] is KHome's face. [logo]: the device's official logo (white, from the "KHome
      * Loghi" add-on), drawn in the icon's place; null = KHome's drawing of the kind of device.
      */
-    fun input(width: Int, height: Int, label: String, device: String, font: android.graphics.Typeface?, paper: Boolean, logo: android.graphics.drawable.Drawable? = null): Bitmap {
+    fun input(width: Int, height: Int, label: String, device: String, font: android.graphics.Typeface?, paper: Boolean, logo: android.graphics.drawable.Drawable? = null, port: String? = null): Bitmap {
         val bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
         val canvas = Canvas(bitmap)
         // The device's own dark tone when it is a known one (PlayStation blue, Xbox green…), else neutral.
@@ -90,7 +90,28 @@ internal object SettingsArt {
             glyph(canvas, kind.glyph, width / 2f - side / 2f, height * 0.11f, side, ink)
         }
         nameLine(canvas, label, width, height, font, ink)
+        // Where it is plugged in ("HDMI 1"), in the top corner: not when the name already says it (a bare port).
+        port?.takeIf { p -> !label.equals(p, ignoreCase = true) && !device.equals(p, ignoreCase = true) }?.let { portBadge(canvas, it, width, height, font, ink) }
         return bitmap
+    }
+
+    /** A small pill in the tile's top-right corner with the port's name, on a dark veil so it reads on every tone. */
+    private fun portBadge(canvas: Canvas, port: String, width: Int, height: Int, font: android.graphics.Typeface?, ink: Int) {
+        val text = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            color = ink
+            typeface = font
+            textAlign = Paint.Align.CENTER
+            textSize = height * 0.115f
+        }
+        val shown = android.text.TextUtils.ellipsize(port, android.text.TextPaint(text), width * 0.40f, android.text.TextUtils.TruncateAt.END).toString()
+        val padX = height * 0.06f
+        val pillH = height * 0.19f
+        val pillW = text.measureText(shown) + padX * 2
+        val margin = height * 0.07f
+        val rect = android.graphics.RectF(width - margin - pillW, margin, width - margin, margin + pillH)
+        canvas.drawRoundRect(rect, pillH / 2f, pillH / 2f, Paint(Paint.ANTI_ALIAS_FLAG).apply { color = 0x66000000 })
+        val fm = text.fontMetrics
+        canvas.drawText(shown, rect.centerX(), rect.centerY() - (fm.ascent + fm.descent) / 2f, text)
     }
 
     /**

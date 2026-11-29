@@ -15,6 +15,8 @@ data class TvSource(
     val passthrough: Boolean,
     /** A device the TV recognised (it told the TV its name over HDMI-CEC): it shows on the Home by itself. */
     val recognised: Boolean = false,
+    /** The port it is plugged into, by the TV's own name for it ("HDMI 1"): the badge in the tile's corner. Null for the tuner. */
+    val port: String? = null,
 )
 
 /**
@@ -53,6 +55,7 @@ object TvInputs {
                     connected = state != TvInputManager.INPUT_STATE_DISCONNECTED,
                     passthrough = true,
                     recognised = device != null,
+                    port = input.portName(context),
                 )
             }
         }
@@ -72,6 +75,10 @@ object TvInputs {
      * The TV's name for it: the one the user gave in the TV's own settings when there is one, else the one the
      * device sent over HDMI-CEC (made whole when CEC cut it, see Devices), else the port's.
      */
+    /** The port's own name ("HDMI 1"), not one the user gave it: it says where the device is plugged in. */
+    private fun TvInputInfo.portName(context: Context): String? =
+        runCatching { loadLabel(context)?.toString()?.trim() }.getOrNull()?.takeIf { it.isNotEmpty() }
+
     private fun TvInputInfo.name(context: Context): String {
         loadCustomLabel(context)?.toString()?.trim()?.takeIf { it.isNotEmpty() }?.let { return it }
         return Devices.clean(loadLabel(context)?.toString().orEmpty()).ifEmpty { id }
