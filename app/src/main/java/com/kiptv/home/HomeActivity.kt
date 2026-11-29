@@ -153,7 +153,8 @@ class HomeActivity : ComponentActivity() {
                     deviceLogos = prefs.deviceLogos,
                     onDeviceLogos = { on -> app.prefs.update { it.copy(deviceLogos = on) } },
                     updates = app.updates.takeIf { it.enabled },
-                    onOpenUpdate = { app.updates.offer(); page = Page.UPDATE },
+                    // Through openPanel: the glass needs the picture of the Home taken now (a stale one showed, 29/11).
+                    onOpenUpdate = { app.updates.offer(); openPanel(Page.UPDATE) },
                     onUnhide = { app.home.unhide(it) },
                     onMakeHome = { page = Page.SETUP },
                     onRestoring = { app.prefs.update { it.copy(homeByService = false) } },
